@@ -13,7 +13,8 @@ test('EXEC15: the 5 Zovo Pro commands share the "Zovo Pro" category, with the sa
     ['pptxViewer.payWithPayPal', 'Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)'],
     ['pptxViewer.unlockWithSponsors', 'I already paid: unlock with GitHub Sponsors'],
     ['pptxViewer.enterLicenseKey', 'Enter Zovo Pro license key'],
-    ['pptxViewer.removeLicense', 'Remove Zovo Pro from this editor']
+    ['pptxViewer.removeLicense', 'Remove Zovo Pro from this editor'],
+    ['pptxViewer.payByCard', 'Pay for Zovo Pro by card (USD 19)']
   ]);
   // The Pro tools keep "(Pro)" in their own titles, so typing "Pro" in the palette finds them.
   for (const id of ['exportMenu', 'exportSlidesPng', 'exportPdf', 'decksToMarkdown']) assert.match(pk.contributes.commands.find((c) => c.command === 'pptxViewer.' + id).title, /\(Pro\)/);
@@ -43,7 +44,7 @@ test('EXEC15: the Pro window (module v2) has 4 buttons, Get Zovo Pro first, and 
   assert.equal(modal.length, 0, 'no Pro window while tries are left');
   assert.equal(await pro.check('pdf'), false);
   assert.equal(modal.length, 1);
-  assert.deepEqual(modal[0].b, ['Get Zovo Pro, USD 19', 'Pay with PayPal', 'I already paid']);
+  assert.deepEqual(modal[0].b, ['Pay by card (USD 19)', 'Get Zovo Pro with GitHub Sponsors', 'Pay with PayPal', 'Enter a key']);
   assert.match(modal[0].msg, /^Export the deck as PDF is part of Zovo Pro\./);
   assert.match(modal[0].detail, /It turns on Export all slides as PNG and Decks in a folder to Markdown here, and the Pro tools of all 22 Zovo extensions/);
   assert.match(modal[0].detail, /Everything that is free today stays free\./);

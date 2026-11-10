@@ -376,7 +376,7 @@ test('package.json: Pro commands hide with the setting; free commands keep their
   const pkg = require('../package.json');
   const pal = pkg.contributes.menus.commandPalette;
   for (const id of ['pptxViewer.exportMenu', 'pptxViewer.exportPdf', 'pptxViewer.decksToMarkdown', 'pptxViewer.getPro']) assert.match(pal.find((m) => m.command === id).when, /config\.pptxViewer\.showProFeatures/, id);
-  for (const m of pal) if (!/export|decksToMarkdown|Pro|License|Sponsors|PayPal/.test(m.command)) assert.doesNotMatch(m.when || '', /showProFeatures/, m.command);
+  for (const m of pal) if (!/export|decksToMarkdown|Pro|License|Sponsors|PayPal|ByCard/.test(m.command)) assert.doesNotMatch(m.when || '', /showProFeatures/, m.command);
   assert.equal(pkg.contributes.configuration.properties['pptxViewer.showProFeatures'].default, true);
   assert.ok(pkg.contributes.menus['explorer/context'].some((m) => m.command === 'pptxViewer.decksToMarkdown' && /explorerResourceIsFolder/.test(m.when)));
 });

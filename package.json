@@ -219,6 +219,11 @@
         "command": "pptxViewer.removeLicense",
         "title": "Remove Zovo Pro from this editor",
         "category": "Zovo Pro"
+      },
+      {
+        "command": "pptxViewer.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
       }
     ],
     "menus": {
@@ -338,6 +343,10 @@
         },
         {
           "command": "pptxViewer.payWithPayPal",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
+          "command": "pptxViewer.payByCard",
           "when": "config.pptxViewer.showProFeatures"
         }
       ]
