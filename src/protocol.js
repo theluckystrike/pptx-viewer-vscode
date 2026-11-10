@@ -6,6 +6,7 @@ const VIEWS = new Set(['slide', 'scroll']);
 const ZOOM_MIN = 0.1;
 const ZOOM_MAX = 4;
 const MAX_PNG_BYTES = 64 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 256 * 1024 * 1024;
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 
 function isPng(b) {
@@ -74,6 +75,20 @@ function parseWebviewMessage(raw) {
       const failed = Array.isArray(raw.failed) ? raw.failed.filter((n) => int(n, 1, MAX_SLIDE)).slice(0, 1000) : [];
       const out = { type: raw.type, id, failed, cancelled: raw.cancelled === true };
       if (typeof raw.error === 'string') out.error = raw.error.slice(0, 300);
+      return out;
+    }
+    case 'shrunkImage': {
+      // One picture made smaller by the webview for Compress Deck (JPEG and/or PNG bytes, or an error).
+      const id = int(raw.id, 1, 1e9);
+      if (!id) return null;
+      const bytes = (v) => (v instanceof Uint8Array ? v : v instanceof ArrayBuffer ? new Uint8Array(v) : null);
+      const out = { type: raw.type, id };
+      const jpeg = bytes(raw.jpeg);
+      const png = bytes(raw.png);
+      if (jpeg && jpeg.length > 4 && jpeg.length <= MAX_IMAGE_BYTES && jpeg[0] === 0xff && jpeg[1] === 0xd8) out.jpeg = jpeg;
+      if (png && png.length <= MAX_IMAGE_BYTES && isPng(png)) out.png = png;
+      if (typeof raw.error === 'string') out.error = raw.error.slice(0, 300);
+      else if (!out.jpeg && !out.png) out.error = 'no picture came back';
       return out;
     }
     case 'pngFailed':

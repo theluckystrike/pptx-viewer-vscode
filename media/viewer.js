@@ -54,6 +54,8 @@
       if (m.pro && typeof m.pro === 'object') applyPro(m.pro);
     } else if (m.type === 'exportSlides') {
       exportSlides(m.id, m.format === 'jpeg' ? 'jpeg' : 'png');
+    } else if (m.type === 'shrinkImage') {
+      shrinkImage(m);
     } else if (m.type === 'exportCancel') {
       if (exportJob && exportJob.id === m.id) exportJob.cancelled = true;
     } else if (m.type === 'config') {
@@ -673,6 +675,40 @@
     if (exportJob === job) exportJob = null;
     status('');
     vscode.postMessage({ type: 'exportDone', id, failed, cancelled: job.cancelled });
+  }
+
+  // ---- Zovo Pro Compress Deck: decode one picture of the deck, resize it, encode it as JPEG and/or PNG ----
+  // The host sends the picture bytes and the size it needs; nothing is shown and nothing leaves the webview.
+  // Pictures are done one at a time, in the order the host sends them.
+  let shrinkChain = Promise.resolve();
+  function shrinkImage(m) {
+    shrinkChain = shrinkChain.then(() => shrinkOne(m), () => shrinkOne(m));
+  }
+  async function shrinkOne(m) {
+    const reply = { type: 'shrunkImage', id: m.id };
+    let bmp = null;
+    try {
+      const w = Math.max(1, Math.round(Number(m.width) || 0));
+      const h = Math.max(1, Math.round(Number(m.height) || 0));
+      if (!(m.data instanceof Uint8Array) || w > 16384 || h > 16384) throw new Error('bad picture request');
+      const blob = new Blob([m.data], { type: m.mime === 'image/png' ? 'image/png' : 'image/jpeg' });
+      bmp = await createImageBitmap(blob, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' });
+      const canvas = new OffscreenCanvas(w, h);
+      const ctx = canvas.getContext('2d');
+      // A JPEG has no transparency: paint white first so no pixel turns black.
+      if (m.jpeg && !m.png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
+      ctx.drawImage(bmp, 0, 0, w, h);
+      if (m.jpeg) {
+        const q = Number(m.quality);
+        reply.jpeg = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/jpeg', quality: q > 0 && q <= 1 ? q : 0.82 })).arrayBuffer());
+      }
+      if (m.png) reply.png = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer());
+    } catch (e) {
+      reply.error = String((e && e.message) || e || 'unknown error');
+    } finally {
+      if (bmp && bmp.close) bmp.close();
+    }
+    vscode.postMessage(reply);
   }
 
   function pngFailed(e) {

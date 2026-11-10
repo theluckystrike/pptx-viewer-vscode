@@ -1,7 +1,7 @@
 'use strict';
 // PPTX Viewer Pro on top of the shared Zovo license module (src/license, copied unchanged from
-// factory/sprint/license). Pro features: export every slide as PNG files, export the deck as one PDF, and convert
-// a folder of decks to Markdown with speaker notes. Everything that was free stays free.
+// factory/sprint/license). Pro features: export every slide as PNG files, export the deck as one PDF, convert
+// a folder of decks to Markdown with speaker notes, and compress a deck (smaller pictures, a new file). Everything that was free stays free.
 // Rules: nothing about Pro shows on open; each Pro feature works TRIAL_USES times on this computer first (a try is
 // used only when a file was really written); after that a click explains it once (a modal the user started) with
 // the ways to unlock. No network except what the user starts (the GitHub Sponsors unlock, or a page in the browser).
@@ -24,6 +24,10 @@ const FEATURES = {
   markdownBatch: {
     title: 'Decks in a folder to Markdown',
     detail: 'Converts every PowerPoint deck in a folder and its subfolders (.pptx, .ppsx, .potx, .pptm and old .ppt) to Markdown with titles, bullet levels, tables and speaker notes: one .md file per deck, or one file for all of them. Good for search, docs and AI tools.'
+  },
+  compress: {
+    title: 'Compress deck',
+    detail: 'Saves a smaller copy of the deck next to it. Pictures that are larger than they are shown are made smaller for screen, email or print, and unused or duplicate media files are removed. The copy still opens in PowerPoint, Keynote and LibreOffice. The original deck is not changed.'
   }
 };
 

@@ -44,7 +44,7 @@ function combinedMarkdown(items) {
   return lines.join('\n');
 }
 
-function createExportTools({ vscode, provider, pro, readDeck }) {
+function createExportTools({ vscode, provider, pro, readDeck, compress }) {
   let seq = 0;
   const jobs = new Map(); // id -> job
 
@@ -241,16 +241,17 @@ function createExportTools({ vscode, provider, pro, readDeck }) {
     return written;
   }
 
-  // The Export button and "PPTX: Export (Pro)": one quick pick with the three Pro exports.
+  // The Export button and "PPTX: Export (Pro)": one quick pick with the Pro exports and Compress Deck.
   async function menu() {
     const tag = (f) => { const l = pro.label(f); return l ? l : ''; };
     const pick = await vscode.window.showQuickPick([
       { label: 'Export all slides as PNG', description: tag('images'), id: 'png' },
       { label: 'Export the deck as PDF', description: tag('pdf'), id: 'pdf' },
       { label: 'Convert decks in a folder to Markdown with notes', description: tag('markdownBatch'), id: 'md' },
+      ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
     ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 3 free tries on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
-    return { png: exportPngs, pdf: exportPdf, md: () => markdownBatch() }[pick.id]();
+    return { png: exportPngs, pdf: exportPdf, md: () => markdownBatch(), compress: () => compress() }[pick.id]();
   }
 
   return { exportPngs, exportPdf, markdownBatch, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };

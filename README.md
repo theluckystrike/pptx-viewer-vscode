@@ -16,7 +16,7 @@ PPTX Viewer opens PowerPoint decks right in VS Code: `.pptx`, `.ppsx`, `.potx` a
 - See each slide with thumbnails and its speaker notes. Zoom in on small print, or scroll through the whole deck like a document.
 - Search titles, bullets, table cells and notes across the whole deck, then jump to the slide.
 - Copy one slide or the whole deck as clean Markdown for a README, an issue or a chat with an AI assistant.
-- Optional Zovo Pro (USD 19 once, for every Zovo viewer): export all slides as PNG files or the deck as one PDF, and convert a folder of decks to Markdown with speaker notes. Each one works 3 times for free. Everything above stays free.
+- Optional Zovo Pro (USD 19 once, for every Zovo viewer): export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, and Compress Deck, which saves a smaller copy of a deck with big photos. Each one works 3 times for free. Everything above stays free.
 
 ## Quick start
 
@@ -117,11 +117,17 @@ Click Export in the toolbar, or run "PPTX: Export (Pro)..." from the Command Pal
 
 The pictures are drawn by the same code that shows the slides, on your computer. No LibreOffice, no PowerPoint, no upload.
 
+### Compress Deck (Zovo Pro)
+
+Run "PPTX: Compress Deck: Shrink Pictures (Pro)...", pick it in the Export menu, or right-click a `.pptx` file in the Explorer. Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
+
+It writes a new file, `deck (compressed).pptx`, next to the deck. The original is never changed. The message says how much smaller the copy is, and "Show Details" lists every picture with its size before and after. EMF, WMF, SVG, GIF, video and audio are kept as they are.
+
 ## Free and Zovo Pro
 
 Everything you could do before stays free: viewing, Present, speaker notes, search, thumbnails and the outline, copying or saving one slide as PNG, and Copy as Markdown for a slide or the whole deck.
 
-Zovo Pro adds the three exports above. Each one works 3 times on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, or have a monthly sponsorship of USD 10 or more that is still running, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The "$15 one time" and "$5 a month" tiers on the same page are for Obsidian plugins and do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
+Zovo Pro adds the three exports and Compress Deck above. Each one works 3 times on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, or have a monthly sponsorship of USD 10 or more that is still running, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The "$15 one time" and "$5 a month" tiers on the same page are for Obsidian plugins and do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
 
 ## Privacy and security
 
@@ -129,7 +135,7 @@ Everything runs on your machine. The extension makes no network calls and has no
 
 ## Known limits
 
-- It is a viewer. It doesn't edit slides. A single slide can be saved as PNG; all slides as PNG or PDF are Zovo Pro. Present mode has no presenter view or timer.
+- It is a viewer. It doesn't edit slides. Compress Deck only writes a smaller copy. A single slide can be saved as PNG; all slides as PNG or PDF are Zovo Pro. Present mode has no presenter view or timer.
 - Old binary `.ppt` files (PowerPoint 97 to 2003) show text only: no pictures, shapes, tables or layout. Bullet levels show flat.
 - Fonts that are not installed on your machine are replaced by a close match (Carlito for Calibri, Caladea for Cambria, then a common sans or serif font), so line breaks can differ a little from PowerPoint.
 - Table styles from the theme are not always drawn. The table text is always correct.

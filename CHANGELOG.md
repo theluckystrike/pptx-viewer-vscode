@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.2 (2026-11-10)
+
+- New Zovo Pro tool: Compress Deck. It saves a smaller copy of a deck, `deck (compressed).pptx`, next to it. The original is never changed.
+- Each photo is made as small as the largest place it fills on a slide, for Screen (150 ppi), Email (96 ppi) or Print (220 ppi), and saved as JPEG at quality 82. Pictures with transparency stay PNG. A large PNG photo with no transparency may become a JPEG.
+- Media files that no slide uses are removed, and a file stored twice is kept once. EMF, WMF, SVG, GIF, video and audio stay as they are.
+- The message shows the size before and after, with Open, Reveal and Show Details. Show Details lists each picture. Cancel stops it and writes no file.
+- It is in the Export (Pro) menu, the Command Palette and the Explorer menu of `.pptx` files. It works 3 times for free, like the other Pro tools. Nothing that was free changed.
+
 ## 0.5.1 (2026-11-10)
 
 - "More free viewers" now starts with the Zovo extensions most related to this one. Picking one opens its Marketplace page, where you choose to install it.

@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer & PowerPoint Preview, PPT Presentation Slideshow",
   "description": "Free, offline, no LibreOffice. Present with notes. PPTX viewer, PPT viewer and PowerPoint slide viewer for .pptx, .ppsx, .potx and old .ppt decks: full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -196,6 +196,11 @@
         "category": "PPTX"
       },
       {
+        "command": "pptxViewer.compressDeck",
+        "title": "Compress Deck: Shrink Pictures (Pro)...",
+        "category": "PPTX"
+      },
+      {
         "command": "pptxViewer.getPro",
         "title": "Get Zovo Pro (USD 19 once, all 22 Zovo extensions)",
         "category": "Zovo Pro"
@@ -254,6 +259,11 @@
           "command": "pptxViewer.decksToMarkdown",
           "when": "explorerResourceIsFolder && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@90"
+        },
+        {
+          "command": "pptxViewer.compressDeck",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@91"
         }
       ],
       "commandPalette": [
@@ -323,6 +333,10 @@
         },
         {
           "command": "pptxViewer.decksToMarkdown",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
+          "command": "pptxViewer.compressDeck",
           "when": "config.pptxViewer.showProFeatures"
         },
         {
@@ -440,7 +454,7 @@
         "pptxViewer.showProFeatures": {
           "type": "boolean",
           "default": true,
-          "description": "Show the Zovo Pro exports (all slides as PNG, the deck as PDF, decks in a folder to Markdown) and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
+          "description": "Show the Zovo Pro exports (all slides as PNG, the deck as PDF, decks in a folder to Markdown), Compress Deck and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
         }
       }
     },

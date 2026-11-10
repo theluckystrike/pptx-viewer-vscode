@@ -10,6 +10,7 @@ const { createRatingPrompt } = require('./rate');
 const { registerSupport, commandUris, showLinks } = require('./support');
 const { createPro } = require('./pro');
 const { createExportTools } = require('./exportTools');
+const { createCompressTool } = require('./compressTool');
 
 let rating = { success() {}, failure() {} };
 
@@ -187,6 +188,8 @@ class PptxEditorProvider {
         if (this.tools) { this.active = entry; this.tools.menu(); }
       } else if (m.type === 'exportSlide' || m.type === 'exportDone') {
         if (this.tools) this.tools.onMessage(entry, m);
+      } else if (m.type === 'shrunkImage') {
+        if (this.compress) this.compress.onMessage(entry, m);
       } else if (m.type === 'rendered') {
         entry.rendered = m;
         if (entry.waitRender && !entry.counted) { entry.counted = true; rating.success(); }
@@ -214,6 +217,7 @@ class PptxEditorProvider {
       disposed = true;
       this.entries.delete(entry);
       if (this.tools) this.tools.onPanelClosed(entry);
+      if (this.compress) this.compress.onPanelClosed(entry);
       if (entry.zen) { entry.zen = false; vscode.commands.executeCommand('workbench.action.toggleZenMode').then(undefined, () => {}); }
       clearTimeout(timer);
       if (this.active === entry) this.active = null;
@@ -261,10 +265,12 @@ function activate(context) {
   rating = createRatingPrompt({ vscode, context, extensionId: 'zovo.pptx-slide-viewer', section: 'pptxViewer', name: 'PPTX Viewer' });
   registerSupport({ vscode, context, prefix: 'pptxViewer', selfId: 'zovo.pptx-slide-viewer' });
   const provider = new PptxEditorProvider(context);
-  // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, decks in a folder to Markdown. Local checks only.
+  // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, decks in a folder to Markdown, Compress Deck.
+  // Local checks only.
   const pro = createPro({ vscode, context });
   provider.pro = pro;
-  provider.tools = createExportTools({ vscode, provider, pro, readDeck });
+  provider.compress = createCompressTool({ vscode, provider, pro, viewType: VIEW_TYPE });
+  provider.tools = createExportTools({ vscode, provider, pro, readDeck, compress: provider.compress.compressDeck });
   pro.ready.then(() => provider.postPro(), () => {});
   context.subscriptions.push(pro.onDidChange(() => provider.postPro()));
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('pptxViewer.showProFeatures')) provider.postPro(); }));
@@ -274,6 +280,7 @@ function activate(context) {
     vscode.commands.registerCommand('pptxViewer.exportSlidesPng', () => provider.tools.exportPngs()),
     vscode.commands.registerCommand('pptxViewer.exportPdf', () => provider.tools.exportPdf()),
     vscode.commands.registerCommand('pptxViewer.decksToMarkdown', (uri) => provider.tools.markdownBatch(uri instanceof vscode.Uri ? uri : undefined)),
+    vscode.commands.registerCommand('pptxViewer.compressDeck', (arg) => provider.compress.compressDeck(arg instanceof vscode.Uri ? { uri: arg } : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
   );
   context.subscriptions.push(
     vscode.window.registerCustomEditorProvider(VIEW_TYPE, provider, {
