@@ -8,6 +8,8 @@
 - The Export, Markdown and Compress Deck picks end with "Get Zovo Pro now, USD 19 once (card, no account)". It is not shown once you have Zovo Pro.
 - The Pro tools are in the "PPTX Viewer Pro" group of the Command Palette, and the exports work there without a deck open: they ask for one.
 - README: the first screen is now one line on what the viewer does, the screenshot, then what Zovo Pro adds.
+- The Zovo Pro link now offers card payment first.
+- The rating ask now waits until your second file, 30 minutes or more after the first, and never shows when a window opens.
 
 ## 0.5.2 (2026-11-10)
 

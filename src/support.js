@@ -710,7 +710,8 @@ function moneyLinks(prefix) {
   const c = commandIds(prefix);
   const out = [];
   if (PRO) {
-    out.push({ label: `Zovo Pro, USD ${PRO.usd}`, href: `command:${PRO.getPro}`, title: `Zovo Pro: USD ${PRO.usd} once, for the Pro tools in every Zovo extension` });
+    // CARD2: footerHtml adds the surface argument (["footer"]) so a card checkout from this link is tagged _footer.
+    out.push({ label: `Zovo Pro, USD ${PRO.usd}`, href: `command:${PRO.getPro}`, title: `Zovo Pro: USD ${PRO.usd} once, for the Pro tools in every Zovo extension`, surface: 'footer' });
     if (paypalUrl()) {
       out.push(PRO.payWithPayPal
         ? { label: 'PayPal', href: `command:${PRO.payWithPayPal}`, title: `Pay for Zovo Pro with PayPal (USD ${PRO.usd})` }
@@ -724,7 +725,10 @@ function moneyLinks(prefix) {
 }
 
 const FOOTER_CSS = [
-  '.zovo-support{font-size:11px;line-height:16px;padding:2px 8px;color:var(--vscode-descriptionForeground);opacity:.8;white-space:nowrap}',
+  // CARD2 (CONV4: "Zovo Pro, USD" was cut at a 746 px editor): each link keeps its words together; the line breaks
+  // between links, so "Hide" (last) wraps first.
+  '.zovo-support{font-size:11px;line-height:16px;padding:2px 8px;color:var(--vscode-descriptionForeground);opacity:.8;white-space:normal}',
+  '.zovo-support a{white-space:nowrap}',
   '.zovo-support:hover,.zovo-support:focus-within{opacity:1}',
   '.zovo-support a{color:var(--vscode-textLink-foreground);text-decoration:none}',
   '.zovo-support a:hover,.zovo-support a:focus{text-decoration:underline}',
@@ -747,7 +751,7 @@ function footerHtml(prefix, show, extraClass) {
   return `<div class="${cls}" id="zovo-support">`
     + (reviewUrl(SELF_ID) ? `<a href="${reviewUrl(SELF_ID)}" title="Rate or review this extension on ${STORE === 'openvsx' ? 'Open VSX' : 'the Marketplace'}">Rate</a>` + sep : '')
     + `<a href="command:${c.more}" title="Other free extensions by Zovo">More free viewers</a>` + sep
-    + moneyLinks(prefix).map((l) => `<a href="${l.href}" title="${l.title}">${l.label}</a>` + sep).join('')
+    + moneyLinks(prefix).map((l) => `<a href="${l.href}${l.surface ? '?' + encodeURIComponent(JSON.stringify([l.surface])) : ''}" title="${l.title}">${l.label}</a>` + sep).join('')
     + `<a href="command:workbench.action.openSettings?${settingArg}" title="Hide these links">Hide</a>`
     + '</div>';
 }
@@ -787,7 +791,7 @@ function registerSupport(opts) {
     if (rows.length === 1 && rows[0].link) { await open(rows[0].link.url); return; }
     const pick = await vscode.window.showQuickPick(rows, { placeHolder: 'Pick a way to support the developer' });
     if (!pick) return;
-    if (pick.command) { await vscode.commands.executeCommand(pick.command); return; }
+    if (pick.command) { await vscode.commands.executeCommand(pick.command, 'support'); return; } // CARD2 surface tag
     await open(pick.link.url);
   }
 
