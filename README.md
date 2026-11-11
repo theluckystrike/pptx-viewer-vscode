@@ -6,7 +6,7 @@ PPTX Viewer opens PowerPoint decks right in VS Code: `.pptx`, `.ppsx`, `.potx` a
 
 *A real VS Code window running version 0.4.0 on a public 197 MB, 42-slide deck from the U.S. Geological Survey (public domain). The first slide showed in about 5 seconds.*
 
-Zovo Pro: USD 19 once, every Zovo tool. The viewer stays free; Pro adds Compress Deck, Export all slides as PNG, Export the deck as PDF and Decks in a folder to Markdown ([see below](#export-slides-and-decks-zovo-pro)).
+Zovo Pro: USD 19 once, every Zovo tool. The viewer stays free; Pro adds Compress Deck, Export all slides as PNG, Export the deck as PDF, Compare Two Decks and Decks in a folder to Markdown ([see below](#export-slides-and-decks-zovo-pro)).
 
 <p><a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/v/zovo.pptx-slide-viewer" alt="Version"></a> <a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/i/zovo.pptx-slide-viewer" alt="Installs"></a> <a href="https://open-vsx.org/extension/zovo/pptx-slide-viewer"><img src="https://img.shields.io/open-vsx/v/zovo/pptx-slide-viewer" alt="Open VSX"></a></p>
 
@@ -20,7 +20,7 @@ Check a deck that a script, python-pptx or an AI agent (Claude Code, Copilot, Cu
 - See each slide with thumbnails and its speaker notes. Zoom in on small print, or scroll through the whole deck like a document.
 - Search titles, bullets, table cells and notes across the whole deck, then jump to the slide.
 - Copy one slide or the whole deck as clean Markdown for a README, an issue or a chat with an AI assistant.
-- Optional Zovo Pro (USD 19 once, for every Zovo viewer): export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, and Compress Deck, which saves a smaller copy of a deck with big photos. Each one works 3 times for free. Everything above stays free.
+- Optional Zovo Pro (USD 19 once, for every Zovo viewer): export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, compare two versions of a deck slide by slide, and Compress Deck, which saves a smaller copy of a deck with big photos. Each one works 3 times for free. Everything above stays free.
 
 ## Quick start
 
@@ -121,6 +121,12 @@ Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro)..." from the 
 
 The pictures are drawn by the same code that shows the slides, on your computer. No LibreOffice, no PowerPoint, no upload.
 
+### Compare Two Decks (Zovo Pro)
+
+Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Compare Two Decks (Pro)...", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Pick the other deck, or the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. With two decks selected in the Explorer, the older file is the "before" deck and no picker shows.
+
+The slides are lined up by title and text, so inserted, deleted and moved slides are found. For each slide that stays, the report lists changed titles, body text word by word (deleted words struck through), speaker notes, tables, swapped pictures and layout changes. "Open slide N" jumps to that slide in the viewer. Save the report as HTML, or the change list as CSV or Markdown. A free try is used only when the report shows.
+
 ### Compress Deck (Zovo Pro)
 
 Run "PPTX Viewer Pro: Compress Deck: Shrink Pictures (Pro)...", pick it in the Export menu, or right-click a `.pptx` file in the Explorer. Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
@@ -131,7 +137,7 @@ It writes a new file, `deck (compressed).pptx`, next to the deck. The original i
 
 Everything you could do before stays free: viewing, Present, speaker notes, search, thumbnails and the outline, copying or saving one slide as PNG, and Copy as Markdown for a slide or the whole deck.
 
-Zovo Pro adds the three exports and Compress Deck above. Each one works 3 times on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, or have a monthly sponsorship of USD 10 or more that is still running, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The "$15 one time" and "$5 a month" tiers on the same page are for Obsidian plugins and do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
+Zovo Pro adds the three exports, Compare Two Decks and Compress Deck above. Each one works 3 times on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, or have a monthly sponsorship of USD 10 or more that is still running, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The "$15 one time" and "$5 a month" tiers on the same page are for Obsidian plugins and do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
 
 ## Privacy and security
 

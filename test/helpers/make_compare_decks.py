@@ -72,6 +72,17 @@ def main(out):
     del b2[200]
     b2.append(b2.pop(5))
     build(j('big-b.pptx'), slides=b2)
+    # only reordered: Risks moved to the front, nothing else changed
+    r = list(SLIDES); r.insert(0, r.pop(3))
+    build(j('reordered.pptx'), slides=r)
+    # a heavy deck: 1200 slides and a 24 MB picture that does not compress, to check memory stays bounded
+    heavy = [('Topic %d' % i, ['Fact %d one' % i, 'Fact %d two' % i], '') for i in range(1200)]
+    build(j('heavy-a.pptx'), slides=heavy)
+    p = Presentation(j('heavy-a.pptx'))
+    p.slides[0].shapes.add_picture(io.BytesIO(png(99, 2900, 2800)), Inches(1), Inches(1), Inches(4), Inches(3))
+    heavy_edit = p.slides[600].shapes.title
+    heavy_edit.text = 'Topic 600 renamed'
+    p.save(j('heavy-b.pptx'))
     open(j('broken.pptx'), 'wb').write(open(j('base.pptx'), 'rb').read()[:3000])
     open(j('empty.pptx'), 'wb').write(b'')
     # a password-protected package looks like an OLE file holding "EncryptedPackage"

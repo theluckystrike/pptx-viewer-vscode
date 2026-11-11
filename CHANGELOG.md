@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.4 (2026-11-11)
+
+- New Pro tool: Compare Two Decks. Right-click a deck in the Explorer and pick "Compare Two Decks (Pro)...", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Compare with another deck, or with the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. Two decks selected in the Explorer are compared right away, the older file first.
+- The slides are lined up by title and text, so inserted, deleted and moved slides are found. For each slide that stays, the report shows changed titles, body text word by word with deleted words struck through, speaker notes, tables, swapped pictures and layout changes.
+- The report opens in a tab next to the deck. "Open slide N" jumps to that slide in the viewer. Save the report as HTML, or the change list as CSV or Markdown.
+- It has 3 free tries like the other Pro tools. A try counts only when the report shows: Escape, Cancel, identical decks and a broken or password-protected file use none.
+
 ## 0.5.3 (2026-11-11)
 
 - Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer for "Export Slides as PNG (Pro)..." and "Export Deck as PDF (Pro)...". The deck opens in the viewer and the export runs there. With several decks selected, each one is exported in turn.

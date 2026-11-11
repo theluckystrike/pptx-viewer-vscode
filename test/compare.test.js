@@ -76,6 +76,29 @@ test('300 slides in bounded time and memory, one insert, one delete, one move, o
   assert.equal(r.summary.unchanged, 297);
 });
 
+test('only reordered: one slide moved, no other change', () => {
+  const r = cmp('base.pptx', 'reordered.pptx');
+  assert.equal(r.noChanges, false);
+  assert.deepEqual(r.entries.filter((e) => e.status !== 'unchanged').map((e) => [e.status, e.title, e.a, e.b]), [['moved', 'Risks', 4, 1]]);
+  assert.deepEqual([r.summary.moved, r.summary.changed, r.summary.inserted, r.summary.deleted, r.summary.unchanged], [1, 0, 0, 0, 5]);
+  assert.match(C.toCsv(r), /4,1,moved,Risks,position,4,1/);
+});
+
+test('heavy real deck: 1200 slides and a 24 MB picture, memory and time bounded, picture added + one title found', () => {
+  const sz = fs.statSync(D('heavy-b.pptx')).size;
+  assert.ok(sz > 20 * 1024 * 1024, 'fixture is ' + sz + ' bytes');
+  global.gc && global.gc();
+  const before = process.memoryUsage();
+  const t0 = Date.now();
+  const r = cmp('heavy-a.pptx', 'heavy-b.pptx');
+  const ms = Date.now() - t0;
+  const grew = process.memoryUsage().rss - before.rss;
+  assert.ok(ms < 20000, 'took ' + ms + ' ms');
+  assert.ok(grew < 400 * 1024 * 1024, 'rss grew ' + grew);
+  assert.deepEqual([r.summary.slidesBefore, r.summary.slidesAfter, r.summary.changed, r.summary.unchanged], [1200, 1200, 2, 1198]);
+  assert.deepEqual(r.entries.filter((e) => e.status === 'changed').map((e) => [e.a, e.changes.map((c) => c.kind).join('+')]), [[1, 'picture'], [601, 'title']]);
+});
+
 test('a worst case (600 slides, nothing alike) stays bounded', () => {
   const mk = (p) => ({ slides: Array.from({ length: 600 }, (_, i) => ({ index: i + 1, title: p + i, fallbackTitle: '', body: [p + ' line ' + i], notes: [], tables: [], pics: [], layout: '' })) });
   const t0 = Date.now();
@@ -177,7 +200,7 @@ test('host: another file -> report tab, one try used only after the report shows
   assert.equal(t.log.panels.length, 1);
   assert.match(t.log.panels[0].html, /Open slide 5/);
   assert.equal(t.pro.left('compare'), TRIAL_USES - 1);
-  assert.deepEqual(t.log.picks[0].items.map((i) => i.id), ['file', 'nohead', BUY_ROW_ID]);
+  assert.deepEqual(t.log.picks[0].items.map((i) => i.id), ['file', BUY_ROW_ID]);
   // Open slide 5 goes to the viewer of the open deck
   await t.log.panels[0].send({ type: 'openSlide', slide: 5 });
   assert.deepEqual(t.log.posted.pop(), { type: 'goto', slide: 5 });
@@ -264,6 +287,29 @@ test('Git: a real temp repo. Tracked and changed -> HEAD offered and compared; u
     assert.equal(r.result.summary.inserted, 1);
     assert.deepEqual(t.log.picks[0].items.map((i) => i.id), ['file', 'head', BUY_ROW_ID]);
     assert.equal(t.pro.left('compare'), TRIAL_USES - 1);
+    // no Git when the workspace is not trusted; nothing from the repository config runs (fsmonitor, clean filter)
+    const marker = path.join(repo, 'ran.txt');
+    const hook = path.join(repo, 'hook.sh');
+    fs.writeFileSync(hook, '#!/bin/sh\ntouch "' + marker + '"\ncat\n', { mode: 0o755 });
+    g('config', 'core.fsmonitor', hook);
+    g('config', 'filter.evil.clean', hook);
+    g('config', 'diff.external', hook);
+    fs.writeFileSync(path.join(repo, '.gitattributes'), '*.pptx filter=evil diff=evil\n');
+    g('config', 'diff.evil.textconv', hook);
+    const h2 = await gitHeadVersion(deck);
+    assert.ok(h2.bytes && h2.bytes.length > 0);
+    assert.equal(fs.existsSync(marker), false, 'a program from the repository config ran');
+    const un = harness({ pick: [] });
+    un.vscode.workspace.isTrusted = false;
+    let called = 0;
+    const tool2 = createCompareTool({ vscode: un.vscode, provider: un.provider, pro: un.pro, viewType: 'pptxViewer.preview', gitHead: async () => { called++; return { reason: 'x' }; } });
+    await tool2.compareDecks(un.Uri.file(deck));
+    assert.equal(called, 0);
+    assert.deepEqual(un.log.picks[0].items.map((i) => i.id), ['file', BUY_ROW_ID]);
+    // outside a repository the Git row is not shown at all
+    const nr = harness({ pick: [] });
+    await nr.tool.compareDecks(nr.Uri.file(D('base.pptx')));
+    assert.deepEqual(nr.log.picks[0].items.map((i) => i.id), ['file', BUY_ROW_ID]);
     // chosen "not available" row: explains, no try
     const u = harness({ pick: ['nohead'] });
     await u.tool.compareDecks(u.Uri.file(path.join(repo, 'untracked.pptx')));
@@ -280,6 +326,4 @@ test('package.json and webview: the Explorer entry, the palette title, the goto 
   assert.equal(m[m.length - 1].command, 'pptxViewer.compareDecks');
   assert.equal(m[m.length - 1].group, '7_modification@92');
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'media', 'viewer.js'), 'utf8'), /m\.type === 'goto'/);
-  const run = (txt) => spawnSync('python3', [path.join(__dirname, '..', '..', 'x')], {});
-  assert.ok(run);
 });

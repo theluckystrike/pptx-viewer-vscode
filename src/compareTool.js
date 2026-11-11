@@ -16,7 +16,7 @@ const VIEWER_TIMEOUT_MS = 20000;
 
 function git(cwd, args, o) {
   return new Promise((resolve) => {
-    execFile('git', ['-c', 'core.quotepath=off', ...args], { cwd, timeout: GIT_TIMEOUT_MS, maxBuffer: GIT_MAX_BYTES, encoding: 'buffer', windowsHide: true, ...(o || {}) }, (err, stdout) => {
+    execFile('git', ['-c', 'core.quotepath=off', '-c', 'core.fsmonitor=false', ...args], { cwd, timeout: GIT_TIMEOUT_MS, maxBuffer: GIT_MAX_BYTES, encoding: 'buffer', windowsHide: true, ...(o || {}) }, (err, stdout) => {
       resolve({ code: err ? (typeof err.code === 'number' ? err.code : -1) : 0, out: stdout || Buffer.alloc(0) });
     });
   });
@@ -31,10 +31,10 @@ async function gitHeadVersion(file) {
   const rel = path.relative(require('fs').realpathSync(root), require('fs').realpathSync(file)).split(path.sep).join('/');
   if ((await git(root, ['ls-files', '--error-unmatch', '--', rel])).code !== 0) return { reason: 'not tracked by Git' };
   if ((await git(root, ['cat-file', '-e', 'HEAD:' + rel])).code !== 0) return { reason: 'not committed yet' };
-  const d = await git(root, ['diff', '--quiet', 'HEAD', '--', rel]);
-  if (d.code === 0) return { reason: 'same as the last commit' };
-  const show = await git(root, ['show', 'HEAD:' + rel]);
+  // The committed blob is compared byte for byte with the file (no git diff, so no clean filter or external diff runs).
+  const show = await git(root, ['cat-file', 'blob', 'HEAD:' + rel]);
   if (show.code !== 0) return { reason: 'could not read it from Git' };
+  if (show.out.equals(require('fs').readFileSync(file))) return { reason: 'same as the last commit' };
   return { bytes: new Uint8Array(show.out.buffer, show.out.byteOffset, show.out.length), rel };
 }
 
@@ -124,10 +124,11 @@ function createCompareTool({ vscode, provider, pro, viewType, gitHead }) {
     if (!OOXML_EXT.test(name)) return warn(name + (/\.(ppt|pps|pot)$/i.test(name) ? ' is an old PowerPoint 97-2003 file. Save it as .pptx in PowerPoint first, then compare.' : ' is not a .pptx deck.'));
     let head = null;
     if (!other && !useHead) {
-      if (uri.scheme === 'file') head = await readGit(uri.fsPath);
+      // Git runs only in a trusted workspace (a repository's own config could name programs to run).
+      if (uri.scheme === 'file' && vscode.workspace.isTrusted !== false) head = await readGit(uri.fsPath);
       const rows = [{ label: 'Another .pptx file...', description: 'pick the deck to compare with', id: 'file' }];
       if (head && head.bytes) rows.push({ label: 'Git HEAD version', description: 'the last commit of ' + name, id: 'head' });
-      else if (head) rows.push({ label: 'Git HEAD version (not available)', description: head.reason, detail: 'Needs a deck that is tracked by Git and changed since the last commit.', id: 'nohead' });
+      else if (head && head.reason !== 'not in a Git repository') rows.push({ label: 'Git HEAD version (not available)', description: head.reason, detail: 'Needs a deck that is tracked by Git and changed since the last commit.', id: 'nohead' });
       const pick = await vscode.window.showQuickPick([...rows, ...pro.buyRowItem()], { title: 'Compare ' + name + ' with... (Zovo Pro)', placeHolder: 'The open deck is the new one. Pick what it is compared with.' });
       if (!pick) return;
       if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
@@ -142,7 +143,7 @@ function createCompareTool({ vscode, provider, pro, viewType, gitHead }) {
     let bytesB; let bytesA; let nameA;
     try { bytesB = await vscode.workspace.fs.readFile(uri); } catch (e) { return warn('Could not read ' + name + ': ' + ((e && e.message) || e)); }
     if (useHead) {
-      if (!head) head = uri.scheme === 'file' ? await readGit(uri.fsPath) : { reason: 'not a local file' };
+      if (!head) head = uri.scheme !== 'file' ? { reason: 'not a local file' } : vscode.workspace.isTrusted === false ? { reason: 'in a workspace that is not trusted' } : await readGit(uri.fsPath);
       if (!head.bytes) return say('No Git version to compare: ' + name + ' is ' + head.reason + '.');
       bytesA = head.bytes; nameA = name + ' (Git HEAD)';
     } else {
