@@ -11,6 +11,9 @@ const PRO_ENABLED = true;
 const SKU = 'pptx-pro';
 const TRIAL_USES = 3;
 const TRIAL_KEY = 'pptxViewer.proTrial';
+// ENTRY1: the last row of every Pro quick pick (Export, the Markdown mode and the Compress Deck size). Hidden for Pro.
+const BUY_ROW_LABEL = 'Get Zovo Pro now, USD 19 once (card, no account)';
+const BUY_ROW_ID = 'zovoProBuyRow';
 
 const FEATURES = {
   images: {
@@ -65,6 +68,11 @@ function createPro({ vscode, context, license, enabled }) {
     vscode.window.setStatusBarMessage('PPTX Viewer: free try of ' + FEATURES[f].title.toLowerCase() + ' used, ' + n + ' left on this computer.', 6000);
   }
 
+  // The buy row: [] for a Pro user, else one item to append last to a Pro quick pick. Choosing it runs buyNow().
+  const buyRowItem = () => (pro() ? [] : [{ label: BUY_ROW_LABEL, id: BUY_ROW_ID, buyRow: true }]);
+  // The one place that starts the purchase from a pick (surface hint 'menu' for the license module).
+  const buyNow = () => lic.getPro({ surface: 'menu' });
+
   // pptxViewer.showProFeatures = false hides the Export button and the Pro commands (the "do not show again" for Pro).
   const shown = () => pro() || vscode.workspace.getConfiguration('pptxViewer').get('showProFeatures', true) !== false;
 
@@ -76,10 +84,15 @@ function createPro({ vscode, context, license, enabled }) {
     commit,
     left,
     isPro: pro,
+    buyRowItem,
+    isBuyRow,
+    buyNow,
     label: (f) => (pro() ? '' : left(f) > 0 ? 'Pro, ' + left(f) + ' free ' + (left(f) === 1 ? 'try' : 'tries') : 'Pro'),
     onDidChange: (fn) => lic.onDidChange(fn),
     license: lic
   };
 }
 
-module.exports = { createPro, FEATURES, SKU, TRIAL_USES, TRIAL_KEY, PRO_ENABLED, PRO_TOOLS };
+function isBuyRow(item) { return !!item && item.id === BUY_ROW_ID; }
+
+module.exports = { createPro, FEATURES, SKU, TRIAL_USES, TRIAL_KEY, PRO_ENABLED, PRO_TOOLS, BUY_ROW_LABEL, BUY_ROW_ID, isBuyRow };

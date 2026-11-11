@@ -9,6 +9,10 @@ const { isPng } = require('./protocol');
 
 const SLIDE_TIMEOUT_MS = 60000; // per slide; a slow slide resets the clock
 const DECK_EXT = /\.(pptx|ppsx|potx|pptm|ppt|pps|pot)$/i;
+// Decks whose slides the viewer draws, so PNG and PDF export work (the Explorer menu shows on these).
+const DRAWN_EXT = /\.(pptx|pptm|ppsx|potx)$/i;
+const LEGACY_EXT = /\.(ppt|pps|pot)$/i;
+const VIEWER_TIMEOUT_MS = 60000;
 const SKIP_DIRS = new Set(['node_modules', '.git', '.svn', '.hg', '__pycache__', '.venv', 'venv']);
 const MAX_DECKS = 2000;
 const MAX_DEPTH = 12;
@@ -44,7 +48,15 @@ function combinedMarkdown(items) {
   return lines.join('\n');
 }
 
-function createExportTools({ vscode, provider, pro, readDeck, compress }) {
+/** Explorer arguments (the right-clicked uri, then every selected uri) as a list of uris; [] from the palette. */
+function explorerUris(arg, list) {
+  const isUri = (u) => !!u && typeof u === 'object' && typeof u.scheme === 'string' && typeof u.path === 'string';
+  const all = Array.isArray(list) && list.some(isUri) ? list.filter(isUri) : isUri(arg) ? [arg] : [];
+  const seen = new Set();
+  return all.filter((u) => { const k = u.toString(); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+function createExportTools({ vscode, provider, pro, readDeck, compress, viewType = 'pptxViewer.preview' }) {
   let seq = 0;
   const jobs = new Map(); // id -> job
 
@@ -53,14 +65,70 @@ function createExportTools({ vscode, provider, pro, readDeck, compress }) {
   const nameOf = (u) => path.posix.basename(u.path);
   const dirOf = (u) => vscode.Uri.joinPath(u, '..');
 
-  function activeDeck() {
-    const e = provider.active || [...(provider.entries || [])].find((x) => x.panel && x.panel.visible);
-    if (!e || !e.deck) { say('Open a PowerPoint deck in PPTX Viewer first.'); return null; }
-    if (!e.rendered || !e.rendered.slides) {
-      say(e.deck.textOnly || /\.(ppt|pps|pot)$/i.test(e.uri.path) ? 'This deck is shown as text only, so there are no slide pictures to export. "Decks in a folder to Markdown" works for it.' : 'The slides are still being drawn. Try again in a moment.');
-      return null;
+  const TEXT_ONLY = 'This deck is shown as text only, so there are no slide pictures to export. "Decks in a folder to Markdown" works for it.';
+
+  // True when the viewer of this entry has drawn slide pictures; else says why not.
+  function hasPictures(e) {
+    if (e.rendered && e.rendered.slides) return true;
+    if (e.rendered) say(nameOf(e.uri) + ' has no slides to export.');
+    else if (e.loadError) say('Could not open ' + nameOf(e.uri) + ': ' + e.loadError);
+    else if (!e.deck) say('The deck is still loading. Try again in a moment.');
+    else if (e.deck.textOnly || LEGACY_EXT.test(e.uri.path) || e.waitRender === false) say(TEXT_ONLY);
+    else if (e.lastError) say(e.lastError);
+    else say('The slides are still being drawn. Try again in a moment.');
+    return false;
+  }
+
+  const sameUri = (a, b) => !!a && !!b && a.toString() === b.toString();
+  // Loaded and drawn, or known that it will not be drawn.
+  const settled = (e) => !!(e.loadError || e.rendered || e.lastError || (e.deck && e.waitRender === false));
+
+  // The viewer of a deck from the Explorer. The slide pictures are drawn by the viewer's webview, so a deck that is
+  // not open yet is opened in the viewer first, and the export runs there. null when it did not open in time.
+  async function viewerFor(uri) {
+    const find = () => [...(provider.entries || [])].find((e) => sameUri(e.uri, uri) && e.ready && settled(e));
+    let e = find();
+    if (e) return e;
+    if (![...(provider.entries || [])].some((x) => sameUri(x.uri, uri))) {
+      await vscode.commands.executeCommand('vscode.openWith', uri, viewType, { preview: false });
     }
-    return e;
+    const t0 = Date.now();
+    while (!(e = find()) && Date.now() - t0 < VIEWER_TIMEOUT_MS) await new Promise((r) => setTimeout(r, 100));
+    return e || null;
+  }
+
+  // The deck for an export: the right-clicked deck (opened in the viewer when needed), else the deck shown in the
+  // viewer, else one picked in a dialog. Asks for the free try (pro.check) before any other question.
+  async function deckFor(feature, uri) {
+    if (!uri) {
+      const e = provider.active || [...(provider.entries || [])].find((x) => x.panel && x.panel.visible);
+      if (e) return hasPictures(e) && (await pro.check(feature)) ? e : null;
+      const picked = await vscode.window.showOpenDialog({ title: 'Deck to export', canSelectFiles: true, canSelectFolders: false, canSelectMany: false, filters: { PowerPoint: ['pptx', 'pptm', 'ppsx', 'potx'] }, openLabel: 'Export' });
+      if (!picked || !picked[0]) return null;
+      uri = picked[0];
+    }
+    const name = nameOf(uri);
+    if (!DRAWN_EXT.test(name)) { say(LEGACY_EXT.test(name) ? TEXT_ONLY : name + ' is not a PowerPoint deck.'); return null; }
+    if (!(await pro.check(feature))) return null;
+    const e = await viewerFor(uri);
+    if (!e) { warn('The viewer for ' + name + ' did not finish drawing the slides, so nothing was exported.'); return null; }
+    return hasPictures(e) ? e : null;
+  }
+
+  // Explorer (uri, selected uris): each selected deck in turn, stopping at the first one that wrote nothing
+  // (Escape, cancel, no tries left). Palette and Export menu: one deck. Returns the result of the last deck.
+  async function eachDeck(feature, arg, list, run) {
+    const uris = explorerUris(arg, list);
+    const decks = uris.filter((u) => DRAWN_EXT.test(u.path));
+    if (!uris.length) { const e = await deckFor(feature); return e ? run(e) : undefined; }
+    if (!decks.length) return deckFor(feature, uris[0]);
+    let out;
+    for (const u of decks) {
+      const e = await deckFor(feature, u);
+      out = e ? await run(e) : undefined;
+      if (!out) break;
+    }
+    return out;
   }
 
   // Asks the webview for every slide picture. onSlide(n, bytes) is awaited per slide. Resolves
@@ -108,9 +176,10 @@ function createExportTools({ vscode, provider, pro, readDeck, compress }) {
   const progressOpts = (title) => ({ location: vscode.ProgressLocation.Notification, title, cancellable: true });
   const failedNote = (failed) => (failed && failed.length ? ' Slide' + (failed.length === 1 ? ' ' : 's ') + failed.join(', ') + (failed.length === 1 ? ' could' : ' could') + ' not be drawn and ' + (failed.length === 1 ? 'is' : 'are') + ' left out.' : '');
 
-  async function exportPngs() {
-    const entry = activeDeck();
-    if (!entry || !(await pro.check('images'))) return;
+  // Every slide as PNG. From the Explorer: exportPngs(uri, selectedUris).
+  const exportPngs = (arg, list) => eachDeck('images', arg, list, pngsOf);
+
+  async function pngsOf(entry) {
     const base = deckBase(nameOf(entry.uri));
     const picked = await vscode.window.showOpenDialog({ title: 'Folder for the ' + entry.rendered.slides + ' slide pictures', canSelectFiles: false, canSelectFolders: true, canSelectMany: false, defaultUri: dirOf(entry.uri), openLabel: 'Save here' });
     if (!picked || !picked[0]) return;
@@ -130,14 +199,16 @@ function createExportTools({ vscode, provider, pro, readDeck, compress }) {
     if (r.cancelled) return say('Export stopped. ' + written.length + ' PNG file' + (written.length === 1 ? ' was' : 's were') + ' written.');
     if (!written.length) return warn('No slide could be drawn, so no PNG file was written.');
     await pro.commit('images');
-    const pick = await say(written.length + ' slides saved as PNG in ' + nameOf(folder) + '.' + failedNote(r.failed), 'Reveal in Explorer');
-    if (pick === 'Reveal in Explorer') await vscode.commands.executeCommand('revealInExplorer', written[0]);
+    // Not awaited: the next selected deck does not wait for this message to close.
+    Promise.resolve(say(written.length + ' slides saved as PNG in ' + nameOf(folder) + '.' + failedNote(r.failed), 'Reveal in Explorer'))
+      .then((pick) => (pick === 'Reveal in Explorer' ? vscode.commands.executeCommand('revealInExplorer', written[0]) : undefined)).then(undefined, () => {});
     return written;
   }
 
-  async function exportPdf() {
-    const entry = activeDeck();
-    if (!entry || !(await pro.check('pdf'))) return;
+  // The deck as one PDF. From the Explorer: exportPdf(uri, selectedUris).
+  const exportPdf = (arg, list) => eachDeck('pdf', arg, list, pdfOf);
+
+  async function pdfOf(entry) {
     const base = deckBase(nameOf(entry.uri));
     const target = await vscode.window.showSaveDialog({ title: 'Save the deck as PDF', defaultUri: vscode.Uri.joinPath(dirOf(entry.uri), base + '.pdf'), filters: { PDF: ['pdf'] }, saveLabel: 'Export PDF' });
     if (!target) return;
@@ -151,8 +222,8 @@ function createExportTools({ vscode, provider, pro, readDeck, compress }) {
     const pdf = imagesToPdf(pages, Object.assign({ title: base }, slideSizePt(entry.deck)));
     await vscode.workspace.fs.writeFile(target, pdf);
     await pro.commit('pdf');
-    const pick = await say(pages.length + ' slides saved as ' + nameOf(target) + '.' + failedNote(r.failed), 'Open');
-    if (pick === 'Open') await vscode.env.openExternal(target);
+    Promise.resolve(say(pages.length + ' slides saved as ' + nameOf(target) + '.' + failedNote(r.failed), 'Open'))
+      .then((pick) => (pick === 'Open' ? vscode.env.openExternal(target) : undefined)).then(undefined, () => {});
     return target;
   }
 
@@ -189,8 +260,10 @@ function createExportTools({ vscode, provider, pro, readDeck, compress }) {
     const mode = await vscode.window.showQuickPick([
       { label: 'One Markdown file per deck', description: 'next to each deck, ' + decks.length + ' files', id: 'each' },
       { label: 'One Markdown file for all decks', description: decks.length + ' decks in one file', id: 'one' },
+      ...pro.buyRowItem(),
     ], { title: 'Convert ' + decks.length + ' deck' + (decks.length === 1 ? '' : 's') + ' to Markdown with speaker notes (Zovo Pro)' });
     if (!mode) return;
+    if (pro.isBuyRow(mode)) { await pro.buyNow(); return; }
     let oneTarget = null;
     if (mode.id === 'one') {
       oneTarget = await vscode.window.showSaveDialog({ title: 'Save all decks as one Markdown file', defaultUri: vscode.Uri.joinPath(root, 'slides.md'), filters: { Markdown: ['md'] } });
@@ -241,7 +314,7 @@ function createExportTools({ vscode, provider, pro, readDeck, compress }) {
     return written;
   }
 
-  // The Export button and "PPTX: Export (Pro)": one quick pick with the Pro exports and Compress Deck.
+  // The Export button and "PPTX Viewer Pro: Export (Pro)...": one quick pick with the Pro exports and Compress Deck.
   async function menu() {
     const tag = (f) => { const l = pro.label(f); return l ? l : ''; };
     const pick = await vscode.window.showQuickPick([
@@ -249,12 +322,14 @@ function createExportTools({ vscode, provider, pro, readDeck, compress }) {
       { label: 'Export the deck as PDF', description: tag('pdf'), id: 'pdf' },
       { label: 'Convert decks in a folder to Markdown with notes', description: tag('markdownBatch'), id: 'md' },
       ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
+      ...pro.buyRowItem(),
     ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 3 free tries on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
-    return { png: exportPngs, pdf: exportPdf, md: () => markdownBatch(), compress: () => compress() }[pick.id]();
+    if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
+    return { png: () => exportPngs(), pdf: () => exportPdf(), md: () => markdownBatch(), compress: () => compress() }[pick.id]();
   }
 
   return { exportPngs, exportPdf, markdownBatch, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };
 }
 
-module.exports = { createExportTools, slideFileName, deckBase, combinedMarkdown, SLIDE_TIMEOUT_MS, DECK_EXT };
+module.exports = { createExportTools, explorerUris, slideFileName, deckBase, combinedMarkdown, SLIDE_TIMEOUT_MS, DECK_EXT, DRAWN_EXT, VIEWER_TIMEOUT_MS };

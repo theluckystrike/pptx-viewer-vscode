@@ -432,7 +432,7 @@ test('Compress Deck: a deck that is not open is opened in the viewer for its pic
 test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu and the Pro panel list', async () => {
   const pkg = require('../package.json');
   const cmd = pkg.contributes.commands.find((c) => c.command === 'pptxViewer.compressDeck');
-  assert.deepEqual(cmd, { command: 'pptxViewer.compressDeck', title: 'Compress Deck: Shrink Pictures (Pro)...', category: 'PPTX' });
+  assert.deepEqual(cmd, { command: 'pptxViewer.compressDeck', title: 'Compress Deck: Shrink Pictures (Pro)...', category: 'PPTX Viewer Pro' }); // ROLLTOP5 0.5.3: category
   assert.equal(pkg.contributes.menus.commandPalette.find((m) => m.command === 'pptxViewer.compressDeck').when, 'config.pptxViewer.showProFeatures');
   assert.match(pkg.contributes.menus['explorer/context'].find((m) => m.command === 'pptxViewer.compressDeck').when, /pptx\|pptm\|ppsx\|potx.*config\.pptxViewer\.showProFeatures/);
   const { PRO_TOOLS } = require('../src/pro');
@@ -445,7 +445,7 @@ test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu an
   let ran = 0;
   const tools = createExportTools({ vscode: f.vscode, provider: { active: null, entries: new Set() }, pro, readDeck: () => null, compress: async () => { ran++; } });
   await tools.menu();
-  assert.deepEqual(f.log.picks[0].items.map((i) => i.id), ['png', 'pdf', 'md', 'compress']);
+  assert.deepEqual(f.log.picks[0].items.map((i) => i.id), ['png', 'pdf', 'md', 'compress', 'zovoProBuyRow']); // ROLLTOP5 0.5.3: buy row last
   assert.equal(f.log.picks[0].items[3].description, 'Pro, 3 free tries');
   assert.equal(ran, 1);
 });

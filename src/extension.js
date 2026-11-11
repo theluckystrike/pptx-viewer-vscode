@@ -145,6 +145,7 @@ class PptxEditorProvider {
         // Text first: the outline, notes and search work before any slide is drawn.
         const { deck, drawable } = readDeck(data, fileName);
         entry.deck = deck;
+        entry.loadError = null;
         send({ type: 'deck', deck: entry.deck, fileName });
         // Rating: a deck counts once its slides are drawn (webview 'rendered'), or now if no slide is drawn.
         entry.waitRender = !!(cfg.renderSlides && drawable);
@@ -152,7 +153,8 @@ class PptxEditorProvider {
         if (cfg.renderSlides && drawable) send({ type: 'bytes', data: toPlainBytes(data) });
       } catch (e) {
         rating.failure();
-        send({ type: 'error', message: e && e.message ? e.message : String(e) });
+        entry.loadError = e && e.message ? e.message : String(e);
+        send({ type: 'error', message: entry.loadError });
       }
     };
 
@@ -270,15 +272,16 @@ function activate(context) {
   const pro = createPro({ vscode, context });
   provider.pro = pro;
   provider.compress = createCompressTool({ vscode, provider, pro, viewType: VIEW_TYPE });
-  provider.tools = createExportTools({ vscode, provider, pro, readDeck, compress: provider.compress.compressDeck });
+  provider.tools = createExportTools({ vscode, provider, pro, readDeck, compress: provider.compress.compressDeck, viewType: VIEW_TYPE });
   pro.ready.then(() => provider.postPro(), () => {});
   context.subscriptions.push(pro.onDidChange(() => provider.postPro()));
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('pptxViewer.showProFeatures')) provider.postPro(); }));
   if (vscode.window.registerUriHandler) context.subscriptions.push(vscode.window.registerUriHandler({ handleUri: (uri) => pro.license.handleUri(uri) }));
   context.subscriptions.push(
     vscode.commands.registerCommand('pptxViewer.exportMenu', () => provider.tools.menu()),
-    vscode.commands.registerCommand('pptxViewer.exportSlidesPng', () => provider.tools.exportPngs()),
-    vscode.commands.registerCommand('pptxViewer.exportPdf', () => provider.tools.exportPdf()),
+    // Explorer right-click passes (uri, selected uris); the palette passes nothing.
+    vscode.commands.registerCommand('pptxViewer.exportSlidesPng', (uri, list) => provider.tools.exportPngs(uri, list)),
+    vscode.commands.registerCommand('pptxViewer.exportPdf', (uri, list) => provider.tools.exportPdf(uri, list)),
     vscode.commands.registerCommand('pptxViewer.decksToMarkdown', (uri) => provider.tools.markdownBatch(uri instanceof vscode.Uri ? uri : undefined)),
     vscode.commands.registerCommand('pptxViewer.compressDeck', (arg) => provider.compress.compressDeck(arg instanceof vscode.Uri ? { uri: arg } : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
   );

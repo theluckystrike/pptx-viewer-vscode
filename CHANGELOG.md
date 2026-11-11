@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.3 (2026-11-11)
+
+- Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer for "Export Slides as PNG (Pro)..." and "Export Deck as PDF (Pro)...". The deck opens in the viewer and the export runs there. With several decks selected, each one is exported in turn.
+- The folder entry is now called "Convert Decks to Markdown (Pro)...". "Compress Deck" stays in the Explorer menu, and "Open with PPTX Slide Viewer" stays first.
+- A free try is used only after the file is written. Escape or Cancel uses none.
+- The Export, Markdown and Compress Deck picks end with "Get Zovo Pro now, USD 19 once (card, no account)". It is not shown once you have Zovo Pro.
+- The Pro tools are in the "PPTX Viewer Pro" group of the Command Palette, and the exports work there without a deck open: they ask for one.
+- README: the first screen is now one line on what the viewer does, the screenshot, then what Zovo Pro adds.
+
 ## 0.5.2 (2026-11-10)
 
 - New Zovo Pro tool: Compress Deck. It saves a smaller copy of a deck, `deck (compressed).pptx`, next to it. The original is never changed.

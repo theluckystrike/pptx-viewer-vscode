@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer & PowerPoint Preview, PPT Presentation Slideshow",
   "description": "Free, offline, no LibreOffice. Present with notes. PPTX viewer, PPT viewer and PowerPoint slide viewer for .pptx, .ppsx, .potx and old .ppt decks: full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -178,27 +178,27 @@
       {
         "command": "pptxViewer.exportMenu",
         "title": "Export (Pro)...",
-        "category": "PPTX"
+        "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.exportSlidesPng",
-        "title": "Export All Slides as PNG (Pro)...",
-        "category": "PPTX"
+        "title": "Export Slides as PNG (Pro)...",
+        "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.exportPdf",
         "title": "Export Deck as PDF (Pro)...",
-        "category": "PPTX"
+        "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.decksToMarkdown",
-        "title": "Convert Decks in a Folder to Markdown with Notes (Pro)...",
-        "category": "PPTX"
+        "title": "Convert Decks to Markdown (Pro)...",
+        "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.compressDeck",
         "title": "Compress Deck: Shrink Pictures (Pro)...",
-        "category": "PPTX"
+        "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.getPro",
@@ -254,6 +254,16 @@
           "command": "pptxViewer.openWith",
           "when": "resourceExtname =~ /^\\.(pptx|ppsx|potx|pptm|ppt|pps|pot)$/i",
           "group": "navigation@99"
+        },
+        {
+          "command": "pptxViewer.exportSlidesPng",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@88"
+        },
+        {
+          "command": "pptxViewer.exportPdf",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@89"
         },
         {
           "command": "pptxViewer.decksToMarkdown",
@@ -321,15 +331,15 @@
         },
         {
           "command": "pptxViewer.exportMenu",
-          "when": "activeCustomEditorId == pptxViewer.preview && config.pptxViewer.showProFeatures"
+          "when": "config.pptxViewer.showProFeatures"
         },
         {
           "command": "pptxViewer.exportSlidesPng",
-          "when": "activeCustomEditorId == pptxViewer.preview && config.pptxViewer.showProFeatures"
+          "when": "config.pptxViewer.showProFeatures"
         },
         {
           "command": "pptxViewer.exportPdf",
-          "when": "activeCustomEditorId == pptxViewer.preview && config.pptxViewer.showProFeatures"
+          "when": "config.pptxViewer.showProFeatures"
         },
         {
           "command": "pptxViewer.decksToMarkdown",

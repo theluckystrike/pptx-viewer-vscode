@@ -92,8 +92,10 @@ function createCompressTool({ vscode, provider, pro, viewType }) {
     }
     let preset = C.PRESETS[opt.preset];
     if (!preset) {
-      const pick = await vscode.window.showQuickPick(Object.values(C.PRESETS).map((p) => ({ label: p.label, description: p.id === 'screen' ? 'default' : '', detail: p.detail, id: p.id })), { title: 'Compress ' + name + ': picture size (Zovo Pro)', placeHolder: 'Pictures larger than needed for this size are made smaller. A new file is written; the deck stays as it is.' });
+      const rows = Object.values(C.PRESETS).map((p) => ({ label: p.label, description: p.id === 'screen' ? 'default' : '', detail: p.detail, id: p.id }));
+      const pick = await vscode.window.showQuickPick([...rows, ...pro.buyRowItem()], { title: 'Compress ' + name + ': picture size (Zovo Pro)', placeHolder: 'Pictures larger than needed for this size are made smaller. A new file is written; the deck stays as it is.' });
       if (!pick) return;
+      if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
       preset = C.PRESETS[pick.id];
     }
     let bytes;

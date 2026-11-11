@@ -1,14 +1,16 @@
 # PPTX Viewer & PowerPoint Preview, PPT Presentation Slideshow
 
-Zovo Pro: USD 19 once, every Zovo tool. The viewer stays free; Pro adds Compress Deck, Export all slides as PNG, Export the deck as PDF and Decks in a folder to Markdown ([see below](#export-slides-and-decks-zovo-pro)).
-
-PPTX Viewer opens PowerPoint decks right in VS Code: `.pptx`, `.ppsx`, `.potx` and old `.ppt` files, with thumbnails, speaker notes, search and full screen Present. Check a deck that a script, python-pptx or an AI agent (Claude Code, Copilot, Cursor) just wrote: the slide reloads each time the file is saved. It reads files through VS Code, so it also works over Remote SSH, WSL, Dev Containers and Codespaces. No LibreOffice, no upload.
-
-<p><a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/v/zovo.pptx-slide-viewer" alt="Version"></a> <a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/i/zovo.pptx-slide-viewer" alt="Installs"></a> <a href="https://open-vsx.org/extension/zovo/pptx-slide-viewer"><img src="https://img.shields.io/open-vsx/v/zovo/pptx-slide-viewer" alt="Open VSX"></a></p>
+PPTX Viewer opens PowerPoint decks right in VS Code: `.pptx`, `.ppsx`, `.potx` and old `.ppt` files, with thumbnails, speaker notes, search and full screen Present.
 
 ![A 197 MB, 42-slide USGS deck open in VS Code. Slide thumbnails on the left; slide 2, "USGS EROS Center", with a panorama and eight photos in the middle; the toolbar with Present, search and Copy: Markdown, PNG, All](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/vscode-pptx-usgs.png)
 
 *A real VS Code window running version 0.4.0 on a public 197 MB, 42-slide deck from the U.S. Geological Survey (public domain). The first slide showed in about 5 seconds.*
+
+Zovo Pro: USD 19 once, every Zovo tool. The viewer stays free; Pro adds Compress Deck, Export all slides as PNG, Export the deck as PDF and Decks in a folder to Markdown ([see below](#export-slides-and-decks-zovo-pro)).
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/v/zovo.pptx-slide-viewer" alt="Version"></a> <a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/i/zovo.pptx-slide-viewer" alt="Installs"></a> <a href="https://open-vsx.org/extension/zovo/pptx-slide-viewer"><img src="https://img.shields.io/open-vsx/v/zovo/pptx-slide-viewer" alt="Open VSX"></a></p>
+
+Check a deck that a script, python-pptx or an AI agent (Claude Code, Copilot, Cursor) just wrote: the slide reloads each time the file is saved. It reads files through VS Code, so it also works over Remote SSH, WSL, Dev Containers and Codespaces. No LibreOffice, no upload.
 
 - Slides look closer to PowerPoint: text sizes, bullets and fonts come from the slide master and layout, the way PowerPoint reads them, and SmartArt saved by PowerPoint is drawn.
 - Live reload: when another program saves the deck, the open slide updates within about a second.
@@ -111,17 +113,17 @@ The extension reads the text of the deck first and skips images and video while 
 
 ## Export slides and decks (Zovo Pro)
 
-Click Export in the toolbar, or run "PPTX: Export (Pro)..." from the Command Palette or the `...` menu of the deck tab.
+Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro)..." from the Command Palette or the `...` menu of the deck tab. You can also right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Export Slides as PNG (Pro)..." or "Export Deck as PDF (Pro)...". The deck opens in the viewer, because the viewer draws the slide pictures, and the export runs there. With several decks selected, each one is exported in turn.
 
 - Export all slides as PNG: every slide as a picture about 1920 pixels wide, in a folder you pick, named `deck-slide-01.png` and so on so they sort in slide order. It asks before it replaces a file.
 - Export the deck as PDF: one PDF page per slide, at the slide size, for someone who has no PowerPoint. The pages are pictures of the slides, so the text in the PDF can't be selected or searched.
-- Convert decks in a folder to Markdown: every `.pptx`, `.ppsx`, `.potx`, `.pptm` and `.ppt` deck in a folder and its subfolders, with titles, bullet levels, tables and speaker notes. One `.md` file next to each deck, or one file for all of them. Right-click a folder in the Explorer and pick "Convert Decks in a Folder to Markdown with Notes (Pro)". Decks it can't read are listed, and the rest are still converted.
+- Convert decks in a folder to Markdown: every `.pptx`, `.ppsx`, `.potx`, `.pptm` and `.ppt` deck in a folder and its subfolders, with titles, bullet levels, tables and speaker notes. One `.md` file next to each deck, or one file for all of them. Right-click a folder in the Explorer and pick "Convert Decks to Markdown (Pro)...". Decks it can't read are listed, and the rest are still converted.
 
 The pictures are drawn by the same code that shows the slides, on your computer. No LibreOffice, no PowerPoint, no upload.
 
 ### Compress Deck (Zovo Pro)
 
-Run "PPTX: Compress Deck: Shrink Pictures (Pro)...", pick it in the Export menu, or right-click a `.pptx` file in the Explorer. Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
+Run "PPTX Viewer Pro: Compress Deck: Shrink Pictures (Pro)...", pick it in the Export menu, or right-click a `.pptx` file in the Explorer. Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
 
 It writes a new file, `deck (compressed).pptx`, next to the deck. The original is never changed. The message says how much smaller the copy is, and "Show Details" lists every picture with its size before and after. EMF, WMF, SVG, GIF, video and audio are kept as they are.
 
