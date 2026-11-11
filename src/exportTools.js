@@ -56,7 +56,7 @@ function explorerUris(arg, list) {
   return all.filter((u) => { const k = u.toString(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-function createExportTools({ vscode, provider, pro, readDeck, compress, viewType = 'pptxViewer.preview' }) {
+function createExportTools({ vscode, provider, pro, readDeck, compress, compare, viewType = 'pptxViewer.preview' }) {
   let seq = 0;
   const jobs = new Map(); // id -> job
 
@@ -322,11 +322,12 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, viewType
       { label: 'Export the deck as PDF', description: tag('pdf'), id: 'pdf' },
       { label: 'Convert decks in a folder to Markdown with notes', description: tag('markdownBatch'), id: 'md' },
       ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
+      ...(compare ? [{ label: 'Compare two decks', description: tag('compare'), detail: 'Compares the open deck with another .pptx or its Git HEAD version.', id: 'compare' }] : []),
       ...pro.buyRowItem(),
     ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 3 free tries on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
     if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
-    return { png: () => exportPngs(), pdf: () => exportPdf(), md: () => markdownBatch(), compress: () => compress() }[pick.id]();
+    return { png: () => exportPngs(), pdf: () => exportPdf(), md: () => markdownBatch(), compress: () => compress(), compare: () => compare() }[pick.id]();
   }
 
   return { exportPngs, exportPdf, markdownBatch, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };

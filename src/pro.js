@@ -28,6 +28,10 @@ const FEATURES = {
     title: 'Decks in a folder to Markdown',
     detail: 'Converts every PowerPoint deck in a folder and its subfolders (.pptx, .ppsx, .potx, .pptm and old .ppt) to Markdown with titles, bullet levels, tables and speaker notes: one .md file per deck, or one file for all of them. Good for search, docs and AI tools.'
   },
+  compare: {
+    title: 'Compare two decks',
+    detail: 'Compares the open deck with another .pptx file or with its last Git commit. Slides are lined up by title and text, so inserted, deleted and moved slides show. Each slide lists changes to the title, text (word by word), speaker notes, tables, pictures and layout in a report tab, with a link that opens the slide in the viewer. Save the report as HTML, or the change list as CSV or Markdown.'
+  },
   compress: {
     title: 'Compress deck',
     detail: 'Saves a smaller copy of the deck next to it. Pictures that are larger than they are shown are made smaller for screen, email or print, and unused or duplicate media files are removed. The copy still opens in PowerPoint, Keynote and LibreOffice. The original deck is not changed.'

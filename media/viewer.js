@@ -69,6 +69,8 @@
     } else if (m.type === 'error') {
       status('');
       showError(String(m.message || 'Unknown error'));
+    } else if (m.type === 'goto') {
+      if (Number.isInteger(m.slide)) go(m.slide);
     } else if (m.type === 'command') {
       if (m.name === 'find') { $('searchInput').focus(); $('searchInput').select(); }
       else if (m.name === 'toggleNotes') { state.notes = !state.notes; applyNotes(); }

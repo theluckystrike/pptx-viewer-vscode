@@ -46,7 +46,7 @@ test('EXEC15: the Pro window (module v2) has 4 buttons, Get Zovo Pro first, and 
   assert.equal(modal.length, 1);
   assert.deepEqual(modal[0].b, ['Pay by card (USD 19)', 'Get Zovo Pro with GitHub Sponsors', 'Pay with PayPal', 'Enter a key']);
   assert.match(modal[0].msg, /^Export the deck as PDF is part of Zovo Pro\./);
-  assert.match(modal[0].detail, /It turns on Export all slides as PNG, Decks in a folder to Markdown and Compress deck here, and the Pro tools of all 22 Zovo extensions/);
+  assert.match(modal[0].detail, /It turns on Export all slides as PNG, Decks in a folder to Markdown, Compare two decks and Compress deck here, and the Pro tools of all 22 Zovo extensions/);
   assert.match(modal[0].detail, /Everything that is free today stays free\./);
   assert.doesNotMatch(modal[0].detail, /refund/i);
   assert.match(modal[0].detail, /USD 19/);

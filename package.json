@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer & PowerPoint Preview, PPT Presentation Slideshow",
   "description": "Free, offline, no LibreOffice. Present with notes. PPTX viewer, PPT viewer and PowerPoint slide viewer for .pptx, .ppsx, .potx and old .ppt decks: full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -201,6 +201,11 @@
         "category": "PPTX Viewer Pro"
       },
       {
+        "command": "pptxViewer.compareDecks",
+        "title": "Compare Two Decks (Pro)...",
+        "category": "PPTX Viewer Pro"
+      },
+      {
         "command": "pptxViewer.getPro",
         "title": "Get Zovo Pro (USD 19 once, all 22 Zovo extensions)",
         "category": "Zovo Pro"
@@ -274,6 +279,11 @@
           "command": "pptxViewer.compressDeck",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@91"
+        },
+        {
+          "command": "pptxViewer.compareDecks",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@92"
         }
       ],
       "commandPalette": [
@@ -347,6 +357,10 @@
         },
         {
           "command": "pptxViewer.compressDeck",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
+          "command": "pptxViewer.compareDecks",
           "when": "config.pptxViewer.showProFeatures"
         },
         {

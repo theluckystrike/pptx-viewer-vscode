@@ -19,7 +19,7 @@ const pkg = require('../package.json');
 const explorer = pkg.contributes.menus['explorer/context'];
 const palette = pkg.contributes.menus.commandPalette;
 const cmd = (id) => pkg.contributes.commands.find((c) => c.command === id);
-const PRO_TOOLS = ['pptxViewer.exportMenu', 'pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.decksToMarkdown', 'pptxViewer.compressDeck'];
+const PRO_TOOLS = ['pptxViewer.exportMenu', 'pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.decksToMarkdown', 'pptxViewer.compressDeck', 'pptxViewer.compareDecks'];
 
 // The resourceExtname regex of a when clause, as a JS RegExp.
 function extRegex(when) {
@@ -30,11 +30,11 @@ function extRegex(when) {
 const groupOrder = (g) => { const [name, n] = String(g).split('@'); return { name, n: Number(n || 0) }; };
 
 // ---------- package.json: the Explorer menu ----------
-test('ENTRY1 menu: the free "Open with PPTX Slide Viewer" stays first, then the 4 Pro entries in this order', () => {
-  assert.deepEqual(explorer.map((m) => m.command), ['pptxViewer.openWith', 'pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.decksToMarkdown', 'pptxViewer.compressDeck']);
+test('ENTRY1 menu: the free "Open with PPTX Slide Viewer" stays first, then the 5 Pro entries in this order', () => {
+  assert.deepEqual(explorer.map((m) => m.command), ['pptxViewer.openWith', 'pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.decksToMarkdown', 'pptxViewer.compressDeck', 'pptxViewer.compareDecks']);
   assert.equal(explorer[0].group, 'navigation@99');
   // navigation is the first group of the Explorer menu; the Pro entries sit in 7_modification, ordered 88..91.
-  assert.deepEqual(explorer.slice(1).map((m) => m.group), ['7_modification@88', '7_modification@89', '7_modification@90', '7_modification@91']);
+  assert.deepEqual(explorer.slice(1).map((m) => m.group), ['7_modification@88', '7_modification@89', '7_modification@90', '7_modification@91', '7_modification@92']);
   const orders = explorer.slice(1).map((m) => groupOrder(m.group).n);
   assert.deepEqual(orders, [...orders].sort((a, b) => a - b));
 });

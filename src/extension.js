@@ -11,6 +11,7 @@ const { registerSupport, commandUris, showLinks } = require('./support');
 const { createPro } = require('./pro');
 const { createExportTools } = require('./exportTools');
 const { createCompressTool } = require('./compressTool');
+const { createCompareTool } = require('./compareTool');
 
 let rating = { success() {}, failure() {} };
 
@@ -267,12 +268,13 @@ function activate(context) {
   rating = createRatingPrompt({ vscode, context, extensionId: 'zovo.pptx-slide-viewer', section: 'pptxViewer', name: 'PPTX Viewer' });
   registerSupport({ vscode, context, prefix: 'pptxViewer', selfId: 'zovo.pptx-slide-viewer' });
   const provider = new PptxEditorProvider(context);
-  // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, decks in a folder to Markdown, Compress Deck.
+  // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, decks in a folder to Markdown, Compress Deck, Compare Two Decks.
   // Local checks only.
   const pro = createPro({ vscode, context });
   provider.pro = pro;
   provider.compress = createCompressTool({ vscode, provider, pro, viewType: VIEW_TYPE });
-  provider.tools = createExportTools({ vscode, provider, pro, readDeck, compress: provider.compress.compressDeck, viewType: VIEW_TYPE });
+  provider.compare = createCompareTool({ vscode, provider, pro, viewType: VIEW_TYPE });
+  provider.tools = createExportTools({ vscode, provider, pro, readDeck, compress: provider.compress.compressDeck, compare: provider.compare.compareDecks, viewType: VIEW_TYPE });
   pro.ready.then(() => provider.postPro(), () => {});
   context.subscriptions.push(pro.onDidChange(() => provider.postPro()));
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('pptxViewer.showProFeatures')) provider.postPro(); }));
@@ -283,6 +285,7 @@ function activate(context) {
     vscode.commands.registerCommand('pptxViewer.exportSlidesPng', (uri, list) => provider.tools.exportPngs(uri, list)),
     vscode.commands.registerCommand('pptxViewer.exportPdf', (uri, list) => provider.tools.exportPdf(uri, list)),
     vscode.commands.registerCommand('pptxViewer.decksToMarkdown', (uri) => provider.tools.markdownBatch(uri instanceof vscode.Uri ? uri : undefined)),
+    vscode.commands.registerCommand('pptxViewer.compareDecks', (uri, list) => provider.compare.compareDecks(uri, list)),
     vscode.commands.registerCommand('pptxViewer.compressDeck', (arg) => provider.compress.compressDeck(arg instanceof vscode.Uri ? { uri: arg } : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
   );
   context.subscriptions.push(
