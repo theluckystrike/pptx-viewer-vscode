@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.5 (2026-11-12)
+
+- "Pro tools" in the status bar while a deck is open in the viewer and its tab is the active one. A click opens a short list of the Pro tools with their free tries left ("3 free tries", "2 tries left"), then "Get Zovo Pro". Nothing opens by itself. The item is not there on other tabs, when Zovo Pro is on, when "Show Pro Features" is off, or after × on the Pro tools row. Right-click the status bar to hide it for good.
+
 ## 0.5.4 (2026-11-12)
 
 - The README and the GitHub Sponsors reply name only the Zovo Pro prices (USD 19, team USD 59).

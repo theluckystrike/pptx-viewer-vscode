@@ -277,6 +277,7 @@ function activate(context) {
   // REACH1: the Pro tools row under the toolbar and the "Zovo Pro: <tool>" Explorer entries.
   provider.reach = reach1Host.createReach1({ vscode, context, prefix: 'pptxViewer', tools: REACH1_TOOLS, triesLeft: (f) => pro.left(f), isPro: () => pro.isPro(), enabled: () => vscode.workspace.getConfiguration('pptxViewer').get('showProFeatures', true) !== false });
   provider.reach.register();
+  provider.reach.entries(); // CYCLE2A: status bar item while a viewer is active, editor title bar menu
   context.subscriptions.push(pro.onDidChange(() => provider.reach.refresh()));
   provider.compress = createCompressTool({ vscode, provider, pro, viewType: VIEW_TYPE });
   provider.compare = createCompareTool({ vscode, provider, pro, viewType: VIEW_TYPE });

@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer & PowerPoint Preview, PPT Presentation Slideshow",
   "description": "Free, offline, no LibreOffice. Present with notes. PPTX viewer, PPT viewer and PowerPoint slide viewer for .pptx, .ppsx, .potx and old .ppt decks: full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -254,6 +254,14 @@
       {
         "command": "pptxViewer.zovoPro.hideRow",
         "title": "Zovo Pro: Hide the Pro Tools Row"
+      },
+      {
+        "command": "pptxViewer.zovoPro.title",
+        "title": "Zovo Pro Tools"
+      },
+      {
+        "command": "pptxViewer.zovoPro.status",
+        "title": "Zovo Pro Tools (status bar)"
       }
     ],
     "menus": {
@@ -425,6 +433,14 @@
         },
         {
           "command": "pptxViewer.zovoPro.hideRow",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.title",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.status",
           "when": "false"
         }
       ]
