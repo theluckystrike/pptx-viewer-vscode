@@ -113,7 +113,9 @@ The extension reads the text of the deck first and skips images and video while 
 
 ## Export slides and decks (Zovo Pro)
 
-Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro)..." from the Command Palette or the `...` menu of the deck tab. You can also right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Export Slides as PNG (Pro)..." or "Export Deck as PDF (Pro)...". The deck opens in the viewer, because the viewer draws the slide pictures, and the export runs there. With several decks selected, each one is exported in turn.
+The small "Pro tools" row under the toolbar lists these tools with their free tries left; click one to run it on the open deck, or × to hide the row until VS Code restarts.
+
+Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro)..." from the Command Palette or the `...` menu of the deck tab. You can also right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Export Slides as PNG" or "Zovo Pro: Export Deck as PDF". The deck opens in the viewer, because the viewer draws the slide pictures, and the export runs there. With several decks selected, each one is exported in turn.
 
 - Export all slides as PNG: every slide as a picture about 1920 pixels wide, in a folder you pick, named `deck-slide-01.png` and so on so they sort in slide order. It asks before it replaces a file.
 - Export the deck as PDF: one PDF page per slide, at the slide size, for someone who has no PowerPoint. The pages are pictures of the slides, so the text in the PDF can't be selected or searched.
@@ -123,13 +125,13 @@ The pictures are drawn by the same code that shows the slides, on your computer.
 
 ### Compare Two Decks (Zovo Pro)
 
-Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Compare Two Decks (Pro)...", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Pick the other deck, or the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. With two decks selected in the Explorer, the older file is the "before" deck and no picker shows.
+Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Compare Two Decks", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Pick the other deck, or the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. With two decks selected in the Explorer, the older file is the "before" deck and no picker shows.
 
 The slides are lined up by title and text, so inserted, deleted and moved slides are found. For each slide that stays, the report lists changed titles, body text word by word (deleted words struck through), speaker notes, tables, swapped pictures and layout changes. "Open slide N" jumps to that slide in the viewer. Save the report as HTML, or the change list as CSV or Markdown. A free try is used only when the report shows.
 
 ### Compress Deck (Zovo Pro)
 
-Run "PPTX Viewer Pro: Compress Deck: Shrink Pictures (Pro)...", pick it in the Export menu, or right-click a `.pptx` file in the Explorer. Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
+Run "PPTX Viewer Pro: Compress Deck: Shrink Pictures (Pro)...", pick it in the Export menu, or right-click a `.pptx` file in the Explorer and pick "Zovo Pro: Compress Deck". Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
 
 It writes a new file, `deck (compressed).pptx`, next to the deck. The original is never changed. The message says how much smaller the copy is, and "Show Details" lists every picture with its size before and after. EMF, WMF, SVG, GIF, video and audio are kept as they are.
 

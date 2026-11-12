@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.5.4 (2026-11-11)
+## 0.5.4 (2026-11-12)
 
-- New Pro tool: Compare Two Decks. Right-click a deck in the Explorer and pick "Compare Two Decks (Pro)...", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Compare with another deck, or with the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. Two decks selected in the Explorer are compared right away, the older file first.
+- A small "Pro tools" row under the toolbar: Export Slides as PNG, Export Deck as PDF, Compare Two Decks and Compress Deck, each with its free tries left ("3 free tries", "2 tries left"), then "Get Zovo Pro". It sits above the slides, never over them, and hides while you present. Click × to hide it until VS Code restarts. It does not show when Zovo Pro is on or when "Show Pro Features" is off.
+- Explorer right-click on a deck: the Pro entries are now named "Zovo Pro: Export Slides as PNG", "Zovo Pro: Export Deck as PDF", "Zovo Pro: Compress Deck" and "Zovo Pro: Compare Two Decks".
+- New Pro tool: Compare Two Decks. Right-click a deck in the Explorer and pick "Zovo Pro: Compare Two Decks", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Compare with another deck, or with the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. Two decks selected in the Explorer are compared right away, the older file first.
 - The slides are lined up by title and text, so inserted, deleted and moved slides are found. For each slide that stays, the report shows changed titles, body text word by word with deleted words struck through, speaker notes, tables, swapped pictures and layout changes.
 - The report opens in a tab next to the deck. "Open slide N" jumps to that slide in the viewer. Save the report as HTML, or the change list as CSV or Markdown.
 - It has 3 free tries like the other Pro tools. A try counts only when the report shows: Escape, Cancel, identical decks and a broken or password-protected file use none.

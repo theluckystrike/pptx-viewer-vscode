@@ -31,7 +31,8 @@ const groupOrder = (g) => { const [name, n] = String(g).split('@'); return { nam
 
 // ---------- package.json: the Explorer menu ----------
 test('ENTRY1 menu: the free "Open with PPTX Slide Viewer" stays first, then the 5 Pro entries in this order', () => {
-  assert.deepEqual(explorer.map((m) => m.command), ['pptxViewer.openWith', 'pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.decksToMarkdown', 'pptxViewer.compressDeck', 'pptxViewer.compareDecks']);
+  // REACH1: the deck entries run as "Zovo Pro: <tool>" (pptxViewer.zovoPro.*) in the same places.
+  assert.deepEqual(explorer.map((m) => m.command), ['pptxViewer.openWith', 'pptxViewer.zovoPro.images', 'pptxViewer.zovoPro.pdf', 'pptxViewer.decksToMarkdown', 'pptxViewer.zovoPro.compress', 'pptxViewer.zovoPro.compare']);
   assert.equal(explorer[0].group, 'navigation@99');
   // navigation is the first group of the Explorer menu; the Pro entries sit in 7_modification, ordered 88..91.
   assert.deepEqual(explorer.slice(1).map((m) => m.group), ['7_modification@88', '7_modification@89', '7_modification@90', '7_modification@91', '7_modification@92']);
@@ -44,12 +45,12 @@ test('ENTRY1 menu: exact titles, each ending in "(Pro)..."', () => {
   assert.equal(cmd('pptxViewer.exportPdf').title, 'Export Deck as PDF (Pro)...');
   assert.equal(cmd('pptxViewer.decksToMarkdown').title, 'Convert Decks to Markdown (Pro)...');
   assert.equal(cmd('pptxViewer.compressDeck').title, 'Compress Deck: Shrink Pictures (Pro)...');
-  for (const m of explorer.slice(1)) assert.match(cmd(m.command).title, /\(Pro\)\.\.\.$/, m.command);
+  for (const m of explorer.slice(1)) assert.match(cmd(m.command).title, /\(Pro\)\.\.\.$|^Zovo Pro: /, m.command);
   assert.doesNotMatch(cmd('pptxViewer.openWith').title, /Pro/);
 });
 
 test('ENTRY1 menu: PNG and PDF show on the decks the viewer draws, Markdown on folders, all hideable, no license needed', () => {
-  for (const id of ['pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.compressDeck']) {
+  for (const id of ['pptxViewer.zovoPro.images', 'pptxViewer.zovoPro.pdf', 'pptxViewer.zovoPro.compress']) {
     const m = explorer.find((x) => x.command === id);
     const re = extRegex(m.when);
     for (const ext of ['.pptx', '.PPTX', '.pptm', '.ppsx', '.potx']) assert.ok(re.test(ext), id + ' ' + ext);
@@ -62,7 +63,7 @@ test('ENTRY1 menu: PNG and PDF show on the decks the viewer draws, Markdown on f
   assert.match(md.when, /^explorerResourceIsFolder && /);
   for (const m of explorer.slice(1)) {
     assert.match(m.when, /config\.pptxViewer\.showProFeatures/, m.command);
-    assert.doesNotMatch(m.when, /isPro|license|zovoPro/i, m.command);
+    assert.doesNotMatch(m.when, /isPro|license|zovoPro/i, m.command); // the when clause, not the command id
   }
   assert.equal(pkg.contributes.configuration.properties['pptxViewer.showProFeatures'].default, true);
   // The free entry keeps every deck type, old .ppt included.
@@ -79,7 +80,7 @@ test('ENTRY1 palette: every Pro tool is in category "PPTX Viewer Pro", findable 
   assert.deepEqual(pkg.contributes.commands.filter((c) => c.category === 'Zovo Pro').map((c) => c.command),
     ['pptxViewer.getPro', 'pptxViewer.payWithPayPal', 'pptxViewer.unlockWithSponsors', 'pptxViewer.enterLicenseKey', 'pptxViewer.removeLicense', 'pptxViewer.payByCard']);
   // Free commands keep the "PPTX" category and their editor-only palette rules.
-  for (const c of pkg.contributes.commands) if (!PRO_TOOLS.includes(c.command) && c.category !== 'Zovo Pro') assert.equal(c.category, 'PPTX', c.command);
+  for (const c of pkg.contributes.commands) if (!PRO_TOOLS.includes(c.command) && c.category !== 'Zovo Pro' && !c.command.startsWith('pptxViewer.zovoPro.')) assert.equal(c.category, 'PPTX', c.command); // REACH1 entries: titled "Zovo Pro: <tool>", hidden from the palette
   assert.equal(palette.find((m) => m.command === 'pptxViewer.copySlidePng').when, 'activeCustomEditorId == pptxViewer.preview');
   // The toolbar Export button is still only on the deck tab.
   assert.match(pkg.contributes.menus['editor/title'].find((m) => m.command === 'pptxViewer.exportMenu').when, /activeCustomEditorId == pptxViewer\.preview/);

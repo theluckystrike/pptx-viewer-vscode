@@ -1,6 +1,7 @@
 'use strict';
 const crypto = require('crypto');
 const { footerHtml, FOOTER_CSS } = require('./support');
+const reach1Host = require('./reach1Host');
 
 function escapeAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,6 +41,7 @@ function buildHtml(uris, cspSource, nonce = crypto.randomBytes(16).toString('bas
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="${escapeAttr(uris.css)}">
 ${footer ? `<style>${FOOTER_CSS}</style>` : ''}
+${opts && opts.reach1 ? reach1Host.style() + '<style>body.presenting .zovo-reach1-slot{visibility:hidden}</style>' : ''}
 <title>PPTX Slide Viewer</title>
 </head>
 <body>
@@ -81,6 +83,7 @@ ${footer ? `<style>${FOOTER_CSS}</style>` : ''}
   <button id="mdAllBtn" title="Copy all slides as Markdown">All</button></span>
   <span id="exportGroup" class="group" hidden><button id="exportBtn" title="Export all slides as PNG files or one PDF, or convert a folder of decks to Markdown (Zovo Pro)">Export<span class="proBadge" id="exportBadge">PRO</span></button></span>
 </div>
+${(opts && opts.reach1) || ''}
 <div id="main">
   <aside id="sidebar">
     <div id="tabs" role="tablist">
@@ -106,6 +109,7 @@ ${footer}
 <script nonce="${nonce}" src="${escapeAttr(uris.preview)}"></script>
 <script nonce="${nonce}" src="${escapeAttr(uris.core)}"></script>
 <script nonce="${nonce}" src="${escapeAttr(uris.viewer)}"></script>
+${opts && opts.reach1 ? reach1Host.script(nonce) : ''}
 </body>
 </html>`;
 }

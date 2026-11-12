@@ -323,7 +323,7 @@ test('package.json and webview: the Explorer entry, the palette title, the goto 
   const c = pkg.contributes.commands.find((x) => x.command === 'pptxViewer.compareDecks');
   assert.deepEqual([c.title, c.category], ['Compare Two Decks (Pro)...', 'PPTX Viewer Pro']);
   const m = pkg.contributes.menus['explorer/context'];
-  assert.equal(m[m.length - 1].command, 'pptxViewer.compareDecks');
+  assert.equal(m[m.length - 1].command, 'pptxViewer.zovoPro.compare'); // REACH1: "Zovo Pro: Compare Two Decks"
   assert.equal(m[m.length - 1].group, '7_modification@92');
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'media', 'viewer.js'), 'utf8'), /m\.type === 'goto'/);
 });

@@ -234,6 +234,26 @@
         "command": "pptxViewer.payByCard",
         "title": "Pay for Zovo Pro by card (USD 19)",
         "category": "Zovo Pro"
+      },
+      {
+        "command": "pptxViewer.zovoPro.images",
+        "title": "Zovo Pro: Export Slides as PNG"
+      },
+      {
+        "command": "pptxViewer.zovoPro.pdf",
+        "title": "Zovo Pro: Export Deck as PDF"
+      },
+      {
+        "command": "pptxViewer.zovoPro.compare",
+        "title": "Zovo Pro: Compare Two Decks"
+      },
+      {
+        "command": "pptxViewer.zovoPro.compress",
+        "title": "Zovo Pro: Compress Deck"
+      },
+      {
+        "command": "pptxViewer.zovoPro.hideRow",
+        "title": "Zovo Pro: Hide the Pro Tools Row"
       }
     ],
     "menus": {
@@ -261,12 +281,12 @@
           "group": "navigation@99"
         },
         {
-          "command": "pptxViewer.exportSlidesPng",
+          "command": "pptxViewer.zovoPro.images",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@88"
         },
         {
-          "command": "pptxViewer.exportPdf",
+          "command": "pptxViewer.zovoPro.pdf",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@89"
         },
@@ -276,12 +296,12 @@
           "group": "7_modification@90"
         },
         {
-          "command": "pptxViewer.compressDeck",
+          "command": "pptxViewer.zovoPro.compress",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@91"
         },
         {
-          "command": "pptxViewer.compareDecks",
+          "command": "pptxViewer.zovoPro.compare",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@92"
         }
@@ -386,6 +406,26 @@
         {
           "command": "pptxViewer.payByCard",
           "when": "config.pptxViewer.showProFeatures"
+        },
+        {
+          "command": "pptxViewer.zovoPro.images",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.pdf",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.compare",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.compress",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.hideRow",
+          "when": "false"
         }
       ]
     },

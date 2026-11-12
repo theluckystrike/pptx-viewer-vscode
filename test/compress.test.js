@@ -434,7 +434,7 @@ test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu an
   const cmd = pkg.contributes.commands.find((c) => c.command === 'pptxViewer.compressDeck');
   assert.deepEqual(cmd, { command: 'pptxViewer.compressDeck', title: 'Compress Deck: Shrink Pictures (Pro)...', category: 'PPTX Viewer Pro' }); // ROLLTOP5 0.5.3: category
   assert.equal(pkg.contributes.menus.commandPalette.find((m) => m.command === 'pptxViewer.compressDeck').when, 'config.pptxViewer.showProFeatures');
-  assert.match(pkg.contributes.menus['explorer/context'].find((m) => m.command === 'pptxViewer.compressDeck').when, /pptx\|pptm\|ppsx\|potx.*config\.pptxViewer\.showProFeatures/);
+  assert.match(pkg.contributes.menus['explorer/context'].find((m) => m.command === 'pptxViewer.zovoPro.compress').when, /pptx\|pptm\|ppsx\|potx.*config\.pptxViewer\.showProFeatures/);
   const { PRO_TOOLS } = require('../src/pro');
   assert.deepEqual(PRO_TOOLS, ['Export all slides as PNG', 'Export the deck as PDF', 'Decks in a folder to Markdown', 'Compare two decks', 'Compress deck']);
   // The Export menu offers it and runs it.

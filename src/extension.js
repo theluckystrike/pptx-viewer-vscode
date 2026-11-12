@@ -9,6 +9,8 @@ const { parsePpt, sniffPpt } = require('./ppt');
 const { createRatingPrompt } = require('./rate');
 const { registerSupport, commandUris, showLinks } = require('./support');
 const { createPro } = require('./pro');
+const reach1Host = require('./reach1Host');
+const { TOOLS: REACH1_TOOLS } = require('./reach1Tools');
 const { createExportTools } = require('./exportTools');
 const { createCompressTool } = require('./compressTool');
 const { createCompareTool } = require('./compareTool');
@@ -121,9 +123,9 @@ class PptxEditorProvider {
     const media = vscode.Uri.joinPath(this.context.extensionUri, 'media');
     const webview = panel.webview;
     // Command links are limited to the two support commands and the settings page (footer "Hide" link).
-    webview.options = { enableScripts: true, localResourceRoots: [media], enableCommandUris: commandUris('pptxViewer') };
+    webview.options = { enableScripts: true, localResourceRoots: [media], enableCommandUris: [...commandUris('pptxViewer'), ...(this.reach ? this.reach.commandUris() : [])] };
     const u = (...p) => webview.asWebviewUri(vscode.Uri.joinPath(media, ...p)).toString();
-    webview.html = buildHtml({ css: u('viewer.css'), core: u('core.js'), viewer: u('viewer.js'), preview: u('vendor', 'pptx-preview.umd.js') }, webview.cspSource, undefined, { showSupportLinks: showLinks(vscode, 'pptxViewer') });
+    webview.html = buildHtml({ css: u('viewer.css'), core: u('core.js'), viewer: u('viewer.js'), preview: u('vendor', 'pptx-preview.umd.js') }, webview.cspSource, undefined, { showSupportLinks: showLinks(vscode, 'pptxViewer'), reach1: this.reach ? this.reach.slot(panel, document.uri) : '' });
 
     const fileName = path.posix.basename(document.uri.path);
     const entry = { panel, uri: document.uri, deck: null, slide: 1, forceLoad: false, ready: false };
@@ -272,6 +274,10 @@ function activate(context) {
   // Local checks only.
   const pro = createPro({ vscode, context });
   provider.pro = pro;
+  // REACH1: the Pro tools row under the toolbar and the "Zovo Pro: <tool>" Explorer entries.
+  provider.reach = reach1Host.createReach1({ vscode, context, prefix: 'pptxViewer', tools: REACH1_TOOLS, triesLeft: (f) => pro.left(f), isPro: () => pro.isPro(), enabled: () => vscode.workspace.getConfiguration('pptxViewer').get('showProFeatures', true) !== false });
+  provider.reach.register();
+  context.subscriptions.push(pro.onDidChange(() => provider.reach.refresh()));
   provider.compress = createCompressTool({ vscode, provider, pro, viewType: VIEW_TYPE });
   provider.compare = createCompareTool({ vscode, provider, pro, viewType: VIEW_TYPE });
   provider.tools = createExportTools({ vscode, provider, pro, readDeck, compress: provider.compress.compressDeck, compare: provider.compare.compareDecks, viewType: VIEW_TYPE });

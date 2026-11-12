@@ -1,4 +1,5 @@
 'use strict';
+const { withSurface, currentSurface } = require('./reach1Host');
 // PPTX Viewer Pro on top of the shared Zovo license module (src/license, copied unchanged from
 // factory/sprint/license). Pro features: export every slide as PNG files, export the deck as one PDF, convert
 // a folder of decks to Markdown with speaker notes, and compress a deck (smaller pictures, a new file). Everything that was free stays free.
@@ -51,7 +52,8 @@ function createPro({ vscode, context, license, enabled }) {
 
   async function explain(f) {
     const ft = FEATURES[f];
-    return lic.requirePro(ft.title, { detail: ft.detail, triesUsed: used(f) >= TRIAL_USES ? TRIAL_USES : 0 });
+    // REACH1: a run from the Pro tools row or the Explorer tags the card link _toolbar or _ctx.
+    return lic.requirePro(ft.title, withSurface({ detail: ft.detail, triesUsed: used(f) >= TRIAL_USES ? TRIAL_USES : 0 }));
   }
 
   // Call when the user has chosen a Pro action, before asking for its inputs. True when it may run: Pro, or free
@@ -75,7 +77,7 @@ function createPro({ vscode, context, license, enabled }) {
   // The buy row: [] for a Pro user, else one item to append last to a Pro quick pick. Choosing it runs buyNow().
   const buyRowItem = () => (pro() ? [] : [{ label: BUY_ROW_LABEL, id: BUY_ROW_ID, buyRow: true }]);
   // The one place that starts the purchase from a pick (surface hint 'menu' for the license module).
-  const buyNow = () => lic.getPro({ surface: 'menu' });
+  const buyNow = () => lic.getPro({ surface: currentSurface() || 'menu' }); // REACH1: _toolbar/_ctx during a row or Explorer run
 
   // pptxViewer.showProFeatures = false hides the Export button and the Pro commands (the "do not show again" for Pro).
   const shown = () => pro() || vscode.workspace.getConfiguration('pptxViewer').get('showProFeatures', true) !== false;
