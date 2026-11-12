@@ -12,3 +12,5 @@ package-lock.json
 .github/**
 images/vscode-*
 images/demo-*
+# CYCLE2A: the README first-screen image is served from GitHub, not from the vsix
+images/list2-*

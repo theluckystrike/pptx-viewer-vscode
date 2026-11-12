@@ -1,12 +1,20 @@
 # PPTX Viewer & PowerPoint Preview, PPT Presentation Slideshow
 
-PPTX Viewer opens PowerPoint decks right in VS Code: `.pptx`, `.ppsx`, `.potx` and old `.ppt` files, with thumbnails, speaker notes, search and full screen Present.
+Open PowerPoint decks in VS Code (.pptx, .ppsx, .potx and old .ppt) with slide thumbnails, speaker notes and search.
+
+![A six-slide deck open in PPTX Viewer in VS Code. The viewer steps from the title slide to slide 6, with thumbnails on the left and speaker notes under the slide.](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/list2-first.gif)
+
+- Present full screen from VS Code, with the arrow keys.
+- The open slide reloads in about a second when a script or an AI agent saves the deck.
+- Copy a slide as PNG, or the whole deck as Markdown.
+
+Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck and Decks in a folder to Markdown, with 3 free tries each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
+
+## More about it
 
 ![A 197 MB, 42-slide USGS deck open in VS Code. Slide thumbnails on the left; slide 2, "USGS EROS Center", with a panorama and eight photos in the middle; the toolbar with Present, search and Copy: Markdown, PNG, All](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/vscode-pptx-usgs.png)
 
 *A real VS Code window running version 0.4.0 on a public 197 MB, 42-slide deck from the U.S. Geological Survey (public domain). The first slide showed in about 5 seconds.*
-
-Zovo Pro: USD 19 once, every Zovo tool. The viewer stays free; Pro adds Compress Deck, Export all slides as PNG, Export the deck as PDF, Compare Two Decks and Decks in a folder to Markdown ([see below](#export-slides-and-decks-zovo-pro)).
 
 <p><a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/v/zovo.pptx-slide-viewer" alt="Version"></a> <a href="https://marketplace.visualstudio.com/items?itemName=zovo.pptx-slide-viewer"><img src="https://img.shields.io/visual-studio-marketplace/i/zovo.pptx-slide-viewer" alt="Installs"></a> <a href="https://open-vsx.org/extension/zovo/pptx-slide-viewer"><img src="https://img.shields.io/open-vsx/v/zovo/pptx-slide-viewer" alt="Open VSX"></a></p>
 
