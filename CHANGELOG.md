@@ -2,6 +2,7 @@
 
 ## 0.5.4 (2026-11-12)
 
+- The README and the GitHub Sponsors reply name only the Zovo Pro prices (USD 19, team USD 59).
 - A small "Pro tools" row under the toolbar: Export Slides as PNG, Export Deck as PDF, Compare Two Decks and Compress Deck, each with its free tries left ("3 free tries", "2 tries left"), then "Get Zovo Pro". It sits above the slides, never over them, and hides while you present. Click × to hide it until VS Code restarts. It does not show when Zovo Pro is on or when "Show Pro Features" is off.
 - Explorer right-click on a deck: the Pro entries are now named "Zovo Pro: Export Slides as PNG", "Zovo Pro: Export Deck as PDF", "Zovo Pro: Compress Deck" and "Zovo Pro: Compare Two Decks".
 - New Pro tool: Compare Two Decks. Right-click a deck in the Explorer and pick "Zovo Pro: Compare Two Decks", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Compare with another deck, or with the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. Two decks selected in the Explorer are compared right away, the older file first.
