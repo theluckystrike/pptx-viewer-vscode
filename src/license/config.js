@@ -8,5 +8,31 @@ module.exports = {
   "gumroad_pro_url": "",
   "gumroad_team": "",
   "pro_extensions": 22,
-  "card_buy_url": "https://license.zovo.one/buy/zovo-pro"
+  "card_buy_url": "https://license.zovo.one/buy/zovo-pro",
+  "listing": "pptx",
+  "pro_info": {
+    "triesKey": "pptxViewer.proTrial",
+    "tools": [
+      {
+        "id": "images",
+        "title": "Export Slides as PNG",
+        "line": "Saves every slide of the deck as a PNG picture (about 1920 pixels wide) in a folder you pick, named so they sort in slide order."
+      },
+      {
+        "id": "pdf",
+        "title": "Export Deck as PDF",
+        "line": "Saves the whole deck as one PDF, one slide per page at the slide size, made on your computer without PowerPoint or LibreOffice."
+      },
+      {
+        "id": "compare",
+        "title": "Compare Two Decks",
+        "line": "Compares the open deck with another .pptx file or with its last Git commit."
+      },
+      {
+        "id": "compress",
+        "title": "Compress Deck",
+        "line": "Saves a smaller copy of the deck next to it."
+      }
+    ]
+  }
 };

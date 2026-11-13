@@ -1,8 +1,8 @@
 {
   "name": "pptx-slide-viewer",
-  "displayName": "PPTX Viewer & PowerPoint Preview, PPT Presentation Slideshow",
-  "description": "Free, offline, no LibreOffice. Present with notes. PPTX viewer, PPT viewer and PowerPoint slide viewer for .pptx, .ppsx, .potx and old .ppt decks: full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.5",
+  "displayName": "PPTX Viewer, PowerPoint Viewer",
+  "description": "PPTX viewer and PowerPoint viewer, free and offline, no LibreOffice. A PPT viewer and slide viewer for .pptx, .ppsx, .potx and old .ppt decks: present with notes, full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
+  "version": "0.5.6",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -21,16 +21,17 @@
   "keywords": [
     "pptx viewer",
     "powerpoint viewer",
+    "ppt presentation",
+    "presentation viewer",
     "slide viewer",
     "ppt viewer",
-    "pptx preview",
     "powerpoint preview",
+    "pptx preview",
     "pptx",
     "powerpoint",
     "ppt",
     "slides",
     "presentation",
-    "presentation viewer",
     "present",
     "slideshow",
     "slide deck",
@@ -47,7 +48,6 @@
     "pptx to markdown",
     "slide to png",
     "live reload",
-    "preview",
     "offline"
   ],
   "main": "./out/extension.js",
@@ -262,6 +262,11 @@
       {
         "command": "pptxViewer.zovoPro.status",
         "title": "Zovo Pro Tools (status bar)"
+      },
+      {
+        "command": "pptxViewer.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
       }
     ],
     "menus": {
@@ -442,6 +447,10 @@
         {
           "command": "pptxViewer.zovoPro.status",
           "when": "false"
+        },
+        {
+          "command": "pptxViewer.enterKey",
+          "when": "config.pptxViewer.showProFeatures"
         }
       ]
     },

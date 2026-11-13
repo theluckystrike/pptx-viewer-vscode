@@ -14,7 +14,8 @@ test('EXEC15: the 5 Zovo Pro commands share the "Zovo Pro" category, with the sa
     ['pptxViewer.unlockWithSponsors', 'I already paid: unlock with GitHub Sponsors'],
     ['pptxViewer.enterLicenseKey', 'Enter Zovo Pro license key'],
     ['pptxViewer.removeLicense', 'Remove Zovo Pro from this editor'],
-    ['pptxViewer.payByCard', 'Pay for Zovo Pro by card (USD 19)']
+    ['pptxViewer.payByCard', 'Pay for Zovo Pro by card (USD 19)'],
+    ['pptxViewer.enterKey', 'Enter a key'] // CYCLE3: proinfo "Zovo Pro: Enter a key"
   ]);
   // The Pro tools keep "(Pro)" in their own titles, so typing "Pro" in the palette finds them.
   for (const id of ['exportMenu', 'exportSlidesPng', 'exportPdf', 'decksToMarkdown']) assert.match(pk.contributes.commands.find((c) => c.command === 'pptxViewer.' + id).title, /\(Pro\)/);

@@ -78,7 +78,7 @@ test('ENTRY1 palette: every Pro tool is in category "PPTX Viewer Pro", findable 
     assert.equal(palette.find((m) => m.command === id).when, 'config.pptxViewer.showProFeatures', id);
   }
   assert.deepEqual(pkg.contributes.commands.filter((c) => c.category === 'Zovo Pro').map((c) => c.command),
-    ['pptxViewer.getPro', 'pptxViewer.payWithPayPal', 'pptxViewer.unlockWithSponsors', 'pptxViewer.enterLicenseKey', 'pptxViewer.removeLicense', 'pptxViewer.payByCard']);
+    ['pptxViewer.getPro', 'pptxViewer.payWithPayPal', 'pptxViewer.unlockWithSponsors', 'pptxViewer.enterLicenseKey', 'pptxViewer.removeLicense', 'pptxViewer.payByCard', 'pptxViewer.enterKey']); // CYCLE3: + enterKey (proinfo)
   // Free commands keep the "PPTX" category and their editor-only palette rules.
   for (const c of pkg.contributes.commands) if (!PRO_TOOLS.includes(c.command) && c.category !== 'Zovo Pro' && !c.command.startsWith('pptxViewer.zovoPro.')) assert.equal(c.category, 'PPTX', c.command); // REACH1 entries: titled "Zovo Pro: <tool>", hidden from the palette
   assert.equal(palette.find((m) => m.command === 'pptxViewer.copySlidePng').when, 'activeCustomEditorId == pptxViewer.preview');

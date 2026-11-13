@@ -159,10 +159,11 @@ test('package.json: PNG commands, phrase-first name with every word of the searc
   const ids = pkg.contributes.commands.map((c) => c.command);
   assert.ok(ids.includes('pptxViewer.copySlidePng') && ids.includes('pptxViewer.saveSlidePng'));
   assert.ok(pkg.displayName.startsWith('PPTX Viewer'));
-  const words = new Set(pkg.displayName.toLowerCase().split(/[^a-z0-9]+/));
-  for (const phrase of ['pptx viewer', 'ppt viewer', 'powerpoint viewer', 'powerpoint preview', 'ppt preview', 'presentation viewer']) assert.ok(phrase.split(' ').every((w) => words.has(w)), phrase);
+  // CYCLE3 (RENAME4 13 Nov): the name is "PPTX Viewer, PowerPoint Viewer" with both phrases whole; the other phrases moved to the keywords.
+  for (const phrase of ['pptx viewer', 'powerpoint viewer']) assert.ok(pkg.displayName.toLowerCase().includes(phrase), phrase);
+  for (const phrase of ['ppt viewer', 'powerpoint preview', 'presentation viewer', 'ppt presentation', 'slide viewer']) assert.ok(pkg.keywords.includes(phrase), phrase);
   assert.ok(pkg.keywords.length <= 30 && new Set(pkg.keywords).size === pkg.keywords.length);
-  assert.equal(pkg.version, '0.5.5'); // CYCLE2A 0.5.5 (DEPTH2 0.5.4)
+  assert.equal(pkg.version, '0.5.6'); // CYCLE3 0.5.6, CYCLE2A 0.5.5 (DEPTH2 0.5.4)
   const { WEBVIEW_COMMANDS } = (() => { const M = require('module'); const o = M._load; M._load = function (r, ...a) { return r === 'vscode' ? {} : o.call(this, r, ...a); }; try { return require('../src/extension'); } finally { M._load = o; } })();
   assert.ok(WEBVIEW_COMMANDS.includes('copySlidePng') && WEBVIEW_COMMANDS.includes('saveSlidePng'));
 });
