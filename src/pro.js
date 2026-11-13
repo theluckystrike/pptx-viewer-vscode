@@ -2,7 +2,8 @@
 const { withSurface, currentSurface } = require('./reach1Host');
 // PPTX Viewer Pro on top of the shared Zovo license module (src/license, copied unchanged from
 // factory/sprint/license). Pro features: export every slide as PNG files, export the deck as one PDF, convert
-// a folder of decks to Markdown with speaker notes, and compress a deck (smaller pictures, a new file). Everything that was free stays free.
+// a folder of decks to Markdown with speaker notes, compress a deck (smaller pictures, a new file), compare two decks,
+// Deck Check (what to fix before sending) and Read Aloud (slides and notes). Everything that was free stays free.
 // Rules: nothing about Pro shows on open; each Pro feature works TRIAL_USES times on this computer first (a try is
 // used only when a file was really written); after that a click explains it once (a modal the user started) with
 // the ways to unlock. No network except what the user starts (the GitHub Sponsors unlock, or a page in the browser).
@@ -26,8 +27,8 @@ const FEATURES = {
     detail: 'Saves the whole deck as one PDF, one slide per page at the slide size, made on your computer without PowerPoint or LibreOffice. Good for sharing a deck with someone who has no PowerPoint.'
   },
   markdownBatch: {
-    title: 'Decks in a folder to Markdown',
-    detail: 'Converts every PowerPoint deck in a folder and its subfolders (.pptx, .ppsx, .potx, .pptm and old .ppt) to Markdown with titles, bullet levels, tables and speaker notes: one .md file per deck, or one file for all of them. Good for search, docs and AI tools.'
+    title: 'Decks to Markdown',
+    detail: 'Converts one deck to Markdown with its pictures in a folder next to it (and, if you like, a picture of each slide), or every PowerPoint deck in a folder and its subfolders (.pptx, .ppsx, .potx, .pptm and old .ppt) to Markdown with titles, bullet levels, tables and speaker notes: one .md file per deck, or one file for all of them. Good for search, docs and AI tools.'
   },
   compare: {
     title: 'Compare two decks',
@@ -36,6 +37,14 @@ const FEATURES = {
   compress: {
     title: 'Compress deck',
     detail: 'Saves a smaller copy of the deck next to it. Pictures that are larger than they are shown are made smaller for screen, email or print, and unused or duplicate media files are removed. The copy still opens in PowerPoint, Keynote and LibreOffice. The original deck is not changed.'
+  },
+  check: {
+    title: 'Deck check',
+    detail: 'Checks the deck before you send or present it: fonts that are not installed, not embedded or not in Office, reviewer comments, placeholder text, hidden slides, pictures without alt text, slides without a title, shapes off the slide, links to local files, linked media, large pictures and the author fields. A report tab with a link to each slide, saved as HTML, Markdown or CSV.'
+  },
+  readAloud: {
+    title: 'Read aloud',
+    detail: 'Reads the slides, the speaker notes or both aloud from the current slide with the voices of your computer, and moves to each slide as it reads. Pause, resume and stop in the viewer. Good for rehearsing a talk and proofreading by ear. Nothing is uploaded.'
   }
 };
 

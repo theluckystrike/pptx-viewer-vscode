@@ -9,5 +9,10 @@ const TOOLS = [
   { id: 'pdf', title: 'Export Deck as PDF', ctx: 'pptxViewer.exportPdf', view: 'pptxViewer.exportPdf', menu: { replace: 'pptxViewer.exportPdf' } },
   { id: 'compare', title: 'Compare Two Decks', ctx: 'pptxViewer.compareDecks', view: 'pptxViewer.compareDecks', menu: { replace: 'pptxViewer.compareDecks' } },
   { id: 'compress', title: 'Compress Deck', ctx: 'pptxViewer.compressDeck', view: 'pptxViewer.compressDeck', menu: { replace: 'pptxViewer.compressDeck' } },
+  // PPTXPRO (wave18): two new tools, each with its own Explorer entry (no older entry to replace).
+  { id: 'check', title: 'Deck Check', ctx: 'pptxViewer.deckCheck', view: 'pptxViewer.deckCheck' },
+  { id: 'readAloud', title: 'Read Aloud', ctx: 'pptxViewer.readAloud', view: 'pptxViewer.readAloud' },
+  // INTEL2 tool 2: one deck to Markdown with its pictures; it counts the tries of "Decks in a folder to Markdown".
+  { id: 'markdownBatch', title: 'Deck to Markdown with Pictures', ctx: 'pptxViewer.deckToMarkdownPictures', view: 'pptxViewer.deckToMarkdownPictures' },
 ];
 module.exports = { PREFIX, TOOLS };

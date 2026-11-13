@@ -91,3 +91,8 @@ body.noDeck #slideCount { opacity: .45; }
 /* The file name is also the tab title. Below 1500 px it gives its room to the buttons, so the toolbar stays on one row. */
 @media (max-width: 1500px) { #fileName, #fileName + .sep { display: none; } }
 .groupLabel { opacity: .75; margin-right: 1px; }
+
+/* Read Aloud (Zovo Pro): a small bar while the computer reads the deck aloud. */
+#readBar { position: fixed; right: 12px; bottom: 12px; z-index: 60; display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 6px; font-size: 12px; background: var(--vscode-editorWidget-background, #252526); color: var(--vscode-editorWidget-foreground, #ccc); border: 1px solid var(--vscode-widget-border, #454545); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+#readBar[hidden] { display: none; }
+#readBar button { font: inherit; cursor: pointer; }

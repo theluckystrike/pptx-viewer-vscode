@@ -436,7 +436,7 @@ test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu an
   assert.equal(pkg.contributes.menus.commandPalette.find((m) => m.command === 'pptxViewer.compressDeck').when, 'config.pptxViewer.showProFeatures');
   assert.match(pkg.contributes.menus['explorer/context'].find((m) => m.command === 'pptxViewer.zovoPro.compress').when, /pptx\|pptm\|ppsx\|potx.*config\.pptxViewer\.showProFeatures/);
   const { PRO_TOOLS } = require('../src/pro');
-  assert.deepEqual(PRO_TOOLS, ['Export all slides as PNG', 'Export the deck as PDF', 'Decks in a folder to Markdown', 'Compare two decks', 'Compress deck']);
+  assert.deepEqual(PRO_TOOLS, ['Export all slides as PNG', 'Export the deck as PDF', 'Decks to Markdown', 'Compare two decks', 'Compress deck', 'Deck check', 'Read aloud']); // PPTXPRO 0.5.7: Deck check and Read aloud added last; 'Decks to Markdown' now also covers one deck with pictures
   // The Export menu offers it and runs it.
   const f = fakeVscode({ pick: ['compress'] });
   const { createExportTools } = require('../src/exportTools');
@@ -445,7 +445,7 @@ test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu an
   let ran = 0;
   const tools = createExportTools({ vscode: f.vscode, provider: { active: null, entries: new Set() }, pro, readDeck: () => null, compress: async () => { ran++; } });
   await tools.menu();
-  assert.deepEqual(f.log.picks[0].items.map((i) => i.id), ['png', 'pdf', 'md', 'compress', 'zovoProBuyRow']); // ROLLTOP5 0.5.3: buy row last
+  assert.deepEqual(f.log.picks[0].items.map((i) => i.id), ['png', 'pdf', 'md', 'mdpics', 'compress', 'zovoProBuyRow']); // ROLLTOP5 0.5.3: buy row last; PPTXPRO 0.5.7: + mdpics
   assert.equal(f.log.picks[0].items[3].description, 'Pro, 3 free tries');
   assert.equal(ran, 1);
 });

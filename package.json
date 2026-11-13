@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer, PowerPoint Viewer",
   "description": "PPTX viewer and PowerPoint viewer, free and offline, no LibreOffice. A PPT viewer and slide viewer for .pptx, .ppsx, .potx and old .ppt decks: present with notes, full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -206,6 +206,26 @@
         "category": "PPTX Viewer Pro"
       },
       {
+        "command": "pptxViewer.deckCheck",
+        "title": "Deck Check: Fonts, Comments, Alt Text, Links (Pro)...",
+        "category": "PPTX Viewer Pro"
+      },
+      {
+        "command": "pptxViewer.readAloud",
+        "title": "Read Slides and Notes Aloud (Pro)...",
+        "category": "PPTX Viewer Pro"
+      },
+      {
+        "command": "pptxViewer.readAloudStop",
+        "title": "Stop Reading Aloud",
+        "category": "PPTX"
+      },
+      {
+        "command": "pptxViewer.deckToMarkdownPictures",
+        "title": "Convert Deck to Markdown with Pictures (Pro)...",
+        "category": "PPTX Viewer Pro"
+      },
+      {
         "command": "pptxViewer.getPro",
         "title": "Get Zovo Pro (USD 19 once, all 22 Zovo extensions)",
         "category": "Zovo Pro"
@@ -250,6 +270,18 @@
       {
         "command": "pptxViewer.zovoPro.compress",
         "title": "Zovo Pro: Compress Deck"
+      },
+      {
+        "command": "pptxViewer.zovoPro.check",
+        "title": "Zovo Pro: Deck Check"
+      },
+      {
+        "command": "pptxViewer.zovoPro.readAloud",
+        "title": "Zovo Pro: Read Aloud"
+      },
+      {
+        "command": "pptxViewer.zovoPro.markdownBatch",
+        "title": "Zovo Pro: Deck to Markdown with Pictures"
       },
       {
         "command": "pptxViewer.zovoPro.hideRow",
@@ -317,6 +349,21 @@
           "command": "pptxViewer.zovoPro.compare",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@92"
+        },
+        {
+          "command": "pptxViewer.zovoPro.check",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@93"
+        },
+        {
+          "command": "pptxViewer.zovoPro.readAloud",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@94"
+        },
+        {
+          "command": "pptxViewer.zovoPro.markdownBatch",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@95"
         }
       ],
       "commandPalette": [
@@ -397,6 +444,22 @@
           "when": "config.pptxViewer.showProFeatures"
         },
         {
+          "command": "pptxViewer.deckCheck",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
+          "command": "pptxViewer.readAloud",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
+          "command": "pptxViewer.readAloudStop",
+          "when": "pptxViewer.reading"
+        },
+        {
+          "command": "pptxViewer.deckToMarkdownPictures",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
           "command": "pptxViewer.unlockWithSponsors",
           "when": "config.pptxViewer.showProFeatures"
         },
@@ -434,6 +497,18 @@
         },
         {
           "command": "pptxViewer.zovoPro.compress",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.check",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.readAloud",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.markdownBatch",
           "when": "false"
         },
         {
@@ -540,10 +615,22 @@
           "default": true,
           "markdownDescription": "Present switches VS Code to Zen Mode (full screen, no side bars) and back when you press Esc. Set to `false` to present inside the editor only."
         },
+        "pptxViewer.readAloudVoice": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Read Aloud (Zovo Pro): the name of the voice to use, or part of it (for example `Samantha`, `Daniel` or `Microsoft Zira`). Empty uses the system's default voice. Voices come from your computer; nothing is sent anywhere."
+        },
+        "pptxViewer.readAloudRate": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 2,
+          "description": "Read Aloud (Zovo Pro): speed, from 0.5 (slow) to 2 (fast). 1 is normal."
+        },
         "pptxViewer.showProFeatures": {
           "type": "boolean",
           "default": true,
-          "description": "Show the Zovo Pro exports (all slides as PNG, the deck as PDF, decks in a folder to Markdown), Compress Deck and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
+          "description": "Show the Zovo Pro tools (all slides as PNG, the deck as PDF, decks to Markdown (a folder, or one deck with its pictures), Compress Deck, Compare Two Decks, Deck Check, Read Aloud) and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
         }
       }
     },

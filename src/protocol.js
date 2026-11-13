@@ -62,6 +62,16 @@ function parseWebviewMessage(raw) {
     }
     case 'exportMenu':
       return { type: raw.type };
+    case 'readAloudState': {
+      // Read Aloud (Pro): the webview tells whether a voice started, finished, was stopped or failed.
+      const id = int(raw.id, 1, 1e9);
+      if (!id || !['started', 'ended', 'stopped', 'failed'].includes(raw.state)) return null;
+      const out = { type: raw.type, id, state: raw.state };
+      if (typeof raw.message === 'string') out.message = raw.message.slice(0, 300);
+      const voices = int(raw.voices, 0, 100000);
+      if (voices !== null) out.voices = voices;
+      return out;
+    }
     case 'exportSlide': {
       // One slide picture for a Zovo Pro export (PNG or JPEG; the host checks which one it asked for).
       const id = int(raw.id, 1, 1e9);

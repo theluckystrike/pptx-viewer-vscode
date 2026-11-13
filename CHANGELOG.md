@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.7 (2026-11-13)
+
+- New Pro tool: Deck Check. It lists what to fix before you send a deck or present it on another computer: fonts that are not installed here, not embedded or not part of Office, reviewer comments, placeholder text ("Lorem ipsum", "TODO", "[Insert ...]"), hidden slides, pictures without alt text, slides without a title, shapes off the slide, links to local files, linked media, pictures over 2 MB, macros and the author fields. The report opens next to the deck with buttons to each slide, and saves as HTML, Markdown or CSV.
+- New Pro tool: Read Aloud. It reads the slides, the speaker notes or both from the current slide with your computer's voices, and moves the viewer to each slide as it reads. Pause, Resume and Stop are in a small bar; Esc stops. New settings `pptxViewer.readAloudVoice` and `pptxViewer.readAloudRate`.
+- New Pro tool: Deck to Markdown with Pictures. One deck to a `.md` file with its pictures in a folder next to it, linked under each slide's heading with their alt text, and if you like a picture of each slide. It never writes into an images folder that already has files. It uses the free tries of "Decks to Markdown" (the folder converter's new name), one per run.
+- All three are in the Export menu, the Pro tools row, the Command Palette ("PPTX Viewer Pro") and the Explorer right-click menu ("Zovo Pro: Deck Check", "Zovo Pro: Read Aloud", "Zovo Pro: Deck to Markdown with Pictures"), with 3 free tries each like the other Pro tools. A try counts only when the report shows, a voice starts or the Markdown file is written. Everything free stays free.
+
 ## 0.5.6 (2026-11-13)
 
 - "Get Zovo Pro" now opens a short "Zovo Pro" tab in VS Code first, before any web page. It lists the Pro tools of this extension with one line each and the free tries you have left, the price and the team price, how the key arrives, and who sells it. "Pay by card" and "Other ways (GitHub Sponsors, PayPal)" are on that tab. It opens only when you click Get Zovo Pro, never by itself.

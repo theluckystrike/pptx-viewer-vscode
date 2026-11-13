@@ -6,6 +6,7 @@ const path = require('path');
 const { imagesToPdf, slideSizePt, jpegInfo } = require('./pdfwriter');
 const { deckToMarkdown, mdEscapeInline } = require('./pptx');
 const { isPng } = require('./protocol');
+const MDP = require('./mdPictures');
 
 const SLIDE_TIMEOUT_MS = 60000; // per slide; a slow slide resets the clock
 const DECK_EXT = /\.(pptx|ppsx|potx|pptm|ppt|pps|pot)$/i;
@@ -56,7 +57,7 @@ function explorerUris(arg, list) {
   return all.filter((u) => { const k = u.toString(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-function createExportTools({ vscode, provider, pro, readDeck, compress, compare, viewType = 'pptxViewer.preview' }) {
+function createExportTools({ vscode, provider, pro, readDeck, compress, compare, check, readAloud, viewType = 'pptxViewer.preview' }) {
   let seq = 0;
   const jobs = new Map(); // id -> job
 
@@ -314,23 +315,109 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
     return written;
   }
 
-  // The Export button and "PPTX Viewer Pro: Export (Pro)...": one quick pick with the Pro exports and Compress Deck.
+  // PPTXPRO: one deck to Markdown with its pictures (and, if asked, a picture of each slide). Uses the free tries of
+  // "Decks in a folder to Markdown" (one try per run). Writes <deck>.md and a <deck>_images folder next to it; an images
+  // folder that already has files is never written into: the run uses "<deck>_images 2" and so on instead.
+  async function markdownPictures(arg) {
+    let uri = arg && arg.path && arg.scheme ? arg : (arg && arg.uri) || null;
+    if (!uri) {
+      const e = provider.active || [...(provider.entries || [])].find((x) => x.panel && x.panel.visible);
+      if (e) uri = e.uri;
+    }
+    if (!uri) {
+      const picked = await vscode.window.showOpenDialog({ title: 'Deck to convert to Markdown', canSelectFiles: true, canSelectFolders: false, canSelectMany: false, filters: { PowerPoint: ['pptx', 'pptm', 'ppsx', 'potx'] }, openLabel: 'Convert' });
+      if (!picked || !picked[0]) return;
+      uri = picked[0];
+    }
+    const name = nameOf(uri);
+    if (!DRAWN_EXT.test(name)) { say(LEGACY_EXT.test(name) ? name + ' is an old PowerPoint 97-2003 file: its pictures cannot be read. "Decks in a folder to Markdown" converts its text.' : name + ' is not a PowerPoint deck.'); return; }
+    if (!(await pro.check('markdownBatch'))) return;
+    let snapshots = !!(arg && arg.snapshots);
+    if (!(arg && typeof arg.snapshots === 'boolean')) {
+      const pick = await vscode.window.showQuickPick([
+        { label: 'Text and the pictures on the slides', description: 'fast, no drawing', id: 'pics' },
+        { label: 'Text, pictures and a picture of each slide', description: 'the viewer draws each slide as PNG', id: 'snap' },
+        ...pro.buyRowItem(),
+      ], { title: 'Convert ' + name + ' to Markdown with pictures (Zovo Pro)', placeHolder: 'Pictures go in a folder next to the .md file.' });
+      if (!pick) return;
+      if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
+      snapshots = pick.id === 'snap';
+    }
+    const base = deckBase(name);
+    let target = arg && arg.target;
+    if (!target) {
+      target = await vscode.window.showSaveDialog({ title: 'Save the Markdown file', defaultUri: vscode.Uri.joinPath(dirOf(uri), base + '.md'), filters: { Markdown: ['md'] }, saveLabel: 'Convert' });
+      if (!target) return;
+    }
+    // A folder next to the .md file; never write into one that already has files.
+    const mdDir = dirOf(target);
+    const stem = nameOf(target).replace(/\.md$/i, '') + '_images';
+    let dirName = stem;
+    for (let i = 2; i < 1000; i++) {
+      let used = false;
+      try { used = (await vscode.workspace.fs.readDirectory(vscode.Uri.joinPath(mdDir, dirName))).length > 0; } catch { used = false; }
+      if (!used) break;
+      dirName = stem + ' ' + i;
+    }
+    let bytes; let made;
+    try {
+      bytes = await vscode.workspace.fs.readFile(uri);
+      made = MDP.deckToMarkdownWithPictures(bytes, { name, imagesDir: dirName, snapshots });
+    } catch (e) { warn('Could not convert ' + name + ': ' + ((e && e.message) || e)); return; }
+    let entry = null;
+    if (snapshots) {
+      entry = await viewerFor(uri);
+      if (!entry || !hasPictures(entry)) return;
+    }
+    const imgDir = vscode.Uri.joinPath(mdDir, dirName);
+    const written = [];
+    try {
+      const media = made.files.length ? MDP.readMedia(bytes, made.files.map((f) => f.part)) : new Map();
+      for (const f of made.files) {
+        const data = media.get(f.part);
+        if (!data) continue;
+        const t = vscode.Uri.joinPath(imgDir, f.file);
+        await vscode.workspace.fs.writeFile(t, data);
+        written.push(t);
+      }
+    } catch (e) { warn('Could not write the pictures: ' + ((e && e.message) || e)); return; }
+    let shots = 0; let failed = [];
+    if (snapshots) {
+      const w = Math.max(2, String(made.stats.slides).length);
+      const r = await vscode.window.withProgress(progressOpts('Drawing ' + entry.rendered.slides + ' slides for ' + nameOf(target)), (progress, token) =>
+        runExport(entry, 'png', async (n, png) => { await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(imgDir, 'slide-' + String(n).padStart(w, '0') + '.png'), png); shots++; }, progress, token));
+      if (r.error || r.cancelled) { warn((r.cancelled ? 'Stopped.' : 'Could not draw the slides: ' + r.error) + ' The Markdown file was not written' + (written.length + shots ? '; ' + (written.length + shots) + ' pictures are in ' + dirName + '.' : '.')); return; }
+      failed = r.failed || [];
+    }
+    await vscode.workspace.fs.writeFile(target, Buffer.from(made.markdown, 'utf8'));
+    await pro.commit('markdownBatch');
+    const s = made.stats;
+    const msg = nameOf(target) + ': ' + s.slides + ' slides, ' + s.files + ' picture file' + (s.files === 1 ? '' : 's') + (shots ? ' and ' + shots + ' slide pictures' : '') + ' in ' + dirName + '.' + (s.skipped ? ' ' + s.skipped + ' video, audio or EMF item' + (s.skipped === 1 ? ' is' : 's are') + ' named but not copied.' : '') + failedNote(failed);
+    Promise.resolve(say(msg, 'Open')).then((pick) => (pick === 'Open' ? vscode.window.showTextDocument(target) : undefined)).then(undefined, () => {});
+    return { target, images: imgDir, files: written.length, shots, stats: s, markdown: made.markdown };
+  }
+
+  // The Export button and "PPTX Viewer Pro: Export (Pro)...": one quick pick with the Pro exports, Compress Deck, Compare,
+  // Deck Check and Read Aloud.
   async function menu() {
     const tag = (f) => { const l = pro.label(f); return l ? l : ''; };
     const pick = await vscode.window.showQuickPick([
       { label: 'Export all slides as PNG', description: tag('images'), id: 'png' },
       { label: 'Export the deck as PDF', description: tag('pdf'), id: 'pdf' },
       { label: 'Convert decks in a folder to Markdown with notes', description: tag('markdownBatch'), id: 'md' },
+      { label: 'Convert this deck to Markdown with pictures', description: tag('markdownBatch'), detail: 'The text, notes and every picture, with links, in a folder next to the .md file.', id: 'mdpics' },
       ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
       ...(compare ? [{ label: 'Compare two decks', description: tag('compare'), detail: 'Compares the open deck with another .pptx or its Git HEAD version.', id: 'compare' }] : []),
+      ...(check ? [{ label: 'Deck Check: what to fix before you send it', description: tag('check'), detail: 'Fonts, comments, placeholder text, alt text, links, large pictures, author fields.', id: 'check' }] : []),
+      ...(readAloud ? [{ label: 'Read aloud: slides and speaker notes', description: tag('readAloud'), detail: 'With the voices of this computer, from the current slide.', id: 'readAloud' }] : []),
       ...pro.buyRowItem(),
     ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 3 free tries on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
     if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
-    return { png: () => exportPngs(), pdf: () => exportPdf(), md: () => markdownBatch(), compress: () => compress(), compare: () => compare() }[pick.id]();
+    return { png: () => exportPngs(), pdf: () => exportPdf(), md: () => markdownBatch(), mdpics: () => markdownPictures(), compress: () => compress(), compare: () => compare(), check: () => check(), readAloud: () => readAloud() }[pick.id]();
   }
 
-  return { exportPngs, exportPdf, markdownBatch, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };
+  return { exportPngs, exportPdf, markdownBatch, markdownPictures, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };
 }
 
 module.exports = { createExportTools, explorerUris, slideFileName, deckBase, combinedMarkdown, SLIDE_TIMEOUT_MS, DECK_EXT, DRAWN_EXT, VIEWER_TIMEOUT_MS };

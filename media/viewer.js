@@ -69,6 +69,10 @@
     } else if (m.type === 'error') {
       status('');
       showError(String(m.message || 'Unknown error'));
+    } else if (m.type === 'readAloud') {
+      startReading(m);
+    } else if (m.type === 'readAloudStop') {
+      if (speech.id && (!m.id || m.id === speech.id)) stopReading('stopped');
     } else if (m.type === 'goto') {
       if (Number.isInteger(m.slide)) go(m.slide);
     } else if (m.type === 'command') {
@@ -766,7 +770,123 @@
   $('presentBtn').addEventListener('click', () => setPresent(true));
   $('present').addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#presentBar')) return; go(state.current + (e.shiftKey ? -1 : 1)); renderPresent(); });
 
+  // ---- Read Aloud (Zovo Pro): the host sends [{ slide, text }]; the computer's own voices read it (Web Speech API) ----
+  // Nothing is sent anywhere. The host uses a free try only after 'started' (a voice really began to speak).
+  const speech = { id: 0, items: [], i: 0, chunks: [], c: 0, gen: 0, started: false, paused: false, voice: null, rate: 1, watchdog: null };
+  const SPEECH_START_MS = 6000;
+  function speechState(state, extra) { vscode.postMessage(Object.assign({ type: 'readAloudState', id: speech.id, state }, extra || {})); }
+  // Same rules as src/readAloud.js chunkText: sentence ends, then spaces, at most 220 characters a piece.
+  function chunkText(text) {
+    const out = [];
+    for (let s of String(text).split(/\n+|(?<=[.!?。！？])\s+/).map((x) => x.trim()).filter(Boolean)) {
+      while (s.length > 220) { let cut = s.lastIndexOf(' ', 220); if (cut < 110) cut = 220; out.push(s.slice(0, cut).trim()); s = s.slice(cut).trim(); }
+      if (s) out.push(s);
+    }
+    return out;
+  }
+  function voicesReady() {
+    return new Promise((resolve) => {
+      const now = window.speechSynthesis.getVoices();
+      if (now.length) { resolve(now); return; }
+      let done = false;
+      const fin = () => { if (done) return; done = true; resolve(window.speechSynthesis.getVoices()); };
+      window.speechSynthesis.addEventListener('voiceschanged', fin, { once: true });
+      setTimeout(fin, 2500);
+    });
+  }
+  function readBar() {
+    let bar = $('readBar');
+    if (bar) return bar;
+    bar = el('div'); bar.id = 'readBar'; bar.setAttribute('role', 'status');
+    const label = el('span'); label.id = 'readLabel';
+    const pause = el('button', null, 'Pause'); pause.id = 'readPause'; pause.title = 'Pause or resume reading';
+    pause.addEventListener('click', () => togglePause());
+    const stop = el('button', null, 'Stop'); stop.id = 'readStop'; stop.title = 'Stop reading (Esc)';
+    stop.addEventListener('click', () => stopReading('stopped'));
+    bar.append(label, pause, stop);
+    document.body.appendChild(bar);
+    return bar;
+  }
+  function showBar() {
+    const bar = readBar();
+    bar.hidden = !speech.id;
+    if (!speech.id) return;
+    const it = speech.items[speech.i];
+    $('readLabel').textContent = (speech.paused ? 'Paused' : 'Reading aloud') + (it ? ': slide ' + it.slide + (state.deck ? ' of ' + state.deck.slides.length : '') : '');
+    $('readPause').textContent = speech.paused ? 'Resume' : 'Pause';
+  }
+  async function startReading(m) {
+    if (speech.id) stopReading('stopped');
+    const items = Array.isArray(m.items) ? m.items.filter((x) => x && Number.isInteger(x.slide) && typeof x.text === 'string') : [];
+    if (!Number.isInteger(m.id) || !items.length) return;
+    speech.id = m.id;
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') { speechState('failed', { message: 'this editor has no speech engine (Web Speech API).' }); speech.id = 0; return; }
+    const voices = await voicesReady();
+    if (speech.id !== m.id) return;
+    if (!voices.length) { speechState('failed', { message: 'no voices are installed on this computer. Add a voice in the system settings (macOS: Spoken Content; Windows: Speech; Linux: speech-dispatcher), then try again.', voices: 0 }); speech.id = 0; return; }
+    const want = typeof m.voice === 'string' ? m.voice.trim().toLowerCase() : '';
+    speech.voice = (want && (voices.find((v) => v.name.toLowerCase() === want) || voices.find((v) => v.name.toLowerCase().includes(want)))) || null;
+    speech.rate = typeof m.rate === 'number' && m.rate >= 0.5 && m.rate <= 2 ? m.rate : 1;
+    speech.items = items; speech.i = 0; speech.started = false; speech.paused = false; speech.gen += 1;
+    speech.voicesCount = voices.length;
+    window.speechSynthesis.cancel();
+    loadItem();
+    showBar();
+    const gen = speech.gen;
+    clearTimeout(speech.watchdog);
+    speech.watchdog = setTimeout(() => { if (speech.gen === gen && speech.id && !speech.started && !speech.paused) stopReading('failed', 'the speech engine did not start speaking.'); }, SPEECH_START_MS);
+    speakNext();
+  }
+  function loadItem() {
+    const it = speech.items[speech.i];
+    speech.chunks = it ? chunkText(it.text) : [];
+    speech.c = 0;
+    if (it && state.deck) { go(it.slide); if (state.presenting) renderPresent(); }
+    showBar();
+  }
+  function speakNext() {
+    if (!speech.id) return;
+    while (speech.c >= speech.chunks.length) {
+      speech.i += 1;
+      if (speech.i >= speech.items.length) { stopReading('ended'); return; }
+      loadItem();
+    }
+    const gen = speech.gen;
+    const u = new window.SpeechSynthesisUtterance(speech.chunks[speech.c]);
+    if (speech.voice) { u.voice = speech.voice; u.lang = speech.voice.lang; }
+    u.rate = speech.rate;
+    u.onstart = () => {
+      if (gen !== speech.gen || speech.started) return;
+      speech.started = true; clearTimeout(speech.watchdog);
+      speechState('started', { voices: speech.voicesCount || 0 });
+    };
+    u.onend = () => { if (gen !== speech.gen) return; speech.c += 1; speakNext(); };
+    u.onerror = (e) => {
+      if (gen !== speech.gen) return;
+      if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+      stopReading('failed', 'the speech engine reported "' + ((e && e.error) || 'an error') + '".');
+    };
+    window.speechSynthesis.speak(u);
+  }
+  function togglePause() {
+    if (!speech.id) return;
+    speech.paused = !speech.paused;
+    if (speech.paused) window.speechSynthesis.pause(); else window.speechSynthesis.resume();
+    showBar();
+  }
+  function stopReading(how, message) {
+    if (!speech.id) return;
+    speech.gen += 1;
+    clearTimeout(speech.watchdog);
+    try { window.speechSynthesis.cancel(); } catch (e) { /* no engine */ }
+    speechState(how || 'stopped', message ? { message } : undefined);
+    speech.id = 0; speech.items = []; speech.chunks = []; speech.paused = false;
+    showBar();
+  }
+  window.addEventListener('pagehide', () => { if (speech.id) stopReading('stopped'); });
+
   document.addEventListener('keydown', (e) => {
+    if (speech.id && e.key === 'Escape' && !state.presenting && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); stopReading('stopped'); return; }
     if (state.presenting) {
       e.preventDefault();
       if (e.key === 'Escape') setPresent(false);

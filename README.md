@@ -8,7 +8,7 @@ Open PowerPoint decks in VS Code (.pptx, .ppsx, .potx and old .ppt) with slide t
 - The open slide reloads in about a second when a script or an AI agent saves the deck.
 - Copy a slide as PNG, or the whole deck as Markdown.
 
-Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck and Decks in a folder to Markdown, with 3 free tries each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
+Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 3 free tries each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
 
 ## More about it
 
@@ -28,7 +28,7 @@ Check a deck that a script, python-pptx or an AI agent (Claude Code, Copilot, Cu
 - See each slide with thumbnails and its speaker notes. Zoom in on small print, or scroll through the whole deck like a document.
 - Search titles, bullets, table cells and notes across the whole deck, then jump to the slide.
 - Copy one slide or the whole deck as clean Markdown for a README, an issue or a chat with an AI assistant.
-- Optional Zovo Pro (USD 19 once, for every Zovo viewer): export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, compare two versions of a deck slide by slide, and Compress Deck, which saves a smaller copy of a deck with big photos. Each one works 3 times for free. Everything above stays free.
+- Optional Zovo Pro (USD 19 once, for every Zovo viewer): export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, compare two versions of a deck slide by slide, Compress Deck, which saves a smaller copy of a deck with big photos, Deck Check, which lists what to fix before you send a deck, Read Aloud for slides and speaker notes, and one deck to Markdown with its pictures. Each one works 3 times for free. Everything above stays free.
 
 ## Quick start
 
@@ -113,6 +113,8 @@ Video, audio, ink, embedded objects and SmartArt saved without that copy are not
 | `pptxViewer.defaultZoom` | `fit` | Zoom a deck opens with the first time, `fit` or `width` |
 | `pptxViewer.presentFullScreen` | `true` | Present switches VS Code to Zen Mode (full screen) and back on Esc. `false` presents inside the editor tab |
 | `pptxViewer.showProFeatures` | `true` | Show the Zovo Pro Export button and commands. `false` hides them; everything free stays |
+| `pptxViewer.readAloudVoice` | empty | Read Aloud (Zovo Pro): the voice name, or part of it, such as `Samantha` or `Microsoft Zira`. Empty uses the system's default voice |
+| `pptxViewer.readAloudRate` | `1` | Read Aloud (Zovo Pro): speed from `0.5` to `2` |
 | `pptxViewer.askForRating` | `true` | Ask for a rating after 2 files opened without an error in 2 sessions at least 4 hours apart. "Rate it" opens the Marketplace review page in VS Code and the Open VSX one in Cursor, Windsurf and VSCodium. "Later" asks one more time after 7 days, "No thanks" never again. It never asks after an error. Turn it off with `false`. |
 
 ## Large decks
@@ -143,15 +145,40 @@ Run "PPTX Viewer Pro: Compress Deck: Shrink Pictures (Pro)...", pick it in the E
 
 It writes a new file, `deck (compressed).pptx`, next to the deck. The original is never changed. The message says how much smaller the copy is, and "Show Details" lists every picture with its size before and after. EMF, WMF, SVG, GIF, video and audio are kept as they are.
 
+### Deck Check (Zovo Pro)
+
+Before you email a deck to a client or present it on another computer, run "PPTX Viewer Pro: Deck Check: Fonts, Comments, Alt Text, Links (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck in the Explorer and pick "Zovo Pro: Deck Check". A report opens in a tab next to the deck, in three groups: Fix before you send, Check, and Good to know. It checks:
+
+- Fonts: every font the deck uses (theme fonts and fonts set on text, charts and SmartArt), on which slides, and whether it is embedded, installed on this computer and part of Office. A font that is not installed here is shown in another font by PowerPoint and by this viewer. A font that is not embedded and not part of Office is replaced on a computer that does not have it.
+- Leftovers: reviewer comments, placeholder text such as "Lorem ipsum", "TODO", "TBD" or "[Insert ...]", empty placeholders and hidden slides.
+- Accessibility: pictures without alt text (pictures marked decorative are fine), slides without a title, and slides with the same title.
+- Layout: shapes that are outside the slide, or stick out past its edge.
+- Links and media: links to files on this computer, linked pictures, video or objects that are not inside the deck, the web links in the deck (click one to open it in the browser), and pictures over 2 MB.
+- The file: macros, the author and company saved in it, and which slides have speaker notes.
+
+Each row has buttons that open the slide in the viewer. Save the report as HTML, Markdown or CSV. A free try is used only when the report shows. The deck itself is never changed.
+
+### Deck to Markdown with Pictures (Zovo Pro)
+
+Copy as Markdown (free) gives the text. To keep the pictures too, run "PPTX Viewer Pro: Convert Deck to Markdown with Pictures (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Deck to Markdown with Pictures". Choose where to save the `.md` file. The pictures go in a folder next to it, `<name>_images`, and each slide's pictures are linked under its heading with their alt text. A picture used on several slides is saved once. Pick "Text, pictures and a picture of each slide" to also save each slide as a PNG, linked first under its heading.
+
+The text is the same as Copy All as Markdown: titles, bullet levels, tables and speaker notes. If the `_images` folder already has files, a new folder (`<name>_images 2`) is used, so nothing is overwritten. Video, audio and EMF or WMF pictures are named in the Markdown but not copied. It uses the free tries of "Decks to Markdown", one per run.
+
+### Read Aloud (Zovo Pro)
+
+Run "PPTX Viewer Pro: Read Slides and Notes Aloud (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Read Aloud". Choose the slides and speaker notes, the slides only (to proofread by ear), or the speaker notes only (to rehearse a talk). Reading starts at the slide you are on, and the viewer moves to each slide as it is read. A small bar at the bottom right has Pause, Resume and Stop; Esc stops too.
+
+It uses the voices of your computer, so nothing is uploaded. Pick a voice by name with `pptxViewer.readAloudVoice` and the speed with `pptxViewer.readAloudRate`. A free try is used when a voice starts speaking. If your computer has no voice, it says so and no try is used.
+
 ## Free and Zovo Pro
 
 Everything you could do before stays free: viewing, Present, speaker notes, search, thumbnails and the outline, copying or saving one slide as PNG, and Copy as Markdown for a slide or the whole deck.
 
-Zovo Pro adds the three exports, Compare Two Decks and Compress Deck above. Each one works 3 times on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
+Zovo Pro adds the three exports, Compare Two Decks, Compress Deck, Deck to Markdown with Pictures, Deck Check and Read Aloud above. Each one works 3 times on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
 
 ## Privacy and security
 
-Everything runs on your machine. The extension makes no network calls and has no telemetry. The one exception is a click on "Unlock with GitHub Sponsors" (Zovo Pro): VS Code's GitHub sign-in and one question to GitHub about your sponsorship. A license key is checked offline. The viewer runs under a strict Content-Security-Policy that allows only the extension's own scripts and blocks all network access. Text from the deck is inserted as plain text, never as HTML. Macros in `.pptm` files are never run, and links inside slides do nothing when clicked.
+Everything runs on your machine. The extension makes no network calls and has no telemetry. The one exception is a click on "Unlock with GitHub Sponsors" (Zovo Pro): VS Code's GitHub sign-in and one question to GitHub about your sponsorship. A license key is checked offline. The viewer runs under a strict Content-Security-Policy that allows only the extension's own scripts and blocks all network access. Text from the deck is inserted as plain text, never as HTML. Macros in `.pptm` files are never run, and links inside slides do nothing when clicked. Deck Check reads the names of the fonts in your system font folders to see which are installed; it sends nothing. A web link in its report opens only when you click it. Read Aloud uses your computer's own speech voices.
 
 ## Known limits
 
@@ -159,6 +186,8 @@ Everything runs on your machine. The extension makes no network calls and has no
 - Old binary `.ppt` files (PowerPoint 97 to 2003) show text only: no pictures, shapes, tables or layout. Bullet levels show flat.
 - Fonts that are not installed on your machine are replaced by a close match (Carlito for Calibri, Caladea for Cambria, then a common sans or serif font), so line breaks can differ a little from PowerPoint.
 - Table styles from the theme are not always drawn. The table text is always correct.
+- Deck Check: when VS Code runs the extension on a remote machine (Remote SSH, WSL, containers), installed fonts are not checked, because the remote machine's fonts are not the ones your screen shows. Shapes inside groups are not checked for position, and alt text is checked on pictures, not on charts or tables. It does not open web links to test them.
+- Read Aloud needs a speech voice on your computer (on Linux, speech-dispatcher). It reads text, tables and notes; text inside charts, SmartArt and pictures is not read.
 - Zoom changes the drawn slides. The text view, shown while slides are drawn or when drawing is off, keeps its normal size.
 - If another PowerPoint extension is installed, VS Code may ask which one to use. Right-click the file and pick "Open With..." to switch.
 
