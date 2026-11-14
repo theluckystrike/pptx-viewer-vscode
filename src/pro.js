@@ -62,7 +62,8 @@ function createPro({ vscode, context, license, enabled }) {
   async function explain(f) {
     const ft = FEATURES[f];
     // REACH1: a run from the Pro tools row or the Explorer tags the card link _toolbar or _ctx.
-    return lic.requirePro(ft.title, withSurface({ detail: ft.detail, triesUsed: used(f) >= TRIAL_USES ? TRIAL_USES : 0 }));
+    // OFFER (module 2026-11-14.offer): toolId leaves this tool out of the panel's "N of 3 free tries used" list.
+    return lic.requirePro(ft.title, withSurface({ detail: ft.detail, triesUsed: used(f) >= TRIAL_USES ? TRIAL_USES : 0, toolId: f }));
   }
 
   // Call when the user has chosen a Pro action, before asking for its inputs. True when it may run: Pro, or free

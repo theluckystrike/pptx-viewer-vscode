@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.8 (2026-11-14)
+
+- After paying by card, "Open in VS Code" on the license page turns Zovo Pro on here in one click, with one message. VS Code asks first whether PPTX Viewer may open the link. A link with a broken or wrong key changes nothing and shows one error. "Copy key" and "Enter a key" still work.
+- The window of a Pro tool with no free tries left starts with one line on what Zovo Pro is (one key, every Zovo extension, for life, USD 19 once), shows how many free tries you used of each other Pro tool ("1 of 3 free tries used"), and ends with the name the card page shows (BeLikeNative, our payments account).
+- Its "Pay by card (USD 19)" button now opens the Zovo Pro page on license.zovo.one at once. "Get Zovo Pro" elsewhere still opens the Zovo Pro tab first; its "Pay by card" button now sits right under the price.
+- New button in that window only: "Not now (tell us why)". It opens a page where you can pick a reason in one click. Cancel still just closes the window.
+- The Zovo Pro page opens in your VS Code display language when it has that language.
+- Prices and free features are unchanged. Nothing new shows on open.
+
 ## 0.5.7 (2026-11-13)
 
 - New Pro tool: Deck Check. It lists what to fix before you send a deck or present it on another computer: fonts that are not installed here, not embedded or not part of Office, reviewer comments, placeholder text ("Lorem ipsum", "TODO", "[Insert ...]"), hidden slides, pictures without alt text, slides without a title, shapes off the slide, links to local files, linked media, pictures over 2 MB, macros and the author fields. The report opens next to the deck with buttons to each slide, and saves as HTML, Markdown or CSV.

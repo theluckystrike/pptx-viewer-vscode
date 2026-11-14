@@ -45,10 +45,16 @@ test('EXEC15: the Pro window (module v2) has 4 buttons, Get Zovo Pro first, and 
   assert.equal(modal.length, 0, 'no Pro window while tries are left');
   assert.equal(await pro.check('pdf'), false);
   assert.equal(modal.length, 1);
-  assert.deepEqual(modal[0].b, ['Pay by card (USD 19)', 'Get Zovo Pro with GitHub Sponsors', 'Pay with PayPal', 'Enter a key']);
+  assert.deepEqual(modal[0].b, ['Pay by card (USD 19)', 'Get Zovo Pro with GitHub Sponsors', 'Pay with PayPal', 'Enter a key', 'Not now (tell us why)']); // OFFERAPPLY (license 2026-11-14.offer): + Not now
   assert.match(modal[0].msg, /^Export the deck as PDF is part of Zovo Pro\./);
   // PPTXPRO 0.5.7: the list of the other Pro tools now ends with Deck check and Read aloud; 'Decks to Markdown' was 'Decks in a folder to Markdown'.
-  assert.match(modal[0].detail, /It turns on Export all slides as PNG, Decks to Markdown, Compare two decks, Compress deck, Deck check and Read aloud here, and the Pro tools of all 22 Zovo extensions/);
+  // OFFERAPPLY (license 2026-11-14.offer): value line first, the tries of the clicked tool, the other tools with tries used, no count of extensions.
+  assert.match(modal[0].detail, /^One key turns on Pro in every Zovo extension, for life\. USD 19 once\.\n\nYou used the 3 free tries of Export the deck as PDF on this computer\./);
+  assert.match(modal[0].detail, /Other Pro tools in PPTX Viewer:\nExport Slides as PNG: 0 of 3 free tries used\n/);
+  assert.match(modal[0].detail, /Read Aloud: 0 of 3 free tries used\n/);
+  assert.doesNotMatch(modal[0].detail, /Export Deck as PDF: \d of 3/);
+  assert.doesNotMatch(modal[0].detail, /\b(22|79|86)\b/);
+  assert.match(modal[0].detail, /The card page shows BeLikeNative, our payments account\.$/);
   assert.match(modal[0].detail, /Everything that is free today stays free\./);
   assert.doesNotMatch(modal[0].detail, /refund/i);
   assert.match(modal[0].detail, /USD 19/);
