@@ -22,7 +22,7 @@ test('EXEC15: the 5 Zovo Pro commands share the "Zovo Pro" category, with the sa
   assert.equal(pk.engines.vscode, '^1.90.0');
 });
 
-test('EXEC15: the Pro window (module v2) has 4 buttons, Get Zovo Pro first, and only shows after the 3 free tries were used', async () => {
+test('EXEC15: the Pro window (module v2) has 4 buttons, Get Zovo Pro first, and only shows after the free try was used (TRIES1: 1 per tool)', async () => {
   const modal = [];
   const store = new Map();
   const vscode = {
@@ -49,10 +49,11 @@ test('EXEC15: the Pro window (module v2) has 4 buttons, Get Zovo Pro first, and 
   assert.match(modal[0].msg, /^Export the deck as PDF is part of Zovo Pro\./);
   // PPTXPRO 0.5.7: the list of the other Pro tools now ends with Deck check and Read aloud; 'Decks to Markdown' was 'Decks in a folder to Markdown'.
   // OFFERAPPLY (license 2026-11-14.offer): value line first, the tries of the clicked tool, the other tools with tries used, no count of extensions.
-  assert.match(modal[0].detail, /^One key turns on Pro in every Zovo extension, for life\. USD 19 once\.\n\nYou used the 3 free tries of Export the deck as PDF on this computer\./);
-  assert.match(modal[0].detail, /Other Pro tools in PPTX Viewer:\nExport Slides as PNG: 0 of 3 free tries used\n/);
-  assert.match(modal[0].detail, /Read Aloud: 0 of 3 free tries used\n/);
-  assert.doesNotMatch(modal[0].detail, /Export Deck as PDF: \d of 3/);
+  assert.match(modal[0].detail, /^One key turns on Pro in every Zovo extension, for life\. USD 19 once\.\n\nYou used the free try of Export the deck as PDF on this computer\./);
+  assert.match(modal[0].detail, /Other Pro tools in PPTX Viewer:\nExport Slides as PNG: 0 of 1 free try used\n/);
+  assert.match(modal[0].detail, /Read Aloud: 0 of 1 free try used\n/);
+  assert.doesNotMatch(modal[0].detail, /Export Deck as PDF: \d of \d/);
+  assert.doesNotMatch(modal[0].detail, /3 free tries|of 3 free/);
   assert.doesNotMatch(modal[0].detail, /\b(22|79|86)\b/);
   assert.match(modal[0].detail, /The card page shows BeLikeNative, our payments account\.$/);
   assert.match(modal[0].detail, /Everything that is free today stays free\./);

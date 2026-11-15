@@ -160,6 +160,9 @@ function fakeLicense(isPro) {
   return { calls, pro: isPro, isPro() { return this.pro; }, refresh() { return Promise.resolve(); }, requirePro: async (f, detail) => { calls.requirePro.push({ f, detail }); return false; }, ready: Promise.resolve(), onDidChange: () => ({ dispose() {} }) };
 }
 
+// TRIES1: 1 free try per Pro tool; a test that needs a second run resets the counter first.
+const resetTries = (t) => t.context.globalState.update('pptxViewer.proTrial', {});
+
 // One open deck whose webview answers an export with fixture pictures (failing the slides in `bad`).
 function setup(o) {
   o = o || {};
@@ -210,8 +213,8 @@ test('host: all slides as PNG into a folder, sorted names, one free try used', a
   const out = await t.tools.exportPngs();
   assert.deepEqual(out.map((u) => u.path), ['/w/out/Q3 review-slide-01.png', '/w/out/Q3 review-slide-02.png', '/w/out/Q3 review-slide-03.png', '/w/out/Q3 review-slide-04.png']);
   assert.ok(out.every((u) => t.log.written.get(u.path).equals(PNG)));
-  assert.equal(t.pro.left('images'), 2);
-  assert.match(t.log.status[0], /free try of export all slides as png used, 2 left/);
+  assert.equal(t.pro.left('images'), 0); // TRIES1: 1 free try
+  assert.match(t.log.status[0], /you used the free try of export all slides as png on this computer/);
   assert.match(t.log.info[0], /4 slides saved as PNG in out\./);
 });
 
@@ -227,11 +230,12 @@ test('host: existing PNG files are only replaced after a yes; cancel uses no try
   const t = setup();
   t.answers.open.push([t.Uri.file('/w/out')]);
   await t.tools.exportPngs();
+  await resetTries(t);
   t.answers.open.push([t.Uri.file('/w/out')]);
   t.answers.warn.push(undefined);
   await t.tools.exportPngs();
   assert.ok(t.log.warn.some((w) => /4 of the 4 PNG files already exist/.test(w)));
-  assert.equal(t.pro.left('images'), 2);
+  assert.equal(t.pro.left('images'), 1);
 });
 
 test('host: deck as PDF, one page per slide at the slide size', async () => {
@@ -242,8 +246,8 @@ test('host: deck as PDF, one page per slide at the slide size', async () => {
   assert.match(s, /\/Count 3 /);
   assert.equal((s.match(/\/MediaBox \[0 0 960 540\]/g) || []).length, 3);
   assert.match(s, /\/Title \(Q3 review\)/);
-  assert.equal(t.pro.left('pdf'), 2);
-  assert.equal(t.pro.left('images'), 3);
+  assert.equal(t.pro.left('pdf'), 0); // TRIES1: 1 free try
+  assert.equal(t.pro.left('images'), 1);
 });
 
 test('host: Escape in the dialogs uses no try and writes nothing', async () => {
@@ -252,18 +256,18 @@ test('host: Escape in the dialogs uses no try and writes nothing', async () => {
   await t.tools.exportPngs();
   await t.tools.markdownBatch();
   assert.equal(t.log.written.size, 0);
-  assert.equal(t.pro.left('pdf') + t.pro.left('images') + t.pro.left('markdownBatch'), 9);
+  assert.equal(t.pro.left('pdf') + t.pro.left('images') + t.pro.left('markdownBatch'), 3); // TRIES1: 1 each
 });
 
-test('host: after 3 tries the 4th explains Pro once and asks for nothing else', async () => {
-  const t = setup({ save: ['default', 'default', 'default'] });
-  for (let i = 0; i < 3; i++) await t.tools.exportPdf();
+test('host: after the free try (TRIES1: 1) the next use explains Pro once and asks for nothing else', async () => {
+  const t = setup({ save: ['default'] });
+  for (let i = 0; i < 1; i++) await t.tools.exportPdf();
   const saves = t.log.saves.length;
   await t.tools.exportPdf();
   assert.equal(t.lic.calls.requirePro.length, 1);
   assert.equal(t.lic.calls.requirePro[0].f, 'Export the deck as PDF');
   // Module v2 (EXEC14): the product passes the detail and the tries used; the module writes the price and the rest.
-  assert.equal(t.lic.calls.requirePro[0].detail.triesUsed, 3);
+  assert.equal(t.lic.calls.requirePro[0].detail.triesUsed, 1);
   assert.match(t.lic.calls.requirePro[0].detail.detail, /one PDF/);
   assert.equal(t.log.saves.length, saves);
 });
@@ -271,7 +275,7 @@ test('host: after 3 tries the 4th explains Pro once and asks for nothing else', 
 test('host: a Pro user uses no tries', async () => {
   const t = setup({ pro: true, save: ['default'] });
   await t.tools.exportPdf();
-  assert.equal(t.pro.left('pdf'), 3);
+  assert.equal(t.pro.left('pdf'), 1);
   assert.equal(t.log.status.length, 0);
 });
 
@@ -281,7 +285,7 @@ test('host: text-only and old .ppt decks say why there is nothing to draw', asyn
   t.entry.uri = t.Uri.file('/w/old.ppt');
   await t.tools.exportPngs();
   assert.match(t.log.info[0], /shown as text only/);
-  assert.equal(t.pro.left('images'), 3);
+  assert.equal(t.pro.left('images'), 1);
 });
 
 test('host: decks in a folder to Markdown, one file per deck next to it; broken decks are reported', async () => {
@@ -303,8 +307,9 @@ test('host: decks in a folder to Markdown, one file per deck next to it; broken 
     assert.match(md, /^# quarterly-review\.pptx\n\n## /);
     assert.match(md, /> \*\*Notes:\*\*/);
     assert.match(t.log.info[0], /2 decks converted to Markdown\. 1 could not be read: sub\/legacy-broken\.ppt\./);
-    assert.equal(t.pro.left('markdownBatch'), 2);
-    // One file for all decks.
+    assert.equal(t.pro.left('markdownBatch'), 0); // TRIES1: 1 free try
+    // One file for all decks (the counter reset for a second try).
+    await resetTries(t);
     t.answers.pick.push('one'); t.answers.save.push('default');
     const one = await t.tools.markdownBatch(t.Uri.file(dir));
     const all = t.log.written.get(one[0].path).toString('utf8');
@@ -323,7 +328,7 @@ test('host: a folder with no decks says so and uses no try', async () => {
     const t = setup();
     await t.tools.markdownBatch(t.Uri.file(dir));
     assert.match(t.log.info[0], /No PowerPoint decks/);
-    assert.equal(t.pro.left('markdownBatch'), 3);
+    assert.equal(t.pro.left('markdownBatch'), 1);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

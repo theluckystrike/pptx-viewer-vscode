@@ -275,8 +275,10 @@ test('Explorer: 2 selected decks are exported one after the other, one try each;
   const a = deck(t, 'a.pptx'); const b = deck(t, 'b.ppsx');
   t.answers.save.push('default', 'default');
   await t.tools.exportPdf(a, [a, b, t.Uri.file('/w/decks/notes.txt')]);
-  assert.deepEqual([...t.log.written.keys()].sort(), ['/w/decks/a.pdf', '/w/decks/b.pdf']);
-  assert.equal(t.pro.left('pdf'), TRIAL_USES - 2);
+  // TRIES1: 1 free try, so the first deck uses it and the second stops at the Pro panel (no file, no dialog).
+  assert.deepEqual([...t.log.written.keys()].sort(), ['/w/decks/a.pdf']);
+  assert.equal(t.pro.left('pdf'), 0);
+  assert.equal(t.lic.calls.requirePro.length, 1);
   const t2 = harness();
   t2.answers.save.push(undefined, 'default');
   await t2.tools.exportPdf(a, [a, b]);

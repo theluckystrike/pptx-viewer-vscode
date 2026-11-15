@@ -1,5 +1,5 @@
 'use strict';
-// Zovo Pro "Deck to Markdown with Pictures" (uses the free tries of "Decks in a folder to Markdown"). Pure: from the
+// Zovo Pro "Deck to Markdown with Pictures" (uses the free try of "Decks in a folder to Markdown"). Pure: from the
 // deck bytes it makes the Markdown (same text as Copy All as Markdown) with each slide's pictures linked under its
 // heading, and the list of picture files to write. A picture used on several slides is written once. Video, audio and
 // EMF/WMF pictures (most Markdown viewers cannot show them) are named in a note and not copied.

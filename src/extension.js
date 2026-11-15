@@ -278,7 +278,7 @@ function activate(context) {
   // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, decks in a folder to Markdown, Compress Deck, Compare Two Decks,
   // Deck Check and Read Aloud.
   // Local checks only.
-  const pro = createPro({ vscode, context });
+  const pro = createPro({ vscode, context, onChange: () => { if (provider.reach) provider.reach.refresh(); } }); // TRIES1: the row redraws after a try
   provider.pro = pro;
   // REACH1: the Pro tools row under the toolbar and the "Zovo Pro: <tool>" Explorer entries.
   provider.reach = reach1Host.createReach1({ vscode, context, prefix: 'pptxViewer', tools: REACH1_TOOLS, triesLeft: (f) => pro.left(f), isPro: () => pro.isPro(), enabled: () => vscode.workspace.getConfiguration('pptxViewer').get('showProFeatures', true) !== false });

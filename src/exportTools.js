@@ -315,7 +315,7 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
     return written;
   }
 
-  // PPTXPRO: one deck to Markdown with its pictures (and, if asked, a picture of each slide). Uses the free tries of
+  // PPTXPRO: one deck to Markdown with its pictures (and, if asked, a picture of each slide). Uses the free try of
   // "Decks in a folder to Markdown" (one try per run). Writes <deck>.md and a <deck>_images folder next to it; an images
   // folder that already has files is never written into: the run uses "<deck>_images 2" and so on instead.
   async function markdownPictures(arg) {
@@ -411,7 +411,7 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
       ...(check ? [{ label: 'Deck Check: what to fix before you send it', description: tag('check'), detail: 'Fonts, comments, placeholder text, alt text, links, large pictures, author fields.', id: 'check' }] : []),
       ...(readAloud ? [{ label: 'Read aloud: slides and speaker notes', description: tag('readAloud'), detail: 'With the voices of this computer, from the current slide.', id: 'readAloud' }] : []),
       ...pro.buyRowItem(),
-    ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 3 free tries on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
+    ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 1 free try on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
     if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
     return { png: () => exportPngs(), pdf: () => exportPdf(), md: () => markdownBatch(), mdpics: () => markdownPictures(), compress: () => compress(), compare: () => compare(), check: () => check(), readAloud: () => readAloud() }[pick.id]();

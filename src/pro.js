@@ -11,7 +11,10 @@ const { createLicense } = require('./license');
 
 const PRO_ENABLED = true;
 const SKU = 'pptx-pro';
-const TRIAL_USES = 3;
+// TRIES1 (15 Nov 2026, owner decision): 1 free try per Pro tool (was 3). A user who used 1 to 3 tries under the old
+// limit has none left: the next click on that tool shows the Pro window. The stored count is kept as it is. Keys and
+// Pro are not touched.
+const TRIAL_USES = 1;
 const TRIAL_KEY = 'pptxViewer.proTrial';
 // ENTRY1: the last row of every Pro quick pick (Export, the Markdown mode and the Compress Deck size). Hidden for Pro.
 const BUY_ROW_LABEL = 'Get Zovo Pro now, USD 19 once (card, no account)';
@@ -52,7 +55,7 @@ const FEATURES = {
 // and "Everything that is free today stays free." The product passes only the feature detail and the tries used.
 const PRO_TOOLS = Object.keys(FEATURES).map((f) => FEATURES[f].title);
 
-function createPro({ vscode, context, license, enabled }) {
+function createPro({ vscode, context, license, enabled, onChange }) {
   const on = enabled === undefined ? PRO_ENABLED : enabled;
   const lic = license || createLicense({ vscode, context, sku: SKU, name: 'Zovo', product: 'PPTX Viewer', commandPrefix: 'pptxViewer', proTools: PRO_TOOLS });
   const used = (f) => Number((context.globalState.get(TRIAL_KEY) || {})[f]) || 0;
@@ -62,7 +65,7 @@ function createPro({ vscode, context, license, enabled }) {
   async function explain(f) {
     const ft = FEATURES[f];
     // REACH1: a run from the Pro tools row or the Explorer tags the card link _toolbar or _ctx.
-    // OFFER (module 2026-11-14.offer): toolId leaves this tool out of the panel's "N of 3 free tries used" list.
+    // OFFER (module 2026-11-14.offer): toolId leaves this tool out of the panel's "N of 1 free try used" list.
     return lic.requirePro(ft.title, withSurface({ detail: ft.detail, triesUsed: used(f) >= TRIAL_USES ? TRIAL_USES : 0, toolId: f }));
   }
 
@@ -81,7 +84,10 @@ function createPro({ vscode, context, license, enabled }) {
     m[f] = used(f) + 1;
     await context.globalState.update(TRIAL_KEY, m);
     const n = left(f);
-    vscode.window.setStatusBarMessage('PPTX Viewer: free try of ' + FEATURES[f].title.toLowerCase() + ' used, ' + n + ' left on this computer.', 6000);
+    const name = FEATURES[f].title.toLowerCase();
+    vscode.window.setStatusBarMessage(n > 0 ? 'PPTX Viewer: free try of ' + name + ' used, ' + n + ' left on this computer.' : 'PPTX Viewer: you used the free try of ' + name + ' on this computer.', 6000);
+    // TRIES1: with 1 try, a Pro tools row that still said "1 free try" after the try would read wrong; redraw it.
+    if (typeof onChange === 'function') { try { onChange(f); } catch (e) { /* the row is optional */ } }
   }
 
   // The buy row: [] for a Pro user, else one item to append last to a Pro quick pick. Choosing it runs buyNow().

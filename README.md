@@ -8,7 +8,7 @@ Open PowerPoint decks in VS Code (.pptx, .ppsx, .potx and old .ppt) with slide t
 - The open slide reloads in about a second when a script or an AI agent saves the deck.
 - Copy a slide as PNG, or the whole deck as Markdown.
 
-Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 3 free tries each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
+Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 1 free try each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
 
 ## More about it
 
@@ -123,7 +123,7 @@ The extension reads the text of the deck first and skips images and video while 
 
 ## Export slides and decks (Zovo Pro)
 
-The small "Pro tools" row under the toolbar lists these tools with their free tries left; click one to run it on the open deck, or × to hide the row until VS Code restarts.
+The small "Pro tools" row under the toolbar lists these tools with the free try each has left; click one to run it on the open deck, or × to hide the row until VS Code restarts.
 
 Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro)..." from the Command Palette or the `...` menu of the deck tab. You can also right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Export Slides as PNG" or "Zovo Pro: Export Deck as PDF". The deck opens in the viewer, because the viewer draws the slide pictures, and the export runs there. With several decks selected, each one is exported in turn.
 
@@ -162,7 +162,7 @@ Each row has buttons that open the slide in the viewer. Save the report as HTML,
 
 Copy as Markdown (free) gives the text. To keep the pictures too, run "PPTX Viewer Pro: Convert Deck to Markdown with Pictures (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Deck to Markdown with Pictures". Choose where to save the `.md` file. The pictures go in a folder next to it, `<name>_images`, and each slide's pictures are linked under its heading with their alt text. A picture used on several slides is saved once. Pick "Text, pictures and a picture of each slide" to also save each slide as a PNG, linked first under its heading.
 
-The text is the same as Copy All as Markdown: titles, bullet levels, tables and speaker notes. If the `_images` folder already has files, a new folder (`<name>_images 2`) is used, so nothing is overwritten. Video, audio and EMF or WMF pictures are named in the Markdown but not copied. It uses the free tries of "Decks to Markdown", one per run.
+The text is the same as Copy All as Markdown: titles, bullet levels, tables and speaker notes. If the `_images` folder already has files, a new folder (`<name>_images 2`) is used, so nothing is overwritten. Video, audio and EMF or WMF pictures are named in the Markdown but not copied. It uses the free try of "Decks to Markdown".
 
 ### Read Aloud (Zovo Pro)
 
@@ -174,7 +174,7 @@ It uses the voices of your computer, so nothing is uploaded. Pick a voice by nam
 
 Everything you could do before stays free: viewing, Present, speaker notes, search, thumbnails and the outline, copying or saving one slide as PNG, and Copy as Markdown for a slide or the whole deck.
 
-Zovo Pro adds the three exports, Compare Two Decks, Compress Deck, Deck to Markdown with Pictures, Deck Check and Read Aloud above. Each one works 3 times on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
+Zovo Pro adds the three exports, Compare Two Decks, Compress Deck, Deck to Markdown with Pictures, Deck Check and Read Aloud above. Each one works once on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
 
 ## Privacy and security
 

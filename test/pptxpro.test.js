@@ -1,5 +1,5 @@
 'use strict';
-// PPTXPRO (wave18, 0.5.7): Deck Check and Read Aloud, the two new Zovo Pro tools (3 free tries each).
+// PPTXPRO (wave18, 0.5.7): Deck Check and Read Aloud, the two new Zovo Pro tools (3 free tries each then; 1 since TRIES1).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -428,7 +428,7 @@ test('Export (Pro) menu lists Deck Check and Read Aloud with their tries and run
     const tools = createExportTools({ vscode: t.vscode, provider: t.provider, pro: t.pro, readDeck: () => ({}), compress: async () => {}, compare: async () => {}, check: async () => ran.push('check'), readAloud: async () => ran.push('readAloud') });
     await tools.menu();
     const items = t.log.picks[0].items;
-    assert.ok(items.some((i) => i.id === 'check' && /3 free tries/.test(i.description)));
+    assert.ok(items.some((i) => i.id === 'check' && /1 free try/.test(i.description))); // TRIES1
     assert.ok(items.some((i) => i.id === 'readAloud'));
   }
   assert.deepEqual(ran, ['check', 'readAloud']);

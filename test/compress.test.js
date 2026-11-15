@@ -346,6 +346,8 @@ function setup(o) {
 }
 
 const out1 = () => path.join(tmp, 'Site visit (compressed).pptx');
+// TRIES1: 1 free try per Pro tool; a test that needs a second run resets the counter first.
+const resetTries = (t) => t.context.globalState.update('pptxViewer.proTrial', {});
 
 test('Compress Deck: writes "<name> (compressed).pptx", uses one try, says what it saved', async () => {
   const t = setup({ pick: ['screen'] });
@@ -353,37 +355,38 @@ test('Compress Deck: writes "<name> (compressed).pptx", uses one try, says what 
   const r = await t.tool.compressDeck();
   assert.equal(r.target.path, out1());
   assert.equal(t.log.picks[0].items[0].id, 'screen', 'Screen is the first (default) choice');
-  assert.equal(t.pro.left('compress'), 2);
-  assert.match(t.log.status[0], /free try of compress deck used, 2 left/);
+  assert.equal(t.pro.left('compress'), 0); // TRIES1: 1 free try
+  assert.match(t.log.status[0], /you used the free try of compress deck on this computer/);
   assert.match(t.log.info[0], /^Saved Site visit \(compressed\)\.pptx: \d+\.\d MB -> \d+\.\d MB \(\d+ % smaller\), 8 pictures resized, 1 unused media file removed, 1 duplicate merged\.$/);
   assert.match(t.log.channel.join(''), /Compress Deck: Site visit\.pptx -> Site visit \(compressed\)\.pptx/);
   const written = t.log.written.get(out1());
   assert.equal(C.verifyPackage(written).slides, 6);
   assert.equal(sha(fs.readFileSync(path.join(tmp, 'Site visit.pptx'))), original, 'the original is untouched');
   assert.equal(t.log.written.size, 1, 'only the new file is written');
-  // A second run does not replace the first copy.
+  // A second run does not replace the first copy (TRIES1: the counter reset for a second try).
+  await resetTries(t);
   t.answers.pick.push('email');
   const r2 = await t.tool.compressDeck();
   assert.equal(path.basename(r2.target.path), 'Site visit (compressed 2).pptx');
-  assert.equal(t.pro.left('compress'), 1);
+  assert.equal(t.pro.left('compress'), 0);
 });
 
 test('Compress Deck: Escape at the size pick, cancel during the run and a closed deck use no try and write nothing', async () => {
   const t = setup({ pick: [undefined] });
   await t.tool.compressDeck();
-  assert.equal(t.pro.left('compress'), 3);
+  assert.equal(t.pro.left('compress'), 1);
   let cancelAt = 0;
   const c = setup({ pick: ['screen'], onReport: (r, token) => { if (++cancelAt === 3) token.isCancellationRequested = true; } });
   await c.tool.compressDeck();
   assert.equal(c.log.written.size, 0);
   assert.match(c.log.info[0], /stopped\. No file was written\./);
-  assert.equal(c.pro.left('compress'), 3);
+  assert.equal(c.pro.left('compress'), 1);
   const d = setup({ pick: ['screen'] });
   d.entry.panel.webview.postMessage = () => { setImmediate(() => d.tool.onPanelClosed(d.entry)); return Promise.resolve(true); };
   await d.tool.compressDeck();
   assert.match(d.log.warn[0], /closed while it was being compressed\. No file was written\./);
   assert.equal(d.log.written.size, 0);
-  assert.equal(d.pro.left('compress'), 3);
+  assert.equal(d.pro.left('compress'), 1);
 });
 
 test('Compress Deck: nothing to shrink, not a pptx, broken zip and old .ppt give a message and use no try', async () => {
@@ -397,19 +400,19 @@ test('Compress Deck: nothing to shrink, not a pptx, broken zip and old .ppt give
   await t.tool.compressDeck({ uri: t.Uri.file(path.join(tmp, 'notes.txt')) });
   assert.match(t.log.warn[2], /is not a \.pptx deck/);
   assert.equal(t.log.written.size, 0);
-  assert.equal(t.pro.left('compress'), 3);
+  assert.equal(t.pro.left('compress'), 1);
   assert.deepEqual(t.posted, [], 'no picture was sent to the webview');
 });
 
-test('Compress Deck: after 3 results the 4th use shows the Pro panel and writes nothing', async () => {
-  const t = setup({ pick: ['screen', 'screen', 'screen', 'screen'] });
-  for (let i = 0; i < 3; i++) assert.ok(await t.tool.compressDeck());
+test('Compress Deck: after 1 result (TRIES1: 1 free try) the next use shows the Pro panel and writes nothing', async () => {
+  const t = setup({ pick: ['screen', 'screen'] });
+  for (let i = 0; i < 1; i++) assert.ok(await t.tool.compressDeck());
   assert.equal(t.pro.left('compress'), 0);
   const n = t.log.written.size;
   assert.equal(await t.tool.compressDeck(), undefined);
   assert.equal(t.lic.calls.requirePro.length, 1);
   assert.equal(t.lic.calls.requirePro[0].f, 'Compress deck');
-  assert.equal(t.lic.calls.requirePro[0].detail.triesUsed, 3);
+  assert.equal(t.lic.calls.requirePro[0].detail.triesUsed, 1);
   assert.match(t.lic.calls.requirePro[0].detail.detail, /smaller copy of the deck/);
   assert.equal(t.log.written.size, n);
 });
@@ -446,7 +449,7 @@ test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu an
   const tools = createExportTools({ vscode: f.vscode, provider: { active: null, entries: new Set() }, pro, readDeck: () => null, compress: async () => { ran++; } });
   await tools.menu();
   assert.deepEqual(f.log.picks[0].items.map((i) => i.id), ['png', 'pdf', 'md', 'mdpics', 'compress', 'zovoProBuyRow']); // ROLLTOP5 0.5.3: buy row last; PPTXPRO 0.5.7: + mdpics
-  assert.equal(f.log.picks[0].items[3].description, 'Pro, 3 free tries');
+  assert.equal(f.log.picks[0].items[3].description, 'Pro, 1 free try'); // TRIES1
   assert.equal(ran, 1);
 });
 
