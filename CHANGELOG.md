@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.11 (2026-11-15)
+
+- "Get Zovo Pro" in the Pro tools row and in the status bar Pro tools list now opens the Zovo Pro buy page on license.zovo.one directly, the same page the Pro panel's "Pay by card" opens. The "Zovo Pro" tab still opens from the Command Palette. Nothing opens unless you click.
+- Command Palette: "Get Zovo Pro (USD 19 once, all Zovo extensions)", without a count of extensions.
+- No price change. Free features stay free; each Pro tool still has 1 free try.
+
 ## 0.5.10 (2026-11-15)
 
 - New Pro tool: Notes Pages and Handouts (PDF), with 1 free try. It saves the deck as one PDF to print or send: notes pages (each slide with its speaker notes under it, long notes go on to the next page) or handouts with 2, 3 (with lines for writing) or 6 slides per page. The notes are real text you can search and copy. Each page has the deck name, the date, and the slide and page numbers. Notes in a script the PDF font does not have (Greek, Cyrillic, Chinese and others) are drawn as a picture, and the message says which slides. Find it in the Export menu, the Pro tools row, the Command Palette and the Explorer right-click menu.

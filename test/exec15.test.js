@@ -9,7 +9,7 @@ test('EXEC15: the 5 Zovo Pro commands share the "Zovo Pro" category, with the sa
   const pk = require('../package.json');
   const zovo = pk.contributes.commands.filter((c) => c.category === 'Zovo Pro');
   assert.deepEqual(zovo.map((c) => [c.command, c.title]), [
-    ['pptxViewer.getPro', 'Get Zovo Pro (USD 19 once, all 22 Zovo extensions)'],
+    ['pptxViewer.getPro', 'Get Zovo Pro (USD 19 once, all Zovo extensions)'],
     ['pptxViewer.payWithPayPal', 'Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)'],
     ['pptxViewer.unlockWithSponsors', 'I already paid: unlock with GitHub Sponsors'],
     ['pptxViewer.enterLicenseKey', 'Enter Zovo Pro license key'],
