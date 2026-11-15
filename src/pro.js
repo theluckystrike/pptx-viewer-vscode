@@ -35,6 +35,11 @@ const FEATURES = {
     title: 'Notes pages and handouts',
     detail: 'Saves the deck as one PDF to print or send: notes pages (each slide with its speaker notes under it, as real text you can search and copy, long notes go on to the next page) or handouts with 2, 3 (with lines for writing) or 6 slides per page. Deck name, date, slide and page numbers on every page. Made on your computer without PowerPoint or LibreOffice.'
   },
+  // PROVAL2: Presenter View, the next step after the free Present mode.
+  presenter: {
+    title: 'Presenter view',
+    detail: 'Opens a second panel beside the deck, which you can move to its own window or screen: the current slide, the next slide, the speaker notes in large text, the elapsed time and the clock. It follows Present on the deck tab and moves it. When you close it, copy the time spent on each slide as a Markdown table to rehearse a talk to its slot.'
+  },
   markdownBatch: {
     title: 'Decks to Markdown',
     detail: 'Converts one deck to Markdown with its pictures in a folder next to it (and, if you like, a picture of each slide), or every PowerPoint deck in a folder and its subfolders (.pptx, .ppsx, .potx, .pptm and old .ppt) to Markdown with titles, bullet levels, tables and speaker notes: one .md file per deck, or one file for all of them. Good for search, docs and AI tools.'

@@ -101,6 +101,15 @@ function parseWebviewMessage(raw) {
       else if (!out.jpeg && !out.png) out.error = 'no picture came back';
       return out;
     }
+    case 'slidePicture': {
+      // PROVAL2: one slide as a JPEG for the Presenter View (Pro), or an error.
+      const id = int(raw.id, 1, 1e9);
+      const slide = int(raw.slide, 1, MAX_SLIDE);
+      if (!id || !slide) return null;
+      const data = raw.data instanceof Uint8Array ? raw.data : raw.data instanceof ArrayBuffer ? new Uint8Array(raw.data) : null;
+      if (data && data.length > 4 && data.length <= MAX_PNG_BYTES && data[0] === 0xff && data[1] === 0xd8) return { type: raw.type, id, slide, data };
+      return { type: raw.type, id, slide, error: typeof raw.error === 'string' ? raw.error.slice(0, 300) : 'no picture came back' };
+    }
     case 'notesPictures': {
       // PROVAL2: speaker notes drawn as JPEG pictures for Notes Pages (Pro), one per notes box, or an error.
       const id = int(raw.id, 1, 1e9);

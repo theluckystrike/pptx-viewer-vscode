@@ -56,6 +56,10 @@
       exportSlides(m.id, m.format === 'jpeg' ? 'jpeg' : 'png');
     } else if (m.type === 'shrinkImage') {
       shrinkImage(m);
+    } else if (m.type === 'presenter') {
+      setPresent(m.present === true); // PROVAL2 Presenter View (Pro): its "Present on the deck tab" button
+    } else if (m.type === 'slidePicture') {
+      slidePicture(m);
     } else if (m.type === 'notesPictures') {
       notesPictures(m);
     } else if (m.type === 'exportCancel') {
@@ -76,7 +80,7 @@
     } else if (m.type === 'readAloudStop') {
       if (speech.id && (!m.id || m.id === speech.id)) stopReading('stopped');
     } else if (m.type === 'goto') {
-      if (Number.isInteger(m.slide)) go(m.slide);
+      if (Number.isInteger(m.slide)) { go(m.slide); if (state.presenting) renderPresent(); } // PROVAL2: Presenter View moves Present too
     } else if (m.type === 'command') {
       if (m.name === 'find') { $('searchInput').focus(); $('searchInput').select(); }
       else if (m.name === 'toggleNotes') { state.notes = !state.notes; applyNotes(); }
@@ -614,11 +618,11 @@
   // ---- slide as PNG: the drawn slide, about 1920 px wide, on white ----
   // The slide's own nodes are put in an SVG foreignObject (pictures are already data: URLs, so
   // nothing is fetched) and drawn on a canvas. Chart canvases are swapped for pictures of themselves.
-  async function slidePng(n, jpeg) {
+  async function slidePng(n, jpeg, width) {
     const deck = state.deck;
     const src = deck && drawnNode(n);
     if (!src) throw new Error(state.drawn ? 'This slide could not be drawn, so there is no picture of it. Copy as Markdown copies its text.' : 'Old .ppt files and text-only mode have no slide pictures. Copy as Markdown copies the text.');
-    const k = Math.min(3, Math.max(1, 1920 / deck.widthPx));
+    const k = width > 0 ? Math.min(3, Math.max(0.25, width / deck.widthPx)) : Math.min(3, Math.max(1, 1920 / deck.widthPx));
     const w = Math.round(deck.widthPx * k);
     const h = Math.round(deck.heightPx * k);
     const clone = src.cloneNode(true);
@@ -683,6 +687,16 @@
     if (exportJob === job) exportJob = null;
     status('');
     vscode.postMessage({ type: 'exportDone', id, failed, cancelled: job.cancelled });
+  }
+
+  // ---- Zovo Pro Presenter View (PROVAL2): one slide as a JPEG about 1280 px wide for the presenter panel ----
+  async function slidePicture(m) {
+    const reply = { type: 'slidePicture', id: m.id, slide: m.slide };
+    try {
+      const blob = await slidePng(m.slide, true, Math.max(200, Math.min(1920, Number(m.width) || 1280)));
+      reply.data = new Uint8Array(await blob.arrayBuffer());
+    } catch (e) { reply.error = String((e && e.message) || e); }
+    vscode.postMessage(reply);
   }
 
   // ---- Zovo Pro Notes Pages (PROVAL2): speaker notes in a script the PDF's built-in font cannot write (Greek, Cyrillic,

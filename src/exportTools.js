@@ -58,7 +58,7 @@ function explorerUris(arg, list) {
   return all.filter((u) => { const k = u.toString(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-function createExportTools({ vscode, provider, pro, readDeck, compress, compare, check, readAloud, viewType = 'pptxViewer.preview' }) {
+function createExportTools({ vscode, provider, pro, readDeck, compress, compare, check, readAloud, presenter, viewType = 'pptxViewer.preview' }) {
   let seq = 0;
   const jobs = new Map(); // id -> job
 
@@ -489,12 +489,13 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
       ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
       ...(compare ? [{ label: 'Compare two decks', description: tag('compare'), detail: 'Compares the open deck with another .pptx or its Git HEAD version.', id: 'compare' }] : []),
       ...(check ? [{ label: 'Deck Check: what to fix before you send it', description: tag('check'), detail: 'Fonts, comments, placeholder text, alt text, links, large pictures, author fields.', id: 'check' }] : []),
+      ...(presenter ? [{ label: 'Presenter View: next slide, notes and timer', description: tag('presenter'), detail: 'A second panel beside the deck that follows Present, with the time per slide.', id: 'presenter' }] : []),
       ...(readAloud ? [{ label: 'Read aloud: slides and speaker notes', description: tag('readAloud'), detail: 'With the voices of this computer, from the current slide.', id: 'readAloud' }] : []),
       ...pro.buyRowItem(),
     ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 1 free try on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
     if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
-    return { png: () => exportPngs(), pdf: () => exportPdf(), handouts: () => exportHandouts(), md: () => markdownBatch(), mdpics: () => markdownPictures(), compress: () => compress(), compare: () => compare(), check: () => check(), readAloud: () => readAloud() }[pick.id]();
+    return { png: () => exportPngs(), pdf: () => exportPdf(), handouts: () => exportHandouts(), md: () => markdownBatch(), mdpics: () => markdownPictures(), compress: () => compress(), compare: () => compare(), check: () => check(), readAloud: () => readAloud(), presenter: () => presenter() }[pick.id]();
   }
 
   return { exportPngs, exportPdf, exportHandouts, markdownBatch, markdownPictures, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };

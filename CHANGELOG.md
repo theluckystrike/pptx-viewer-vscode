@@ -4,7 +4,8 @@
 
 - New Pro tool: Notes Pages and Handouts (PDF), with 1 free try. It saves the deck as one PDF to print or send: notes pages (each slide with its speaker notes under it, long notes go on to the next page) or handouts with 2, 3 (with lines for writing) or 6 slides per page. The notes are real text you can search and copy. Each page has the deck name, the date, and the slide and page numbers. Notes in a script the PDF font does not have (Greek, Cyrillic, Chinese and others) are drawn as a picture, and the message says which slides. Find it in the Export menu, the Pro tools row, the Command Palette and the Explorer right-click menu.
 - New setting `pptxViewer.handoutPaper`: A4, Letter, or auto.
-- Export the deck as PDF and every free feature are unchanged. Prices are unchanged. Nothing new shows on open.
+- New Pro tool: Presenter View, with 1 free try. A second panel beside the deck shows the current slide, the next slide, the speaker notes in large text, the elapsed time and the clock. It follows Present on the deck tab and moves it, and can go to its own window. When you close it, copy the time spent on each slide as a Markdown table.
+- Export the deck as PDF, the free Present mode and every other free feature are unchanged. Prices are unchanged. Nothing new shows on open.
 
 ## 0.5.9 (2026-11-15)
 

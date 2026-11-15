@@ -16,6 +16,7 @@ const { createCompressTool } = require('./compressTool');
 const { createCompareTool } = require('./compareTool');
 const { createCheckTool } = require('./checkTool');
 const { createReadAloudTool } = require('./readAloudTool');
+const { createPresenterTool } = require('./presenterTool');
 
 let rating = { success() {}, failure() {} };
 
@@ -173,12 +174,16 @@ class PptxEditorProvider {
       } else if (m.type === 'openInDefaultApp') {
         await vscode.env.openExternal(document.uri);
       } else if (m.type === 'present') {
+        if (this.presenter) this.presenter.onPresent(entry, m.on);
         await this.present(entry, m.on);
       } else if (m.type === 'loadAnyway') {
         entry.forceLoad = true;
         load();
       } else if (m.type === 'slideChanged') {
         entry.slide = m.slide;
+        if (this.presenter) this.presenter.onSlide(entry, m.slide);
+      } else if (m.type === 'slidePicture') {
+        if (this.presenter) this.presenter.onMessage(entry, m);
       } else if (m.type === 'copySlideMarkdown') {
         await this.copySlide(entry, m.slide);
       } else if (m.type === 'copyDeckMarkdown') {
@@ -228,6 +233,7 @@ class PptxEditorProvider {
       if (this.tools) this.tools.onPanelClosed(entry);
       if (this.compress) this.compress.onPanelClosed(entry);
       if (this.readAloud) this.readAloud.onPanelClosed(entry);
+      if (this.presenter) this.presenter.onPanelClosed(entry);
       if (entry.zen) { entry.zen = false; vscode.commands.executeCommand('workbench.action.toggleZenMode').then(undefined, () => {}); }
       clearTimeout(timer);
       if (this.active === entry) this.active = null;
@@ -289,7 +295,8 @@ function activate(context) {
   provider.compare = createCompareTool({ vscode, provider, pro, viewType: VIEW_TYPE });
   provider.check = createCheckTool({ vscode, provider, pro, viewType: VIEW_TYPE });
   provider.readAloud = createReadAloudTool({ vscode, provider, pro, viewType: VIEW_TYPE });
-  provider.tools = createExportTools({ vscode, provider, pro, readDeck, compress: provider.compress.compressDeck, compare: provider.compare.compareDecks, check: provider.check.checkDeck, readAloud: provider.readAloud.readAloud, viewType: VIEW_TYPE });
+  provider.presenter = createPresenterTool({ vscode, provider, pro, viewType: VIEW_TYPE }); // PROVAL2
+  provider.tools = createExportTools({ vscode, provider, pro, readDeck, presenter: provider.presenter.open, compress: provider.compress.compressDeck, compare: provider.compare.compareDecks, check: provider.check.checkDeck, readAloud: provider.readAloud.readAloud, viewType: VIEW_TYPE });
   pro.ready.then(() => provider.postPro(), () => {});
   context.subscriptions.push(pro.onDidChange(() => provider.postPro()));
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => { if (e.affectsConfiguration('pptxViewer.showProFeatures')) provider.postPro(); }));
@@ -306,6 +313,8 @@ function activate(context) {
     vscode.commands.registerCommand('pptxViewer.deckToMarkdownPictures', (arg) => provider.tools.markdownPictures(arg instanceof vscode.Uri ? arg : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
     vscode.commands.registerCommand('pptxViewer.deckCheck', (arg) => provider.check.checkDeck(arg instanceof vscode.Uri ? { uri: arg } : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
     vscode.commands.registerCommand('pptxViewer.readAloud', (arg) => provider.readAloud.readAloud(arg instanceof vscode.Uri ? { uri: arg } : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
+    // PROVAL2: Presenter View (Pro), beside the deck.
+    vscode.commands.registerCommand('pptxViewer.presenterView', (arg) => provider.presenter.open(arg instanceof vscode.Uri ? { uri: arg } : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
     vscode.commands.registerCommand('pptxViewer.readAloudStop', () => provider.readAloud.stop()),
     vscode.commands.registerCommand('pptxViewer.compressDeck', (arg) => provider.compress.compressDeck(arg instanceof vscode.Uri ? { uri: arg } : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),
   );

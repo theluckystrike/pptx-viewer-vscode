@@ -198,6 +198,11 @@
         "category": "PPTX Viewer Pro"
       },
       {
+        "command": "pptxViewer.presenterView",
+        "title": "Present with Presenter View: Next Slide, Notes, Timer (Pro)...",
+        "category": "PPTX Viewer Pro"
+      },
+      {
         "command": "pptxViewer.decksToMarkdown",
         "title": "Convert Decks to Markdown (Pro)...",
         "category": "PPTX Viewer Pro"
@@ -275,6 +280,10 @@
         "title": "Zovo Pro: Notes Pages and Handouts"
       },
       {
+        "command": "pptxViewer.zovoPro.presenter",
+        "title": "Zovo Pro: Presenter View"
+      },
+      {
         "command": "pptxViewer.zovoPro.compare",
         "title": "Zovo Pro: Compare Two Decks"
       },
@@ -350,6 +359,11 @@
           "command": "pptxViewer.zovoPro.handouts",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@89.5"
+        },
+        {
+          "command": "pptxViewer.zovoPro.presenter",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@89.7"
         },
         {
           "command": "pptxViewer.decksToMarkdown",
@@ -452,6 +466,10 @@
           "when": "config.pptxViewer.showProFeatures"
         },
         {
+          "command": "pptxViewer.presenterView",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
           "command": "pptxViewer.decksToMarkdown",
           "when": "config.pptxViewer.showProFeatures"
         },
@@ -513,6 +531,10 @@
         },
         {
           "command": "pptxViewer.zovoPro.handouts",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.presenter",
           "when": "false"
         },
         {
@@ -669,7 +691,7 @@
         "pptxViewer.showProFeatures": {
           "type": "boolean",
           "default": true,
-          "description": "Show the Zovo Pro tools (all slides as PNG, the deck as PDF, notes pages and handouts as PDF, decks to Markdown (a folder, or one deck with its pictures), Compress Deck, Compare Two Decks, Deck Check, Read Aloud) and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
+          "description": "Show the Zovo Pro tools (all slides as PNG, the deck as PDF, notes pages and handouts as PDF, Presenter View, decks to Markdown (a folder, or one deck with its pictures), Compress Deck, Compare Two Decks, Deck Check, Read Aloud) and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
         }
       }
     },

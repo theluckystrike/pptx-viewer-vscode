@@ -8,9 +8,9 @@ Open PowerPoint decks in VS Code (.pptx, .ppsx, .potx and old .ppt) with slide t
 - The open slide reloads in about a second when a script or an AI agent saves the deck.
 - Copy a slide as PNG, or the whole deck as Markdown.
 
-Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Notes Pages and Handouts (PDF), Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 1 free try each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
+Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Notes Pages and Handouts (PDF), Presenter View, Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 1 free try each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
 
-New in 0.5.10, Notes Pages and Handouts (Zovo Pro, 1 free try): save the deck as one PDF to print or send, with each slide and its speaker notes as text you can search and copy, or 2, 3 (with lines for writing) or 6 slides per page ([how it works](#notes-pages-and-handouts-zovo-pro)).
+New in 0.5.10, Notes Pages and Handouts (Zovo Pro, 1 free try): save the deck as one PDF to print or send, with each slide and its speaker notes as text you can search and copy, or 2, 3 (with lines for writing) or 6 slides per page ([how it works](#notes-pages-and-handouts-zovo-pro)). Also new: Presenter View (Zovo Pro, 1 free try), a second panel with the next slide, large notes and a timer that follows Present ([more](#presenter-view-zovo-pro)).
 
 ![Notes Pages and Handouts in VS Code: the layout pick over an open deck, and the notes PDF it wrote, with the slide on top and its speaker notes under it](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/proval2-handouts.png)
 
@@ -32,7 +32,7 @@ Check a deck that a script, python-pptx or an AI agent (Claude Code, Copilot, Cu
 - See each slide with thumbnails and its speaker notes. Zoom in on small print, or scroll through the whole deck like a document.
 - Search titles, bullets, table cells and notes across the whole deck, then jump to the slide.
 - Copy one slide or the whole deck as clean Markdown for a README, an issue or a chat with an AI assistant.
-- Optional Zovo Pro (USD 19 once, for every Zovo viewer): notes pages and handouts as a PDF, export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, compare two versions of a deck slide by slide, Compress Deck, which saves a smaller copy of a deck with big photos, Deck Check, which lists what to fix before you send a deck, Read Aloud for slides and speaker notes, and one deck to Markdown with its pictures. Each one works once for free. Everything above stays free.
+- Optional Zovo Pro (USD 19 once, for every Zovo viewer): notes pages and handouts as a PDF, a presenter view with a timer, export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, compare two versions of a deck slide by slide, Compress Deck, which saves a smaller copy of a deck with big photos, Deck Check, which lists what to fix before you send a deck, Read Aloud for slides and speaker notes, and one deck to Markdown with its pictures. Each one works once for free. Everything above stays free.
 
 ## Quick start
 
@@ -150,6 +150,21 @@ Then choose where to save the PDF (`<deck>-notes.pdf` or `<deck>-handouts-3.pdf`
 
 The speaker notes are real text in the PDF, so you can search, select and copy them. The PDF uses the standard Helvetica font, which covers English and Western European letters (accents, the euro sign, curly quotes and dashes). Notes with letters it does not have, for example Greek, Cyrillic, Polish, Chinese, Japanese or Arabic, are drawn as a picture with your computer's fonts: they print and read fine but can't be searched, and the message after the export names those slides. A deck with no notes still gives one notes page per slide, with an empty notes area. The paper is A4 or Letter (`pptxViewer.handoutPaper`). The free try is used when the PDF is written; Escape at the layout pick or the save dialog uses none.
 
+### Presenter View (Zovo Pro)
+
+![Presenter View in VS Code: the deck on the left, and beside it the presenter panel with slide 2 of 5, the timer, the next slide and the speaker notes in large text](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/proval2-presenter.png)
+
+The free Present mode shows one slide on black. For a talk, run "PPTX Viewer Pro: Present with Presenter View: Next Slide, Notes, Timer (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Presenter View". A second panel opens beside the deck with:
+
+- the current slide and the next one,
+- the speaker notes in large text (A- and A+ change the size),
+- the time since it opened (Pause, Resume and Reset) and the clock,
+- "Slide N of M".
+
+It follows the deck tab: a slide change there, the arrow keys in Present included, moves the presenter view, and Prev, Next, the arrow keys, Space, Page Up and Page Down in the presenter view move the deck. "Present on the deck tab" starts or ends Present there. "Own window" moves the panel to a window of its own (VS Code 1.85 or later), which you can drag to your laptop screen while the deck shows on the projector.
+
+When you close it, a message gives the total time and has "Copy as Markdown" and "Open as Markdown": a table with the time and share of each slide, so you can cut a talk to fit its slot. "Copy times as Markdown" in the panel does the same at any time. Opening the panel uses the free try.
+
 ### Compare Two Decks (Zovo Pro)
 
 Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Compare Two Decks", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Pick the other deck, or the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. With two decks selected in the Explorer, the older file is the "before" deck and no picker shows.
@@ -191,7 +206,7 @@ It uses the voices of your computer, so nothing is uploaded. Pick a voice by nam
 
 Everything you could do before stays free: viewing, Present, speaker notes, search, thumbnails and the outline, copying or saving one slide as PNG, and Copy as Markdown for a slide or the whole deck.
 
-Zovo Pro adds the three exports, Notes Pages and Handouts, Compare Two Decks, Compress Deck, Deck to Markdown with Pictures, Deck Check and Read Aloud above. Each one works once on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
+Zovo Pro adds the three exports, Notes Pages and Handouts, Presenter View, Compare Two Decks, Compress Deck, Deck to Markdown with Pictures, Deck Check and Read Aloud above. Each one works once on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
 
 ## Privacy and security
 
@@ -199,7 +214,7 @@ Everything runs on your machine. The extension makes no network calls and has no
 
 ## Known limits
 
-- It is a viewer. It doesn't edit slides. Compress Deck only writes a smaller copy. A single slide can be saved as PNG; all slides as PNG or PDF are Zovo Pro. Present mode has no presenter view or timer.
+- It is a viewer. It doesn't edit slides. Compress Deck only writes a smaller copy. A single slide can be saved as PNG; all slides as PNG or PDF are Zovo Pro. The free Present mode has no presenter view or timer; Presenter View is Zovo Pro.
 - Old binary `.ppt` files (PowerPoint 97 to 2003) show text only: no pictures, shapes, tables or layout. Bullet levels show flat.
 - Fonts that are not installed on your machine are replaced by a close match (Carlito for Calibri, Caladea for Cambria, then a common sans or serif font), so line breaks can differ a little from PowerPoint.
 - Table styles from the theme are not always drawn. The table text is always correct.

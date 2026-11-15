@@ -29,6 +29,11 @@ module.exports = {
         "line": "Saves the deck as one PDF to print or send: each slide with its speaker notes as searchable text, or 2, 3 (with lines for writing) or 6 slides per page."
       },
       {
+        "id": "presenter",
+        "title": "Presenter View",
+        "line": "A second panel beside the deck with the current and next slide, large speaker notes and a timer, synced with Present; copy the time per slide as Markdown."
+      },
+      {
         "id": "compare",
         "title": "Compare Two Decks",
         "line": "Compares the open deck with another .pptx file or with its last Git commit."

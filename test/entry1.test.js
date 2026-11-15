@@ -19,7 +19,7 @@ const pkg = require('../package.json');
 const explorer = pkg.contributes.menus['explorer/context'];
 const palette = pkg.contributes.menus.commandPalette;
 const cmd = (id) => pkg.contributes.commands.find((c) => c.command === id);
-const PRO_TOOLS = ['pptxViewer.exportMenu', 'pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.exportHandouts', 'pptxViewer.decksToMarkdown', 'pptxViewer.compressDeck', 'pptxViewer.compareDecks', 'pptxViewer.deckCheck', 'pptxViewer.readAloud', 'pptxViewer.deckToMarkdownPictures']; // PPTXPRO 0.5.7: three new Pro commands; PROVAL2 0.5.10: exportHandouts
+const PRO_TOOLS = ['pptxViewer.exportMenu', 'pptxViewer.exportSlidesPng', 'pptxViewer.exportPdf', 'pptxViewer.exportHandouts', 'pptxViewer.presenterView', 'pptxViewer.decksToMarkdown', 'pptxViewer.compressDeck', 'pptxViewer.compareDecks', 'pptxViewer.deckCheck', 'pptxViewer.readAloud', 'pptxViewer.deckToMarkdownPictures']; // PPTXPRO 0.5.7: three new Pro commands; PROVAL2 0.5.10: exportHandouts, presenterView
 
 // The resourceExtname regex of a when clause, as a JS RegExp.
 function extRegex(when) {
@@ -32,10 +32,10 @@ const groupOrder = (g) => { const [name, n] = String(g).split('@'); return { nam
 // ---------- package.json: the Explorer menu ----------
 test('ENTRY1 menu: the free "Open with PPTX Slide Viewer" stays first, then the 5 Pro entries in this order', () => {
   // REACH1: the deck entries run as "Zovo Pro: <tool>" (pptxViewer.zovoPro.*) in the same places.
-  assert.deepEqual(explorer.map((m) => m.command), ['pptxViewer.openWith', 'pptxViewer.zovoPro.images', 'pptxViewer.zovoPro.pdf', 'pptxViewer.zovoPro.handouts', 'pptxViewer.decksToMarkdown', 'pptxViewer.zovoPro.compress', 'pptxViewer.zovoPro.compare', 'pptxViewer.zovoPro.check', 'pptxViewer.zovoPro.readAloud', 'pptxViewer.zovoPro.markdownBatch']); // PROVAL2 0.5.10: Notes Pages and Handouts after the PDF; PPTXPRO 0.5.7: Deck Check, Read Aloud and Deck to Markdown with Pictures entries last
+  assert.deepEqual(explorer.map((m) => m.command), ['pptxViewer.openWith', 'pptxViewer.zovoPro.images', 'pptxViewer.zovoPro.pdf', 'pptxViewer.zovoPro.handouts', 'pptxViewer.zovoPro.presenter', 'pptxViewer.decksToMarkdown', 'pptxViewer.zovoPro.compress', 'pptxViewer.zovoPro.compare', 'pptxViewer.zovoPro.check', 'pptxViewer.zovoPro.readAloud', 'pptxViewer.zovoPro.markdownBatch']); // PROVAL2 0.5.10: Notes Pages and Handouts after the PDF; PPTXPRO 0.5.7: Deck Check, Read Aloud and Deck to Markdown with Pictures entries last
   assert.equal(explorer[0].group, 'navigation@99');
   // navigation is the first group of the Explorer menu; the Pro entries sit in 7_modification, ordered 88..91.
-  assert.deepEqual(explorer.slice(1).map((m) => m.group), ['7_modification@88', '7_modification@89', '7_modification@89.5', '7_modification@90', '7_modification@91', '7_modification@92', '7_modification@93', '7_modification@94', '7_modification@95']); // PPTXPRO 0.5.7: 93 to 95
+  assert.deepEqual(explorer.slice(1).map((m) => m.group), ['7_modification@88', '7_modification@89', '7_modification@89.5', '7_modification@89.7', '7_modification@90', '7_modification@91', '7_modification@92', '7_modification@93', '7_modification@94', '7_modification@95']); // PPTXPRO 0.5.7: 93 to 95
   const orders = explorer.slice(1).map((m) => groupOrder(m.group).n);
   assert.deepEqual(orders, [...orders].sort((a, b) => a - b));
 });

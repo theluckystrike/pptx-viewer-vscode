@@ -439,7 +439,7 @@ test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu an
   assert.equal(pkg.contributes.menus.commandPalette.find((m) => m.command === 'pptxViewer.compressDeck').when, 'config.pptxViewer.showProFeatures');
   assert.match(pkg.contributes.menus['explorer/context'].find((m) => m.command === 'pptxViewer.zovoPro.compress').when, /pptx\|pptm\|ppsx\|potx.*config\.pptxViewer\.showProFeatures/);
   const { PRO_TOOLS } = require('../src/pro');
-  assert.deepEqual(PRO_TOOLS, ['Export all slides as PNG', 'Export the deck as PDF', 'Notes pages and handouts', 'Decks to Markdown', 'Compare two decks', 'Compress deck', 'Deck check', 'Read aloud']); // PPTXPRO 0.5.7: Deck check and Read aloud added last; 'Decks to Markdown' now also covers one deck with pictures
+  assert.deepEqual(PRO_TOOLS, ['Export all slides as PNG', 'Export the deck as PDF', 'Notes pages and handouts', 'Presenter view', 'Decks to Markdown', 'Compare two decks', 'Compress deck', 'Deck check', 'Read aloud']); // PPTXPRO 0.5.7: Deck check and Read aloud added last; 'Decks to Markdown' now also covers one deck with pictures
   // The Export menu offers it and runs it.
   const f = fakeVscode({ pick: ['compress'] });
   const { createExportTools } = require('../src/exportTools');
