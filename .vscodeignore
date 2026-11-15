@@ -14,3 +14,5 @@ images/vscode-*
 images/demo-*
 # CYCLE2A: the README first-screen image is served from GitHub, not from the vsix
 images/list2-*
+# PROVAL2: the Notes Pages and Handouts README image is served from GitHub, not from the vsix
+images/proval2-*

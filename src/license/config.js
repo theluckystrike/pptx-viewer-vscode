@@ -24,6 +24,11 @@ module.exports = {
         "line": "Saves the whole deck as one PDF, one slide per page at the slide size, made on your computer without PowerPoint or LibreOffice."
       },
       {
+        "id": "handouts",
+        "title": "Notes Pages and Handouts",
+        "line": "Saves the deck as one PDF to print or send: each slide with its speaker notes as searchable text, or 2, 3 (with lines for writing) or 6 slides per page."
+      },
+      {
         "id": "compare",
         "title": "Compare Two Decks",
         "line": "Compares the open deck with another .pptx file or with its last Git commit."

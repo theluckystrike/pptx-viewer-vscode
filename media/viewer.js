@@ -56,6 +56,8 @@
       exportSlides(m.id, m.format === 'jpeg' ? 'jpeg' : 'png');
     } else if (m.type === 'shrinkImage') {
       shrinkImage(m);
+    } else if (m.type === 'notesPictures') {
+      notesPictures(m);
     } else if (m.type === 'exportCancel') {
       if (exportJob && exportJob.id === m.id) exportJob.cancelled = true;
     } else if (m.type === 'config') {
@@ -681,6 +683,50 @@
     if (exportJob === job) exportJob = null;
     status('');
     vscode.postMessage({ type: 'exportDone', id, failed, cancelled: job.cancelled });
+  }
+
+  // ---- Zovo Pro Notes Pages (PROVAL2): speaker notes in a script the PDF's built-in font cannot write (Greek, Cyrillic,
+  // Chinese, Arabic ...) are drawn here with this computer's fonts, one JPEG per notes box (the first page, then each
+  // continuation page). The host places them in the PDF. Nothing leaves the webview but the pictures.
+  async function notesPictures(m) {
+    const reply = { type: 'notesPictures', id: m.id, images: [] };
+    try {
+      const k = m.scale > 0 && m.scale <= 4 ? m.scale : 3;
+      const font = m.fontPt > 0 ? m.fontPt : 11;
+      const lead = m.leadPt > 0 ? m.leadPt : font * 1.3;
+      const w = Math.max(10, Math.min(2000, Number(m.widthPt) || 0));
+      const fitLines = (h) => Math.max(1, Math.floor((h + lead - font) / lead));
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const face = font * k + 'px -apple-system, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif';
+      ctx.font = face;
+      const lines = C.wrapLines(String(m.text || ''), w - 1, (t) => ctx.measureText(t).width / k);
+      if (!lines.length) { vscode.postMessage(reply); return; }
+      const chunks = [];
+      let i = 0;
+      const first = fitLines(Number(m.firstPt) || 0);
+      const next = fitLines(Number(m.nextPt) || 0);
+      chunks.push(lines.slice(0, first)); i = first;
+      while (i < lines.length && chunks.length < 200) { chunks.push(lines.slice(i, i + next)); i += next; }
+      for (const chunk of chunks) {
+        canvas.width = Math.round(w * k);
+        canvas.height = Math.max(1, Math.round(((chunk.length - 1) * lead + font * 1.3) * k));
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000';
+        ctx.font = face;
+        ctx.textBaseline = 'alphabetic';
+        chunk.forEach((t, j) => ctx.fillText(t, 0, (j * lead + font) * k));
+        const blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.92));
+        if (!blob) throw new Error('The notes picture could not be made.');
+        reply.images.push(new Uint8Array(await blob.arrayBuffer()));
+        await yieldNow();
+      }
+    } catch (e) {
+      reply.error = String((e && e.message) || e);
+      reply.images = [];
+    }
+    vscode.postMessage(reply);
   }
 
   // ---- Zovo Pro Compress Deck: decode one picture of the deck, resize it, encode it as JPEG and/or PNG ----

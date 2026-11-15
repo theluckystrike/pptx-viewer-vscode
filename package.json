@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer, PowerPoint Viewer",
   "description": "PPTX viewer and PowerPoint viewer, free and offline, no LibreOffice. A PPT viewer and slide viewer for .pptx, .ppsx, .potx and old .ppt decks: present with notes, full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.9",
+  "version": "0.5.10",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -193,6 +193,11 @@
         "category": "PPTX Viewer Pro"
       },
       {
+        "command": "pptxViewer.exportHandouts",
+        "title": "Export Notes Pages and Handouts (PDF) (Pro)...",
+        "category": "PPTX Viewer Pro"
+      },
+      {
         "command": "pptxViewer.decksToMarkdown",
         "title": "Convert Decks to Markdown (Pro)...",
         "category": "PPTX Viewer Pro"
@@ -266,6 +271,10 @@
         "title": "Zovo Pro: Export Deck as PDF"
       },
       {
+        "command": "pptxViewer.zovoPro.handouts",
+        "title": "Zovo Pro: Notes Pages and Handouts"
+      },
+      {
         "command": "pptxViewer.zovoPro.compare",
         "title": "Zovo Pro: Compare Two Decks"
       },
@@ -336,6 +345,11 @@
           "command": "pptxViewer.zovoPro.pdf",
           "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
           "group": "7_modification@89"
+        },
+        {
+          "command": "pptxViewer.zovoPro.handouts",
+          "when": "resourceExtname =~ /^\\.(pptx|pptm|ppsx|potx)$/i && !isWeb && config.pptxViewer.showProFeatures",
+          "group": "7_modification@89.5"
         },
         {
           "command": "pptxViewer.decksToMarkdown",
@@ -434,6 +448,10 @@
           "when": "config.pptxViewer.showProFeatures"
         },
         {
+          "command": "pptxViewer.exportHandouts",
+          "when": "config.pptxViewer.showProFeatures"
+        },
+        {
           "command": "pptxViewer.decksToMarkdown",
           "when": "config.pptxViewer.showProFeatures"
         },
@@ -491,6 +509,10 @@
         },
         {
           "command": "pptxViewer.zovoPro.pdf",
+          "when": "false"
+        },
+        {
+          "command": "pptxViewer.zovoPro.handouts",
           "when": "false"
         },
         {
@@ -629,10 +651,25 @@
           "maximum": 2,
           "description": "Read Aloud (Zovo Pro): speed, from 0.5 (slow) to 2 (fast). 1 is normal."
         },
+        "pptxViewer.handoutPaper": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "a4",
+            "letter"
+          ],
+          "enumDescriptions": [
+            "Letter when VS Code is in English (US), else A4.",
+            "A4 (210 x 297 mm).",
+            "US Letter (8.5 x 11 in)."
+          ],
+          "default": "auto",
+          "description": "Notes Pages and Handouts (Zovo Pro): the paper size of the PDF."
+        },
         "pptxViewer.showProFeatures": {
           "type": "boolean",
           "default": true,
-          "description": "Show the Zovo Pro tools (all slides as PNG, the deck as PDF, decks to Markdown (a folder, or one deck with its pictures), Compress Deck, Compare Two Decks, Deck Check, Read Aloud) and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
+          "description": "Show the Zovo Pro tools (all slides as PNG, the deck as PDF, notes pages and handouts as PDF, decks to Markdown (a folder, or one deck with its pictures), Compress Deck, Compare Two Decks, Deck Check, Read Aloud) and the Zovo Pro commands. Turn off to hide them. Everything free stays visible."
         }
       }
     },

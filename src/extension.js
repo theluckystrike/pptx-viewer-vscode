@@ -193,7 +193,7 @@ class PptxEditorProvider {
         vscode.window.showWarningMessage('PPTX Viewer: ' + m.message);
       } else if (m.type === 'exportMenu') {
         if (this.tools) { this.active = entry; this.tools.menu(); }
-      } else if (m.type === 'exportSlide' || m.type === 'exportDone') {
+      } else if (m.type === 'exportSlide' || m.type === 'exportDone' || m.type === 'notesPictures') {
         if (this.tools) this.tools.onMessage(entry, m);
       } else if (m.type === 'readAloudState') {
         if (this.readAloud) await this.readAloud.onMessage(entry, m);
@@ -275,7 +275,7 @@ function activate(context) {
   rating = createRatingPrompt({ vscode, context, extensionId: 'zovo.pptx-slide-viewer', section: 'pptxViewer', name: 'PPTX Viewer' });
   registerSupport({ vscode, context, prefix: 'pptxViewer', selfId: 'zovo.pptx-slide-viewer' });
   const provider = new PptxEditorProvider(context);
-  // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, decks in a folder to Markdown, Compress Deck, Compare Two Decks,
+  // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, notes pages and handouts as PDF (PROVAL2), decks in a folder to Markdown, Compress Deck, Compare Two Decks,
   // Deck Check and Read Aloud.
   // Local checks only.
   const pro = createPro({ vscode, context, onChange: () => { if (provider.reach) provider.reach.refresh(); } }); // TRIES1: the row redraws after a try
@@ -299,6 +299,8 @@ function activate(context) {
     // Explorer right-click passes (uri, selected uris); the palette passes nothing.
     vscode.commands.registerCommand('pptxViewer.exportSlidesPng', (uri, list) => provider.tools.exportPngs(uri, list)),
     vscode.commands.registerCommand('pptxViewer.exportPdf', (uri, list) => provider.tools.exportPdf(uri, list)),
+    // PROVAL2: notes pages and handouts as one PDF (Pro). A plain object { layout, target, uri } skips the pick and the dialog.
+    vscode.commands.registerCommand('pptxViewer.exportHandouts', (arg, list) => provider.tools.exportHandouts(arg instanceof vscode.Uri ? arg : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined, list)),
     vscode.commands.registerCommand('pptxViewer.decksToMarkdown', (uri) => provider.tools.markdownBatch(uri instanceof vscode.Uri ? uri : undefined)),
     vscode.commands.registerCommand('pptxViewer.compareDecks', (uri, list) => provider.compare.compareDecks(uri, list)),
     vscode.commands.registerCommand('pptxViewer.deckToMarkdownPictures', (arg) => provider.tools.markdownPictures(arg instanceof vscode.Uri ? arg : arg && typeof arg === 'object' && !Array.isArray(arg) ? arg : undefined)),

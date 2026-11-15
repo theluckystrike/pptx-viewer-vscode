@@ -434,10 +434,10 @@ test('Export (Pro) menu lists Deck Check and Read Aloud with their tries and run
   assert.deepEqual(ran, ['check', 'readAloud']);
 });
 
-test('proinfo (license 2026-11-13.proinfo): the Zovo Pro tab lists all 7 deck tools, each id has free tries in src/pro.js', () => {
+test('proinfo (license 2026-11-13.proinfo): the Zovo Pro tab lists all 8 deck tools (PROVAL2: + handouts), each id has free tries in src/pro.js', () => {
   const cfg = require('../src/license/config.js');
   const ids = cfg.pro_info.tools.map((t) => t.id);
-  assert.deepEqual(ids, ['images', 'pdf', 'compare', 'compress', 'markdownBatch', 'check', 'readAloud']);
+  assert.deepEqual(ids, ['images', 'pdf', 'handouts', 'compare', 'compress', 'markdownBatch', 'check', 'readAloud']);
   for (const id of ids) assert.ok(FEATURES[id], id);
   assert.equal(cfg.pro_info.triesKey, 'pptxViewer.proTrial');
 });

@@ -7,6 +7,8 @@ const PREFIX = 'pptxViewer';
 const TOOLS = [
   { id: 'images', title: 'Export Slides as PNG', ctx: 'pptxViewer.exportSlidesPng', view: 'pptxViewer.exportSlidesPng', menu: { replace: 'pptxViewer.exportSlidesPng' } },
   { id: 'pdf', title: 'Export Deck as PDF', ctx: 'pptxViewer.exportPdf', view: 'pptxViewer.exportPdf', menu: { replace: 'pptxViewer.exportPdf' } },
+  // PROVAL2: notes pages and handouts as PDF, its own Explorer entry.
+  { id: 'handouts', title: 'Notes Pages and Handouts', ctx: 'pptxViewer.exportHandouts', view: 'pptxViewer.exportHandouts' },
   { id: 'compare', title: 'Compare Two Decks', ctx: 'pptxViewer.compareDecks', view: 'pptxViewer.compareDecks', menu: { replace: 'pptxViewer.compareDecks' } },
   { id: 'compress', title: 'Compress Deck', ctx: 'pptxViewer.compressDeck', view: 'pptxViewer.compressDeck', menu: { replace: 'pptxViewer.compressDeck' } },
   // PPTXPRO (wave18): two new tools, each with its own Explorer entry (no older entry to replace).

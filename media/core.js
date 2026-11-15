@@ -173,8 +173,41 @@
 
   function normalizeView(v) { return v === 'scroll' ? 'scroll' : 'slide'; }
 
+  // PROVAL2 (Notes Pages and Handouts PDF, Pro): wrap text to lines no wider than maxW. measure(s) returns the width of s
+  // in the same unit as maxW. Breaks at spaces; CJK characters can break anywhere; a word wider than the line is cut.
+  // Blank lines inside the text are kept; blank lines at the end are dropped. The host (PDF text with the Helvetica
+  // widths) and the webview (notes drawn as a picture, canvas widths) share this function.
+  const CJK = '\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\u3000-\u303f';
+  const SEG = new RegExp('[' + CJK + ']\\s*|[^\\s' + CJK + ']+\\s*|\\s+', 'g');
+  function wrapLines(text, maxW, measure) {
+    const out = [];
+    const trimEnd = (s) => s.replace(/\s+$/, '');
+    const fits = (s) => measure(trimEnd(s)) <= maxW;
+    const paras = String(text == null ? '' : text).replace(/\r\n?/g, '\n').replace(/[\u2028\u2029]/g, '\n').replace(/\t/g, '    ').split('\n');
+    for (const para of paras) {
+      const p = trimEnd(para);
+      if (!p) { out.push(''); continue; }
+      let line = '';
+      for (const seg of p.match(SEG) || []) {
+        if (fits(line + seg)) { line += seg; continue; }
+        if (line.trim()) { out.push(trimEnd(line)); line = ''; }
+        const word = line ? seg : seg.replace(/^\s+/, '');
+        if (fits(word)) { line = word; continue; }
+        let part = '';
+        for (const ch of Array.from(word)) {
+          if (part.trim() && !fits(part + ch)) { out.push(trimEnd(part)); part = ch.trim() ? ch : ''; continue; }
+          part += ch;
+        }
+        line = part;
+      }
+      out.push(trimEnd(line));
+    }
+    while (out.length && out[out.length - 1] === '') out.pop();
+    return out;
+  }
+
   const UNDRAWABLE_MESSAGE = 'This slide could not be drawn, so its text is shown instead. Open the deck in PowerPoint, Keynote or LibreOffice to see it as designed.';
 
-  return { UNDRAWABLE_MESSAGE, splitHighlight, countMatches, searchDeck, noticeMessage, fitScale, clampSlide, formatBytes, slideBodyLines, snippet,
+  return { UNDRAWABLE_MESSAGE, wrapLines, splitHighlight, countMatches, searchDeck, noticeMessage, fitScale, clampSlide, formatBytes, slideBodyLines, snippet,
     normalizeZoom, zoomScale, stepZoom, wheelZoom, zoomLabel, slideAtScroll, normalizeView, ZOOM_MIN, ZOOM_MAX };
 });

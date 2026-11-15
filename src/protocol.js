@@ -101,6 +101,21 @@ function parseWebviewMessage(raw) {
       else if (!out.jpeg && !out.png) out.error = 'no picture came back';
       return out;
     }
+    case 'notesPictures': {
+      // PROVAL2: speaker notes drawn as JPEG pictures for Notes Pages (Pro), one per notes box, or an error.
+      const id = int(raw.id, 1, 1e9);
+      if (!id) return null;
+      const list = Array.isArray(raw.images) ? raw.images.slice(0, 200) : [];
+      const images = [];
+      for (const v of list) {
+        const b = v instanceof Uint8Array ? v : v instanceof ArrayBuffer ? new Uint8Array(v) : null;
+        if (!b || b.length < 4 || b.length > MAX_PNG_BYTES || b[0] !== 0xff || b[1] !== 0xd8) return { type: raw.type, id, images: [], error: 'a notes picture is not a JPEG' };
+        images.push(b);
+      }
+      const out = { type: raw.type, id, images };
+      if (typeof raw.error === 'string') out.error = raw.error.slice(0, 300);
+      return out;
+    }
     case 'pngFailed':
       return { type: raw.type, message: typeof raw.message === 'string' ? raw.message.slice(0, 300) : 'Unknown error' };
     case 'error':

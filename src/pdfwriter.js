@@ -88,6 +88,58 @@ function imagesToPdf(pages, opts) {
   return Buffer.concat(chunks, size);
 }
 
+/**
+ * PROVAL2 (Notes Pages and Handouts): a PDF of pages that each have a content stream (text, lines, pictures) and their
+ * own JPEG pictures, named /I0, /I1 ... in the order given. Two fonts for every page: /F1 Helvetica and /F2
+ * Helvetica-Bold, WinAnsi encoding (the 14 standard fonts, so nothing is embedded and the text stays real text).
+ * pages: [{ content: string (latin1), images: [Uint8Array jpeg] }], opts: { widthPt, heightPt, title, subject }.
+ */
+function writePdf(pages, opts) {
+  const o = opts || {};
+  if (!Array.isArray(pages) || !pages.length) throw new Error('No pages to write.');
+  const W = Number(o.widthPt) > 0 ? Number(o.widthPt) : 595.28;
+  const H = Number(o.heightPt) > 0 ? Number(o.heightPt) : 841.89;
+  const chunks = [];
+  let size = 0;
+  const offsets = [];
+  const push = (x) => { const b = typeof x === 'string' ? Buffer.from(x, 'latin1') : Buffer.from(x.buffer, x.byteOffset, x.byteLength); chunks.push(b); size += b.length; };
+  const obj = (n, body) => { offsets[n] = size; push(n + ' 0 obj\n'); body(); push('\nendobj\n'); };
+  push('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');
+  // Objects: 1 catalog, 2 pages, 3 info, 4 and 5 fonts, then per page: page, content, its pictures.
+  let next = 6;
+  const nums = pages.map((p) => { const n = { page: next, content: next + 1, images: [] }; next += 2; for (let i = 0; i < (p.images || []).length; i++) n.images.push(next++); return n; });
+  obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => push('<< /Type /Pages /Count ' + pages.length + ' /Kids [' + nums.map((n) => n.page + ' 0 R').join(' ') + '] >>'));
+  obj(3, () => push('<< /Title ' + pdfString(o.title || '') + (o.subject ? ' /Subject ' + pdfString(o.subject) : '') + ' /Creator ' + pdfString('PPTX Viewer by Zovo') + ' /Producer ' + pdfString('PPTX Viewer by Zovo') + ' >>'));
+  obj(4, () => push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'));
+  obj(5, () => push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'));
+  pages.forEach((p, i) => {
+    const n = nums[i];
+    const imgs = p.images || [];
+    const infos = imgs.map((b, k) => { const info = jpegInfo(b); if (!info) throw new Error('Picture ' + (k + 1) + ' on page ' + (i + 1) + ' is not a JPEG picture.'); return info; });
+    const xo = imgs.length ? ' /XObject << ' + n.images.map((r, k) => '/I' + k + ' ' + r + ' 0 R').join(' ') + ' >>' : '';
+    obj(n.page, () => push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + num(W) + ' ' + num(H) + '] /Resources << /Font << /F1 4 0 R /F2 5 0 R >>' + xo + ' >> /Contents ' + n.content + ' 0 R >>'));
+    const content = String(p.content || '');
+    obj(n.content, () => { push('<< /Length ' + Buffer.byteLength(content, 'latin1') + ' >>\nstream\n'); push(content); push('\nendstream'); });
+    imgs.forEach((b, k) => {
+      const info = infos[k];
+      const cs = info.comps === 1 ? '/DeviceGray' : info.comps === 4 ? '/DeviceCMYK /Decode [1 0 1 0 1 0 1 0]' : '/DeviceRGB';
+      obj(n.images[k], () => {
+        push('<< /Type /XObject /Subtype /Image /Width ' + info.width + ' /Height ' + info.height + ' /ColorSpace ' + cs + ' /BitsPerComponent 8 /Filter /DCTDecode /Length ' + b.length + ' >>\nstream\n');
+        push(b);
+        push('\nendstream');
+      });
+    });
+  });
+  const count = next;
+  const xref = size;
+  let x = 'xref\n0 ' + count + '\n0000000000 65535 f \n';
+  for (let k = 1; k < count; k++) x += String(offsets[k]).padStart(10, '0') + ' 00000 n \n';
+  push(x);
+  push('trailer\n<< /Size ' + count + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return Buffer.concat(chunks, size);
+}
+
 /** Slide size in points from the deck size in CSS pixels (96 per inch). */
 function slideSizePt(deck) {
   const w = deck && deck.widthPx > 0 ? deck.widthPx : 960;
@@ -95,4 +147,4 @@ function slideSizePt(deck) {
   return { widthPt: w * 0.75, heightPt: h * 0.75 };
 }
 
-module.exports = { jpegInfo, imagesToPdf, pdfString, slideSizePt };
+module.exports = { jpegInfo, imagesToPdf, writePdf, pdfString, slideSizePt };

@@ -7,6 +7,7 @@ const { imagesToPdf, slideSizePt, jpegInfo } = require('./pdfwriter');
 const { deckToMarkdown, mdEscapeInline } = require('./pptx');
 const { isPng } = require('./protocol');
 const MDP = require('./mdPictures');
+const HO = require('./handouts');
 
 const SLIDE_TIMEOUT_MS = 60000; // per slide; a slow slide resets the clock
 const DECK_EXT = /\.(pptx|ppsx|potx|pptm|ppt|pps|pot)$/i;
@@ -148,8 +149,26 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
     });
   }
 
-  // From the provider: 'exportSlide' and 'exportDone' (already checked by protocol.js).
+  // PROVAL2: notes the built-in PDF font cannot write, drawn as pictures by the webview. Resolves [{ jpeg, scale }]
+  // (one per notes box) or null when the webview could not draw them.
+  const NOTES_PIC_TIMEOUT_MS = 30000;
+  const notesJobs = new Map();
+  function notesPictures(entry, text, geo) {
+    const id = ++seq;
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => { notesJobs.delete(id); resolve(null); }, NOTES_PIC_TIMEOUT_MS);
+      notesJobs.set(id, { entry, done: (images) => { clearTimeout(timer); notesJobs.delete(id); resolve(images); } });
+      entry.panel.webview.postMessage({ type: 'notesPictures', id, text, widthPt: geo.notes.w, firstPt: geo.notes.h, nextPt: geo.next.h, fontPt: HO.NOTES_FONT, leadPt: HO.NOTES_LEAD, scale: 3 });
+    });
+  }
+
+  // From the provider: 'exportSlide', 'exportDone' and 'notesPictures' (already checked by protocol.js).
   function onMessage(entry, m) {
+    if (m.type === 'notesPictures') {
+      const nj = notesJobs.get(m.id);
+      if (nj && nj.entry === entry) nj.done(m.error || !m.images.length ? null : m.images.map((jpeg) => ({ jpeg, scale: 3 })));
+      return;
+    }
     const job = jobs.get(m.id);
     if (!job || job.entry !== entry || job.done) return;
     if (m.type === 'exportSlide') {
@@ -172,6 +191,7 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
 
   function onPanelClosed(entry) {
     for (const job of [...jobs.values()]) if (job.entry === entry) job.fail('The deck was closed.');
+    for (const nj of [...notesJobs.values()]) if (nj.entry === entry) nj.done(null);
   }
 
   const progressOpts = (title) => ({ location: vscode.ProgressLocation.Notification, title, cancellable: true });
@@ -226,6 +246,65 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
     Promise.resolve(say(pages.length + ' slides saved as ' + nameOf(target) + '.' + failedNote(r.failed), 'Open'))
       .then((pick) => (pick === 'Open' ? vscode.env.openExternal(target) : undefined)).then(undefined, () => {});
     return target;
+  }
+
+  // PROVAL2: notes pages (one slide and its speaker notes per page) or handouts (2, 3 with lines, 6 slides per page)
+  // as one PDF. The free try is checked before the layout pick (deckFor); Escape at the pick or the save dialog uses
+  // no try; the try is used once the PDF is written. From the Explorer: exportHandouts(uri, selectedUris).
+  // arg.layout (a layout id) and arg.target (a Uri) skip the pick and the dialog (tests and scripts).
+  const exportHandouts = (arg, list) => {
+    const opts = arg && !arg.scheme && typeof arg === 'object' && !Array.isArray(arg) ? arg : null;
+    return eachDeck('handouts', opts ? opts.uri : arg, list, (e) => handoutsOf(e, opts || {}));
+  };
+
+  async function handoutsOf(entry, opts) {
+    let layout = HO.layoutById(opts.layout);
+    if (!layout) {
+      const pick = await vscode.window.showQuickPick([
+        ...HO.LAYOUTS.map((l) => ({ label: l.label, detail: l.detail, id: l.id })),
+        ...pro.buyRowItem(),
+      ], { title: 'Notes pages and handouts as PDF (Zovo Pro)', placeHolder: 'Pick a layout for ' + nameOf(entry.uri) + ' (' + entry.rendered.slides + ' slides)' });
+      if (!pick) return;
+      if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
+      layout = HO.layoutById(pick.id);
+    }
+    const base = deckBase(nameOf(entry.uri));
+    const target = opts.target || await vscode.window.showSaveDialog({ title: 'Save the ' + layout.label.toLowerCase().replace(/:.*/, '') + ' as PDF', defaultUri: vscode.Uri.joinPath(dirOf(entry.uri), HO.defaultFileName(base, layout.id)), filters: { PDF: ['pdf'] }, saveLabel: 'Export PDF' });
+    if (!target) return;
+    const shots = [];
+    const r = await vscode.window.withProgress(progressOpts('Drawing ' + entry.rendered.slides + ' slides for ' + nameOf(target)), (progress, token) =>
+      runExport(entry, 'jpeg', async (n, bytes) => { shots.push({ n, jpeg: bytes }); }, progress, token));
+    if (r.error) return warn('Could not export the PDF: ' + r.error);
+    if (r.cancelled) return say('Export stopped. No PDF was written.');
+    if (!shots.length) return warn('No slide could be drawn, so no PDF was written.');
+    shots.sort((a, b) => a.n - b.n);
+    const deck = entry.deck || { slides: [] };
+    const paper = HO.paperFor(vscode.workspace.getConfiguration('pptxViewer').get('handoutPaper', 'auto'), vscode.env && vscode.env.language);
+    const aspect = deck.widthPx > 0 && deck.heightPx > 0 ? deck.widthPx / deck.heightPx : 16 / 9;
+    const slides = shots.map((s) => { const d = deck.slides[s.n - 1] || {}; return { n: s.n, jpeg: s.jpeg, notes: d.notes || '', hidden: !!d.hidden }; });
+    const pictured = [];
+    const unwritten = [];
+    if (layout.id === 'notes') {
+      const geo = HO.geometry('notes', paper, aspect);
+      for (const s of slides) {
+        if (!s.notes || HO.canWrite(s.notes)) continue;
+        const pics = await notesPictures(entry, s.notes, geo);
+        if (pics && pics.length) { s.picture = pics; pictured.push(s.n); } else unwritten.push(s.n);
+      }
+    }
+    let made;
+    try { made = HO.handoutsPdf({ layout: layout.id, slides, deckTitle: base, paper, aspect, date: HO.isoDate() }); }
+    catch (e) { return warn('Could not export the PDF: ' + ((e && e.message) || e)); }
+    await vscode.workspace.fs.writeFile(target, made.pdf);
+    await pro.commit('handouts');
+    const list = (ns) => (ns.length === 1 ? 'slide ' + ns[0] : 'slides ' + ns.slice(0, 10).join(', ') + (ns.length > 10 ? ' and ' + (ns.length - 10) + ' more' : ''));
+    const what = layout.id === 'notes' ? 'notes pages' : layout.perPage + ' slides per page';
+    const msg = nameOf(target) + ': ' + shots.length + ' slides, ' + what + ', ' + made.pages + ' page' + (made.pages === 1 ? '' : 's') + ' (' + paper.label + ').' + failedNote(r.failed) +
+      (pictured.length ? ' The notes of ' + list(pictured) + ' use letters the built-in PDF font does not have, so they are drawn as a picture (readable, not searchable).' : '') +
+      (unwritten.length ? ' The notes of ' + list(unwritten) + ' could not be drawn; letters the PDF font does not have show as "?".' : '');
+    Promise.resolve(say(msg, 'Open'))
+      .then((pick) => (pick === 'Open' ? vscode.env.openExternal(target) : undefined)).then(undefined, () => {});
+    return { target, pages: made.pages, slides: shots.length, layout: layout.id, pictured, unwritten };
   }
 
   // Every deck under a folder, depth-first, sorted by path. Skips dependency and VCS folders.
@@ -404,6 +483,7 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
     const pick = await vscode.window.showQuickPick([
       { label: 'Export all slides as PNG', description: tag('images'), id: 'png' },
       { label: 'Export the deck as PDF', description: tag('pdf'), id: 'pdf' },
+      { label: 'Notes pages and handouts as PDF', description: tag('handouts'), detail: 'Each slide with its speaker notes, or 2, 3 (with lines) or 6 slides per page.', id: 'handouts' },
       { label: 'Convert decks in a folder to Markdown with notes', description: tag('markdownBatch'), id: 'md' },
       { label: 'Convert this deck to Markdown with pictures', description: tag('markdownBatch'), detail: 'The text, notes and every picture, with links, in a folder next to the .md file.', id: 'mdpics' },
       ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
@@ -414,10 +494,10 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
     ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 1 free try on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
     if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
-    return { png: () => exportPngs(), pdf: () => exportPdf(), md: () => markdownBatch(), mdpics: () => markdownPictures(), compress: () => compress(), compare: () => compare(), check: () => check(), readAloud: () => readAloud() }[pick.id]();
+    return { png: () => exportPngs(), pdf: () => exportPdf(), handouts: () => exportHandouts(), md: () => markdownBatch(), mdpics: () => markdownPictures(), compress: () => compress(), compare: () => compare(), check: () => check(), readAloud: () => readAloud() }[pick.id]();
   }
 
-  return { exportPngs, exportPdf, markdownBatch, markdownPictures, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };
+  return { exportPngs, exportPdf, exportHandouts, markdownBatch, markdownPictures, menu, onMessage, onPanelClosed, findDecks, _jobs: jobs };
 }
 
 module.exports = { createExportTools, explorerUris, slideFileName, deckBase, combinedMarkdown, SLIDE_TIMEOUT_MS, DECK_EXT, DRAWN_EXT, VIEWER_TIMEOUT_MS };

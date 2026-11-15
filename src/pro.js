@@ -1,7 +1,8 @@
 'use strict';
 const { withSurface, currentSurface } = require('./reach1Host');
 // PPTX Viewer Pro on top of the shared Zovo license module (src/license, copied unchanged from
-// factory/sprint/license). Pro features: export every slide as PNG files, export the deck as one PDF, convert
+// factory/sprint/license). Pro features: export every slide as PNG files, export the deck as one PDF, notes pages and
+// handouts as one PDF (PROVAL2), convert
 // a folder of decks to Markdown with speaker notes, compress a deck (smaller pictures, a new file), compare two decks,
 // Deck Check (what to fix before sending) and Read Aloud (slides and notes). Everything that was free stays free.
 // Rules: nothing about Pro shows on open; each Pro feature works TRIAL_USES times on this computer first (a try is
@@ -28,6 +29,11 @@ const FEATURES = {
   pdf: {
     title: 'Export the deck as PDF',
     detail: 'Saves the whole deck as one PDF, one slide per page at the slide size, made on your computer without PowerPoint or LibreOffice. Good for sharing a deck with someone who has no PowerPoint.'
+  },
+  // PROVAL2 (15 Nov 2026): what users asked for most after the PDF export: the speaker notes with the slides.
+  handouts: {
+    title: 'Notes pages and handouts',
+    detail: 'Saves the deck as one PDF to print or send: notes pages (each slide with its speaker notes under it, as real text you can search and copy, long notes go on to the next page) or handouts with 2, 3 (with lines for writing) or 6 slides per page. Deck name, date, slide and page numbers on every page. Made on your computer without PowerPoint or LibreOffice.'
   },
   markdownBatch: {
     title: 'Decks to Markdown',

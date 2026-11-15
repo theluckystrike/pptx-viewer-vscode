@@ -8,7 +8,11 @@ Open PowerPoint decks in VS Code (.pptx, .ppsx, .potx and old .ppt) with slide t
 - The open slide reloads in about a second when a script or an AI agent saves the deck.
 - Copy a slide as PNG, or the whole deck as Markdown.
 
-Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 1 free try each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
+Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Notes Pages and Handouts (PDF), Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 1 free try each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
+
+New in 0.5.10, Notes Pages and Handouts (Zovo Pro, 1 free try): save the deck as one PDF to print or send, with each slide and its speaker notes as text you can search and copy, or 2, 3 (with lines for writing) or 6 slides per page ([how it works](#notes-pages-and-handouts-zovo-pro)).
+
+![Notes Pages and Handouts in VS Code: the layout pick over an open deck, and the notes PDF it wrote, with the slide on top and its speaker notes under it](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/proval2-handouts.png)
 
 ## More about it
 
@@ -28,7 +32,7 @@ Check a deck that a script, python-pptx or an AI agent (Claude Code, Copilot, Cu
 - See each slide with thumbnails and its speaker notes. Zoom in on small print, or scroll through the whole deck like a document.
 - Search titles, bullets, table cells and notes across the whole deck, then jump to the slide.
 - Copy one slide or the whole deck as clean Markdown for a README, an issue or a chat with an AI assistant.
-- Optional Zovo Pro (USD 19 once, for every Zovo viewer): export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, compare two versions of a deck slide by slide, Compress Deck, which saves a smaller copy of a deck with big photos, Deck Check, which lists what to fix before you send a deck, Read Aloud for slides and speaker notes, and one deck to Markdown with its pictures. Each one works 3 times for free. Everything above stays free.
+- Optional Zovo Pro (USD 19 once, for every Zovo viewer): notes pages and handouts as a PDF, export all slides as PNG files or the deck as one PDF, convert a folder of decks to Markdown with speaker notes, compare two versions of a deck slide by slide, Compress Deck, which saves a smaller copy of a deck with big photos, Deck Check, which lists what to fix before you send a deck, Read Aloud for slides and speaker notes, and one deck to Markdown with its pictures. Each one works once for free. Everything above stays free.
 
 ## Quick start
 
@@ -115,6 +119,7 @@ Video, audio, ink, embedded objects and SmartArt saved without that copy are not
 | `pptxViewer.showProFeatures` | `true` | Show the Zovo Pro Export button and commands. `false` hides them; everything free stays |
 | `pptxViewer.readAloudVoice` | empty | Read Aloud (Zovo Pro): the voice name, or part of it, such as `Samantha` or `Microsoft Zira`. Empty uses the system's default voice |
 | `pptxViewer.readAloudRate` | `1` | Read Aloud (Zovo Pro): speed from `0.5` to `2` |
+| `pptxViewer.handoutPaper` | `auto` | Notes Pages and Handouts (Zovo Pro): paper size, `a4` or `letter`. `auto` is Letter when VS Code is in English (US), else A4 |
 | `pptxViewer.askForRating` | `true` | Ask for a rating after 2 files opened without an error in 2 sessions at least 4 hours apart. "Rate it" opens the Marketplace review page in VS Code and the Open VSX one in Cursor, Windsurf and VSCodium. "Later" asks one more time after 7 days, "No thanks" never again. It never asks after an error. Turn it off with `false`. |
 
 ## Large decks
@@ -129,9 +134,21 @@ Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro)..." from the 
 
 - Export all slides as PNG: every slide as a picture about 1920 pixels wide, in a folder you pick, named `deck-slide-01.png` and so on so they sort in slide order. It asks before it replaces a file.
 - Export the deck as PDF: one PDF page per slide, at the slide size, for someone who has no PowerPoint. The pages are pictures of the slides, so the text in the PDF can't be selected or searched.
+- Notes pages and handouts as PDF: see [below](#notes-pages-and-handouts-zovo-pro).
 - Convert decks in a folder to Markdown: every `.pptx`, `.ppsx`, `.potx`, `.pptm` and `.ppt` deck in a folder and its subfolders, with titles, bullet levels, tables and speaker notes. One `.md` file next to each deck, or one file for all of them. Right-click a folder in the Explorer and pick "Convert Decks to Markdown (Pro)...". Decks it can't read are listed, and the rest are still converted.
 
 The pictures are drawn by the same code that shows the slides, on your computer. No LibreOffice, no PowerPoint, no upload.
+
+### Notes Pages and Handouts (Zovo Pro)
+
+Run "PPTX Viewer Pro: Export Notes Pages and Handouts (PDF) (Pro)...", pick "Notes pages and handouts as PDF" in the Export menu or the Pro tools row, or right-click a deck in the Explorer and pick "Zovo Pro: Notes Pages and Handouts". Pick a layout:
+
+- Notes pages: one slide per page with its speaker notes under it. Long notes go on to the next page, marked "Slide N notes, continued".
+- Handouts: 2 slides per page, 3 slides per page with lines for writing next to each slide, or 6 slides per page.
+
+Then choose where to save the PDF (`<deck>-notes.pdf` or `<deck>-handouts-3.pdf` next to the deck by default). Every page has the deck name and the date at the top and the slide and page numbers at the bottom. The slide pictures come from the same drawing code as the free PNG copy, on your computer.
+
+The speaker notes are real text in the PDF, so you can search, select and copy them. The PDF uses the standard Helvetica font, which covers English and Western European letters (accents, the euro sign, curly quotes and dashes). Notes with letters it does not have, for example Greek, Cyrillic, Polish, Chinese, Japanese or Arabic, are drawn as a picture with your computer's fonts: they print and read fine but can't be searched, and the message after the export names those slides. A deck with no notes still gives one notes page per slide, with an empty notes area. The paper is A4 or Letter (`pptxViewer.handoutPaper`). The free try is used when the PDF is written; Escape at the layout pick or the save dialog uses none.
 
 ### Compare Two Decks (Zovo Pro)
 
@@ -174,7 +191,7 @@ It uses the voices of your computer, so nothing is uploaded. Pick a voice by nam
 
 Everything you could do before stays free: viewing, Present, speaker notes, search, thumbnails and the outline, copying or saving one slide as PNG, and Copy as Markdown for a slide or the whole deck.
 
-Zovo Pro adds the three exports, Compare Two Decks, Compress Deck, Deck to Markdown with Pictures, Deck Check and Read Aloud above. Each one works once on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
+Zovo Pro adds the three exports, Notes Pages and Handouts, Compare Two Decks, Compress Deck, Deck to Markdown with Pictures, Deck Check and Read Aloud above. Each one works once on your computer before it asks. Zovo Pro is USD 19 once on GitHub Sponsors (the ["$19 one time" tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878)) and unlocks the Pro features in every Zovo VS Code viewer, including [Hex Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) and [DOCX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.docx-viewer-vscode). If you bought that tier, run "Zovo Pro: I already paid: unlock with GitHub Sponsors". The Obsidian plugin tiers on the same page do not include Zovo Pro. No GitHub account? Choose "Pay with PayPal" in the Pro message (or run "Zovo Pro: Pay for Zovo Pro with PayPal"): USD 19, or USD 59 for a team of 5, at [paypal.com/paypalme/najzzz/19](https://www.paypal.com/paypalme/najzzz/19). Send the transaction ID with the short form it opens, and the license key comes by email; run "Zovo Pro: Enter Zovo Pro license key". No popups on open, no ads, no countdown. Set `pptxViewer.showProFeatures` to `false` to hide the Export button and the Pro commands. See [what Zovo Pro includes](https://theluckystrike.github.io/zovo-plugin-factory/pro.html).
 
 ## Privacy and security
 

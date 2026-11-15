@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.10 (2026-11-15)
+
+- New Pro tool: Notes Pages and Handouts (PDF), with 1 free try. It saves the deck as one PDF to print or send: notes pages (each slide with its speaker notes under it, long notes go on to the next page) or handouts with 2, 3 (with lines for writing) or 6 slides per page. The notes are real text you can search and copy. Each page has the deck name, the date, and the slide and page numbers. Notes in a script the PDF font does not have (Greek, Cyrillic, Chinese and others) are drawn as a picture, and the message says which slides. Find it in the Export menu, the Pro tools row, the Command Palette and the Explorer right-click menu.
+- New setting `pptxViewer.handoutPaper`: A4, Letter, or auto.
+- Export the deck as PDF and every free feature are unchanged. Prices are unchanged. Nothing new shows on open.
+
 ## 0.5.9 (2026-11-15)
 
 - Pro tools now have 1 free try each (it was 3). The first use of a Pro tool runs in full; the next use opens its Pro window, only after your click. If you already used a tool before this update, its next use opens the Pro window too. Keys and Pro stay as they are, and nothing that is free became Pro.
