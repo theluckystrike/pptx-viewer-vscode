@@ -1,5 +1,6 @@
 'use strict';
 const { withSurface, currentSurface } = require('./reach1Host');
+const reach1 = require('./license/reach1');
 // PPTX Viewer Pro on top of the shared Zovo license module (src/license, copied unchanged from
 // factory/sprint/license). Pro features: export every slide as PNG files, export the deck as one PDF, notes pages and
 // handouts as one PDF (PROVAL2), convert
@@ -77,7 +78,11 @@ function createPro({ vscode, context, license, enabled, onChange }) {
     const ft = FEATURES[f];
     // REACH1: a run from the Pro tools row or the Explorer tags the card link _toolbar or _ctx.
     // OFFER (module 2026-11-14.offer): toolId leaves this tool out of the panel's "N of 1 free try used" list.
-    return lic.requirePro(ft.title, withSurface({ detail: ft.detail, triesUsed: used(f) >= TRIAL_USES ? TRIAL_USES : 0, toolId: f }));
+    // CONV3 (REACH1 pick 2, the Hex 0.3.14 panel): one value line names the tool and the file of the free try
+    // (license/reach1.js valueLine, the file kept by the Pro tools row; module { value }), then the tool's text.
+    // tools: [] drops the "N of 1 free try used" list (the row and the status bar still show each tool's free try).
+    const value = reach1.valueLine({ tool: ft.title, file: reach1.triedOn(context.globalState, f), tried: used(f) >= TRIAL_USES, others: Object.keys(FEATURES).length - 1, product: 'PPTX Viewer' });
+    return lic.requirePro(ft.title, withSurface({ detail: ft.detail, value, triesUsed: used(f) >= TRIAL_USES ? TRIAL_USES : 0, toolId: f, tools: [] }));
   }
 
   // Call when the user has chosen a Pro action, before asking for its inputs. True when it may run: Pro, or free
