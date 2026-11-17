@@ -1,4 +1,5 @@
 'use strict';
+const reach1 = require('./license/reach1'); // CONV6: pick marks
 // Zovo Pro exports (extension host side): every slide as PNG, the deck as one PDF, and a folder of decks to
 // Markdown. Slide pictures are drawn by the webview (the same code as the free "Save as PNG") and sent here one
 // at a time; this file asks where to save, checks every picture and writes the files. No network.
@@ -480,19 +481,24 @@ function createExportTools({ vscode, provider, pro, readDeck, compress, compare,
   // Deck Check and Read Aloud.
   async function menu() {
     const tag = (f) => { const l = pro.label(f); return l ? l : ''; };
+    // CONV6: PRO mark on each Pro export, $(lock) once its free try is used (license/reach1.js pickItem). Pro on: as before.
+    const mark = (it) => {
+      if (pro.isPro() || !it.f || typeof pro.left !== 'function') return it;
+      const n = pro.left(it.f);
+      return reach1.pickItem(Object.assign({}, it, { description: n > 0 ? n + ' free ' + (n === 1 ? 'try' : 'tries') : 'free try used' }), n);
+    };
     const pick = await vscode.window.showQuickPick([
-      { label: 'Export all slides as PNG', description: tag('images'), id: 'png' },
-      { label: 'Export the deck as PDF', description: tag('pdf'), id: 'pdf' },
-      { label: 'Notes pages and handouts as PDF', description: tag('handouts'), detail: 'Each slide with its speaker notes, or 2, 3 (with lines) or 6 slides per page.', id: 'handouts' },
-      { label: 'Convert decks in a folder to Markdown with notes', description: tag('markdownBatch'), id: 'md' },
-      { label: 'Convert this deck to Markdown with pictures', description: tag('markdownBatch'), detail: 'The text, notes and every picture, with links, in a folder next to the .md file.', id: 'mdpics' },
-      ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
-      ...(compare ? [{ label: 'Compare two decks', description: tag('compare'), detail: 'Compares the open deck with another .pptx or its Git HEAD version.', id: 'compare' }] : []),
-      ...(check ? [{ label: 'Deck Check: what to fix before you send it', description: tag('check'), detail: 'Fonts, comments, placeholder text, alt text, links, large pictures, author fields.', id: 'check' }] : []),
-      ...(presenter ? [{ label: 'Presenter View: next slide, notes and timer', description: tag('presenter'), detail: 'A second panel beside the deck that follows Present, with the time per slide.', id: 'presenter' }] : []),
-      ...(readAloud ? [{ label: 'Read aloud: slides and speaker notes', description: tag('readAloud'), detail: 'With the voices of this computer, from the current slide.', id: 'readAloud' }] : []),
-      ...pro.buyRowItem(),
-    ], { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 1 free try on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
+      { label: 'Export all slides as PNG', description: tag('images'), f: 'images', id: 'png' },
+      { label: 'Export the deck as PDF', description: tag('pdf'), f: 'pdf', id: 'pdf' },
+      { label: 'Notes pages and handouts as PDF', description: tag('handouts'), f: 'handouts', detail: 'Each slide with its speaker notes, or 2, 3 (with lines) or 6 slides per page.', id: 'handouts' },
+      { label: 'Convert decks in a folder to Markdown with notes', description: tag('markdownBatch'), f: 'markdownBatch', id: 'md' },
+      { label: 'Convert this deck to Markdown with pictures', description: tag('markdownBatch'), f: 'markdownBatch', detail: 'The text, notes and every picture, with links, in a folder next to the .md file.', id: 'mdpics' },
+      ...(compress ? [{ label: 'Compress deck: shrink pictures', description: tag('compress'), f: 'compress', detail: 'Saves a smaller copy next to the deck. The deck stays as it is.', id: 'compress' }] : []),
+      ...(compare ? [{ label: 'Compare two decks', description: tag('compare'), f: 'compare', detail: 'Compares the open deck with another .pptx or its Git HEAD version.', id: 'compare' }] : []),
+      ...(check ? [{ label: 'Deck Check: what to fix before you send it', description: tag('check'), f: 'check', detail: 'Fonts, comments, placeholder text, alt text, links, large pictures, author fields.', id: 'check' }] : []),
+      ...(presenter ? [{ label: 'Presenter View: next slide, notes and timer', description: tag('presenter'), f: 'presenter', detail: 'A second panel beside the deck that follows Present, with the time per slide.', id: 'presenter' }] : []),
+      ...(readAloud ? [{ label: 'Read aloud: slides and speaker notes', description: tag('readAloud'), f: 'readAloud', detail: 'With the voices of this computer, from the current slide.', id: 'readAloud' }] : []),
+    ].map(mark).concat(pro.buyRowItem()), { title: 'Export (Zovo Pro)', placeHolder: pro.isPro() ? 'Pick an export' : 'Each export has 1 free try on this computer. Zovo Pro is USD 19 once, for every Zovo viewer.' });
     if (!pick) return;
     if (pro.isBuyRow(pick)) { await pro.buyNow(); return; }
     return { png: () => exportPngs(), pdf: () => exportPdf(), handouts: () => exportHandouts(), md: () => markdownBatch(), mdpics: () => markdownPictures(), compress: () => compress(), compare: () => compare(), check: () => check(), readAloud: () => readAloud(), presenter: () => presenter() }[pick.id]();

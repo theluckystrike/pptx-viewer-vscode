@@ -131,6 +131,7 @@ class PptxEditorProvider {
     webview.html = buildHtml({ css: u('viewer.css'), core: u('core.js'), viewer: u('viewer.js'), preview: u('vendor', 'pptx-preview.umd.js') }, webview.cspSource, undefined, { showSupportLinks: showLinks(vscode, 'pptxViewer'), reach1: this.reach ? this.reach.slot(panel, document.uri) : '' });
 
     const fileName = path.posix.basename(document.uri.path);
+    if (this.pro && typeof this.pro.noteOpen === 'function') this.pro.noteOpen(document.uri); // CONV6: local open count only
     const entry = { panel, uri: document.uri, deck: null, slide: 1, forceLoad: false, ready: false };
     if (panel.active) this.active = entry;
     this.entries.add(entry);

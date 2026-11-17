@@ -432,7 +432,7 @@ test('PROVAL2 host: the Export (Pro) menu lists it after the PDF export and runs
   const i = items.findIndex((x) => x.id === 'handouts');
   assert.equal(items[i - 1].id, 'pdf');
   assert.equal(items[i].label, 'Notes pages and handouts as PDF');
-  assert.equal(items[i].description, 'Pro, 1 free try');
+  assert.equal(items[i].description, 'PRO \u00b7 1 free try'); // CONV6: PRO mark
   assert.ok(t.log.written.has('/w/A-handouts-2.pdf'));
 });
 

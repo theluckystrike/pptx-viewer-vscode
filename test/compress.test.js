@@ -449,7 +449,7 @@ test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu an
   const tools = createExportTools({ vscode: f.vscode, provider: { active: null, entries: new Set() }, pro, readDeck: () => null, compress: async () => { ran++; } });
   await tools.menu();
   assert.deepEqual(f.log.picks[0].items.map((i) => i.id), ['png', 'pdf', 'handouts', 'md', 'mdpics', 'compress', 'zovoProBuyRow']); // ROLLTOP5 0.5.3: buy row last; PPTXPRO 0.5.7: + mdpics; PROVAL2 0.5.10: + handouts
-  assert.equal(f.log.picks[0].items[3].description, 'Pro, 1 free try'); // TRIES1
+  assert.equal(f.log.picks[0].items[3].description, 'PRO \u00b7 1 free try'); // TRIES1; CONV6: PRO mark
   assert.equal(ran, 1);
 });
 

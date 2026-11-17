@@ -81,7 +81,7 @@ test('cycle2a: the license module tags card links _title and _status', () => {
   assert.strictEqual(lic.surfaceOf({ surface: 'toolbar' }), 'toolbar', 'REACH1 tags unchanged');
   assert.strictEqual(lic.surfaceOf(uriOf('file:///a')), 'menu', 'Explorer and editor menus unchanged');
   assert.strictEqual(lic.surfaceOf('statusbar'), 'footer', 'the old footer alias stays');
-  assert.strictEqual(lic.MODULE_VERSION, '2026-11-16.conv3'); // TRIES1: 1 free try per Pro tool
+  assert.strictEqual(lic.MODULE_VERSION, '2026-11-17.conv6'); // TRIES1: 1 free try per Pro tool
 });
 
 test('cycle2a: nothing shows at activation: no item, no pick, no message', () => {
@@ -144,9 +144,10 @@ test('cycle2a: the pick lists each Pro tool with its tries, then Get Zovo Pro', 
   const ui = vscode._ui.find((u) => u.kind === 'pick');
   assert.ok(ui, 'a quick pick after the click');
   const labels = ui.list.filter((x) => x.kind !== -1).map((x) => x.label);
-  assert.deepStrictEqual(labels, [...TOOLS.map((t) => t.title), 'Get Zovo Pro']);
-  assert.strictEqual(ui.list[0].description, '1 free try');
-  if (TOOLS.length > 1) assert.strictEqual(ui.list[1].description, '0 tries left');
+  // CONV6: PRO mark on each tool, $(lock) before a tool whose free try is used
+  assert.deepStrictEqual(labels, [...TOOLS.map((t, i) => `${(counts[i] ?? 1) === 0 ? '$(lock) ' : ''}${t.title}`), 'Get Zovo Pro']);
+  assert.strictEqual(ui.list[0].description, 'PRO \u00b7 1 free try');
+  if (TOOLS.length > 1) assert.strictEqual(ui.list[1].description, 'PRO \u00b7 0 tries left');
   assert.match(ui.list.at(-1).description, /USD 19 once/);
   assert.match(ui.opts.placeHolder, /report\.bin/);
   assert.strictEqual(vscode._log.length, 0, 'Escape runs nothing');

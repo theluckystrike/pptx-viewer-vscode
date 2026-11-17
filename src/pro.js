@@ -127,6 +127,8 @@ function createPro({ vscode, context, license, enabled, onChange }) {
     buyNow,
     label: (f) => (pro() ? '' : left(f) > 0 ? 'Pro, ' + left(f) + ' free ' + (left(f) === 1 ? 'try' : 'tries') : 'Pro'),
     onDidChange: (fn) => lic.onDidChange(fn),
+    // CONV6: the local count of the decks opened with the viewer (the Pro panel's maker note). Never shows anything.
+    noteOpen: (uri) => { try { return typeof lic.noteOpen === 'function' ? lic.noteOpen(uri) : 0; } catch (e) { return 0; } },
     license: lic
   };
 }

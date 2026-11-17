@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.14 (2026-11-18)
+
+- Each Zovo Pro tool now shows a small "PRO" mark where you pick it: in the Pro tools row of the viewer, in the Export (Pro) list and in the status bar Pro tools list. After you use the free try of a tool, a lock mark shows next to it.
+- The Zovo Pro window after the free try has a direct card button: "Pay USD 19 by card". It opens the USD 19 card page. "See details" opens the Zovo Pro page on license.zovo.one, as before. The window still opens only when you click a Pro tool whose free try is used.
+- The window also says: "Free features stay free. USD 19 once funds the Pro tools." It shows how many decks you opened with PPTX Viewer. Only your computer keeps that count. No data goes out.
+- No price change. Free features stay free. Each Pro tool still has 1 free try. Nothing shows when a file opens.
+
 ## 0.5.13 (2026-11-17)
 
 - README: a new "Teams and companies" section. Zovo Pro Team (USD 59 once, a team of 5) is the company licence. Commercial use is allowed, the key works offline, and you can ask for an invoice with your tax ID.
