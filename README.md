@@ -14,6 +14,13 @@ New in 0.5.10, Notes Pages and Handouts (Zovo Pro, 1 free try): save the deck as
 
 ![Notes Pages and Handouts in VS Code: the layout pick over an open deck, and the notes PDF it wrote, with the slide on top and its speaker notes under it](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/proval2-handouts.png)
 
+## Teams and companies
+
+- Zovo Pro Team is the company licence: USD 59 once for a team of 5, one key, the Pro tools in every Zovo extension that has them. [See Zovo Pro Team](https://license.zovo.one/buy/zovo-pro-team?client_reference_id=readme-pptx)
+- Commercial use is allowed.
+- The key is checked on your computer, so it works offline. No account and no subscription.
+- Invoice with your company name and tax ID on request: support@zovo.one.
+
 ## More about it
 
 ![A 197 MB, 42-slide USGS deck open in VS Code. Slide thumbnails on the left; slide 2, "USGS EROS Center", with a panorama and eight photos in the middle; the toolbar with Present, search and Copy: Markdown, PNG, All](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/vscode-pptx-usgs.png)
