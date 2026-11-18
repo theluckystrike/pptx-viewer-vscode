@@ -45,7 +45,7 @@ test('EXEC15: the Pro window (module v2) has 4 buttons, Get Zovo Pro first, and 
   assert.equal(modal.length, 0, 'no Pro window while tries are left');
   assert.equal(await pro.check('pdf'), false);
   assert.equal(modal.length, 1);
-  assert.deepEqual(modal[0].b, ['Pay USD 19 by card', 'See details', 'Get Zovo Pro with GitHub Sponsors', 'Pay with PayPal', 'Enter a key', 'Not now (tell us why)']); // OFFERAPPLY (license 2026-11-14.offer): + Not now
+  assert.deepEqual(modal[0].b, ['Pay with GitHub Sponsors (USD 19 once)', 'Pay USD 19 by card', 'See details', 'Pay with PayPal', 'Enter a key', 'Not now (tell us why)'] /* SPON1 */); // OFFERAPPLY (license 2026-11-14.offer): + Not now
   assert.match(modal[0].msg, /^Export the deck as PDF is part of Zovo Pro\./);
   // PPTXPRO 0.5.7: the list of the other Pro tools now ends with Deck check and Read aloud; 'Decks to Markdown' was 'Decks in a folder to Markdown'.
   // OFFERAPPLY (license 2026-11-14.offer): value line first, the tries of the clicked tool, the other tools with tries used, no count of extensions.

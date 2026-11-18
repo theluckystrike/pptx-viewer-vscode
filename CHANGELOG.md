@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.15 (2026-11-18)
+
+- The Zovo Pro window (it opens only when you click a Pro tool after its free try) has a new first button: "Pay with GitHub Sponsors (USD 19 once)". "Pay USD 19 by card" is second. "See details" is third. The price is the same. Free features stay free. Nothing shows when a file opens.
+
 ## 0.5.14 (2026-11-18)
 
 - Each Zovo Pro tool now shows a small "PRO" mark where you pick it: in the Pro tools row of the viewer, in the Export (Pro) list and in the status bar Pro tools list. After you use the free try of a tool, a lock mark shows next to it.
