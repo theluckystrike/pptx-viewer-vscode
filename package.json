@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer, PowerPoint Viewer",
   "description": "PPTX viewer and PowerPoint viewer, free and offline, no LibreOffice. A PPT viewer and slide viewer for .pptx, .ppsx, .potx and old .ppt decks: present with notes, full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.15",
+  "version": "0.5.16",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -604,6 +604,11 @@
     "configuration": {
       "title": "PPTX Slide Viewer",
       "properties": {
+        "zovo.pptx.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the button \"Try all Pro tools for 7 days\" in the Zovo Pro window. The window opens only when you click a Pro tool after its free try. Set it to off to remove the trial button. A trial that started stays on until its end."
+        },
         "pptxViewer.maxFileSizeMB": {
           "type": "number",
           "default": 300,

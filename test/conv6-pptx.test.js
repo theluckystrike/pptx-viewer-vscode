@@ -33,7 +33,7 @@ function env() {
 }
 
 test('CONV6: the module is 2026-11-17.conv6 and the Pro window names PPTX Viewer with the local count of opened decks', async () => {
-  assert.equal(IDX.MODULE_VERSION, '2026-11-18.spon1');
+  assert.equal(IDX.MODULE_VERSION, '2026-11-19.trial2');
   const e = env();
   const pro = createPro({ vscode: e.vscode, context: e.context });
   await pro.ready;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.16 (2026-11-19)
+
+- New: a 7-day trial of all Pro tools. The Zovo Pro window opens only when you click a Pro tool after its free try. Its first button is now "Try all Pro tools for 7 days, free, no card". The trial starts only when you click that button. No card and no account are necessary.
+- During the trial, every Pro tool works and uses no free try. A status bar item shows the days left while a PPTX Viewer tab is active. The trial ends on its own after 7 days. Then each Pro tool you did not use before has its free try again.
+- The setting `zovo.pptx.trial.enabled` removes the trial button when you set it to off.
+- No price change. Free features stay free. Nothing shows when a file opens.
+
 ## 0.5.15 (2026-11-18)
 
 - The Zovo Pro window (it opens only when you click a Pro tool after its free try) has a new first button: "Pay with GitHub Sponsors (USD 19 once)". "Pay USD 19 by card" is second. "See details" is third. The price is the same. Free features stay free. Nothing shows when a file opens.

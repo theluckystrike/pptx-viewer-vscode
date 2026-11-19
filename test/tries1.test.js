@@ -30,7 +30,7 @@ function fakes({ used, pro = false, onChange } = {}) {
 test('TRIES1: 1 free try per Pro tool, in the product and in the license module', () => {
   assert.equal(TRIAL_USES, 1);
   assert.equal(lic.TRIES_MAX, 1);
-  assert.equal(lic.MODULE_VERSION, '2026-11-18.spon1');
+  assert.equal(lic.MODULE_VERSION, '2026-11-19.trial2');
   assert.equal(reach1.DEFAULT_TRIES, 1);
   const { p } = fakes();
   for (const f of Object.keys(FEATURES)) {
