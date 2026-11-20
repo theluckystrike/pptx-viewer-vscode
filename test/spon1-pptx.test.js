@@ -1,5 +1,5 @@
 'use strict';
-// SPON1 (PPTX 0.5.15, license module 2026-11-19.trial2): "Pay with GitHub Sponsors (USD 19 once)" first in the Pro
+// SPON1 (PPTX 0.5.15, license module 2026-11-20.conv8): "Pay with GitHub Sponsors (USD 19 once)" first in the Pro
 // window (license Worker /gh/ link, tag _panel_pptx from src/license/config.js), "Pay USD 19 by card" second, "See
 // details" third. Nothing shows until a click. No network, no VS Code.
 const test = require('node:test');
@@ -31,8 +31,8 @@ function env() {
   return { vscode, context, modal, picks, opened, store };
 }
 
-test('SPON1 pptx: module 2026-11-19.trial2, config listing pptx, Worker card link', () => {
-  assert.equal(IDX.MODULE_VERSION, '2026-11-19.trial2');
+test('SPON1 pptx: module 2026-11-20.conv8, config listing pptx, Worker card link', () => {
+  assert.equal(IDX.MODULE_VERSION, '2026-11-20.conv8');
   assert.equal(CFG.listing, 'pptx');
   assert.equal(CFG.card_buy_url, 'https://license.zovo.one/buy/zovo-pro');
 });
@@ -48,7 +48,7 @@ test('SPON1 pptx: nothing on open; the Pro window after a click: Sponsors, card,
     await pro.commit('pdf');
     assert.equal(await pro.check('pdf'), false);
     assert.equal(e.modal.length, 1);
-    assert.deepEqual(e.modal[0].b.slice(0, 3), [SPON, 'Pay USD 19 by card', 'See details']);
+    assert.deepEqual(e.modal[0].b.slice(0, 3), ['Pay USD 19 by card', SPON, 'See details'] /* CONV8: card first */);
     assert.ok(!e.modal[0].b.includes('Get Zovo Pro with GitHub Sponsors'));
     assert.equal(e.opened.length, 1);
     assert.match(e.opened[0], /^https:\/\/license\.zovo\.one\/gh\/zovo-pro\?client_reference_id=[0-9a-f-]{36}_panel_pptx(&lang=en)?$/);

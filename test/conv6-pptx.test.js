@@ -33,7 +33,7 @@ function env() {
 }
 
 test('CONV6: the module is 2026-11-17.conv6 and the Pro window names PPTX Viewer with the local count of opened decks', async () => {
-  assert.equal(IDX.MODULE_VERSION, '2026-11-19.trial2');
+  assert.equal(IDX.MODULE_VERSION, '2026-11-20.conv8');
   const e = env();
   const pro = createPro({ vscode: e.vscode, context: e.context });
   await pro.ready;
@@ -45,7 +45,7 @@ test('CONV6: the module is 2026-11-17.conv6 and the Pro window names PPTX Viewer
   assert.equal(e.modal.length, 0, 'no Pro window while the free try is left');
   assert.equal(await pro.check('pdf'), false);
   assert.equal(e.modal.length, 1);
-  assert.deepEqual(e.modal[0].b.slice(1, 3), ['Pay USD 19 by card', 'See details']); // SPON1: GitHub Sponsors first
+  assert.deepEqual([e.modal[0].b[0], e.modal[0].b[2]], ['Pay USD 19 by card', 'See details']); // CONV8: card first, GitHub Sponsors second
   assert.match(e.modal[0].detail, /Free features stay free\. USD 19 once funds the Pro tools\. You opened 2 files with PPTX Viewer\. Only this computer keeps that count\./);
   assert.doesNotMatch(JSON.stringify([...e.store.values()]), /a\.pptx|b\.pptx/, 'no file name is kept for the count');
 });
