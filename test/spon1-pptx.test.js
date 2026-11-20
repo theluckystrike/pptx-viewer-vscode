@@ -1,5 +1,5 @@
 'use strict';
-// SPON1 (PPTX 0.5.15, license module 2026-11-20.conv8): "Pay with GitHub Sponsors (USD 19 once)" first in the Pro
+// SPON1 (PPTX 0.5.15, license module 2026-11-20.conv8b): "Pay with GitHub Sponsors (USD 19 once)" first in the Pro
 // window (license Worker /gh/ link, tag _panel_pptx from src/license/config.js), "Pay USD 19 by card" second, "See
 // details" third. Nothing shows until a click. No network, no VS Code.
 const test = require('node:test');
@@ -31,8 +31,8 @@ function env() {
   return { vscode, context, modal, picks, opened, store };
 }
 
-test('SPON1 pptx: module 2026-11-20.conv8, config listing pptx, Worker card link', () => {
-  assert.equal(IDX.MODULE_VERSION, '2026-11-20.conv8');
+test('SPON1 pptx: module 2026-11-20.conv8b, config listing pptx, Worker card link', () => {
+  assert.equal(IDX.MODULE_VERSION, '2026-11-20.conv8b');
   assert.equal(CFG.listing, 'pptx');
   assert.equal(CFG.card_buy_url, 'https://license.zovo.one/buy/zovo-pro');
 });
