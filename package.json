@@ -179,7 +179,7 @@
       },
       {
         "command": "pptxViewer.exportMenu",
-        "title": "Export (Pro)...",
+        "title": "Export (Pro, 1 free try each)...",
         "category": "PPTX Viewer Pro"
       },
       {
@@ -204,7 +204,7 @@
       },
       {
         "command": "pptxViewer.decksToMarkdown",
-        "title": "Convert Decks to Markdown (Pro)...",
+        "title": "Convert Decks to Markdown (Pro, 1 free try)...",
         "category": "PPTX Viewer Pro"
       },
       {

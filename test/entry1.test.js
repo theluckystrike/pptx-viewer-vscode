@@ -40,12 +40,12 @@ test('ENTRY1 menu: the free "Open with PPTX Slide Viewer" stays first, then the 
   assert.deepEqual(orders, [...orders].sort((a, b) => a - b));
 });
 
-test('ENTRY1 menu: exact titles, each ending in "(Pro)..."', () => {
+test('ENTRY1 menu: exact titles, each ending in "(Pro, 1 free try)"', () => {
   assert.equal(cmd('pptxViewer.exportSlidesPng').title, 'Export Slides as PNG (Pro, 1 free try)');
   assert.equal(cmd('pptxViewer.exportPdf').title, 'Export Deck as PDF (Pro, 1 free try)');
-  assert.equal(cmd('pptxViewer.decksToMarkdown').title, 'Convert Decks to Markdown (Pro)...');
+  assert.equal(cmd('pptxViewer.decksToMarkdown').title, 'Convert Decks to Markdown (Pro, 1 free try)...');
   assert.equal(cmd('pptxViewer.compressDeck').title, 'Compress Deck (Pro, 1 free try)');
-  for (const m of explorer.slice(1)) assert.match(cmd(m.command).title, /\(Pro\)\.\.\.$|\(Pro, 1 free try\)$|^Zovo Pro: /, m.command); // REACH2
+  for (const m of explorer.slice(1)) assert.match(cmd(m.command).title, /\(Pro, 1 free try\)(\.\.\.)?$|^Zovo Pro: /, m.command); // REACH2
   assert.doesNotMatch(cmd('pptxViewer.openWith').title, /Pro/);
 });
 
@@ -74,7 +74,7 @@ test('ENTRY1 menu: PNG and PDF show on the decks the viewer draws, Markdown on f
 test('ENTRY1 palette: every Pro tool is in category "PPTX Viewer Pro", findable without an open deck; Zovo Pro stays', () => {
   for (const id of PRO_TOOLS) {
     assert.equal(cmd(id).category, 'PPTX Viewer Pro', id);
-    assert.match(cmd(id).title, /\(Pro(, 1 free try)?\)/, id); // REACH2
+    assert.match(cmd(id).title, /\(Pro, 1 free try( each)?\)/, id); // REACH2: no bare (Pro) title left
     assert.equal(palette.find((m) => m.command === id).when, 'config.pptxViewer.showProFeatures', id);
   }
   assert.deepEqual(pkg.contributes.commands.filter((c) => c.category === 'Zovo Pro').map((c) => c.command),

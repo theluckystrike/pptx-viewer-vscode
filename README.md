@@ -141,12 +141,12 @@ The extension reads the text of the deck first and skips images and video while 
 
 The small "Pro tools" row under the toolbar lists these tools with the free try each has left; click one to run it on the open deck, or × to hide the row until VS Code restarts.
 
-Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro)..." from the Command Palette or the `...` menu of the deck tab. You can also right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Export Slides as PNG" or "Zovo Pro: Export Deck as PDF". The deck opens in the viewer, because the viewer draws the slide pictures, and the export runs there. With several decks selected, each one is exported in turn.
+Click Export in the toolbar, or run "PPTX Viewer Pro: Export (Pro, 1 free try each)..." from the Command Palette or the `...` menu of the deck tab. You can also right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Export Slides as PNG" or "Zovo Pro: Export Deck as PDF". The deck opens in the viewer, because the viewer draws the slide pictures, and the export runs there. With several decks selected, each one is exported in turn.
 
 - Export all slides as PNG: every slide as a picture about 1920 pixels wide, in a folder you pick, named `deck-slide-01.png` and so on so they sort in slide order. It asks before it replaces a file.
 - Export the deck as PDF: one PDF page per slide, at the slide size, for someone who has no PowerPoint. The pages are pictures of the slides, so the text in the PDF can't be selected or searched.
 - Notes pages and handouts as PDF: see [below](#notes-pages-and-handouts-zovo-pro).
-- Convert decks in a folder to Markdown: every `.pptx`, `.ppsx`, `.potx`, `.pptm` and `.ppt` deck in a folder and its subfolders, with titles, bullet levels, tables and speaker notes. One `.md` file next to each deck, or one file for all of them. Right-click a folder in the Explorer and pick "Convert Decks to Markdown (Pro)...". Decks it can't read are listed, and the rest are still converted.
+- Convert decks in a folder to Markdown: every `.pptx`, `.ppsx`, `.potx`, `.pptm` and `.ppt` deck in a folder and its subfolders, with titles, bullet levels, tables and speaker notes. One `.md` file next to each deck, or one file for all of them. Right-click a folder in the Explorer and pick "Convert Decks to Markdown (Pro, 1 free try)...". Decks it can't read are listed, and the rest are still converted.
 
 The pictures are drawn by the same code that shows the slides, on your computer. No LibreOffice, no PowerPoint, no upload.
 
