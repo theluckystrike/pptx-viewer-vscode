@@ -177,6 +177,7 @@ class PptxEditorProvider {
       } else if (m.type === 'present') {
         if (this.presenter) this.presenter.onPresent(entry, m.on);
         await this.present(entry, m.on);
+        if (m.on === false) this.also(entry.uri, 'presenter'); // REACH2: after the free full-screen show ended
       } else if (m.type === 'loadAnyway') {
         entry.forceLoad = true;
         load();
@@ -195,6 +196,7 @@ class PptxEditorProvider {
         await this.savePng(entry, m.slide, m.data);
       } else if (m.type === 'pngDone') {
         vscode.window.setStatusBarMessage(`$(file-media) Slide ${m.slide} copied as a picture`, 3000);
+        this.also(entry.uri, 'images'); // REACH2: after the free Copy Slide as PNG
       } else if (m.type === 'pngFailed') {
         vscode.window.showWarningMessage('PPTX Viewer: ' + m.message);
       } else if (m.type === 'exportMenu') {
@@ -242,17 +244,24 @@ class PptxEditorProvider {
     });
   }
 
+  /** REACH2: one quiet "Also: <Pro tool> (1 free try)" link in the viewer's row after a free action ended. */
+  also(uri, id) {
+    try { if (this.reach && uri) this.reach.also(uri, id); } catch (e) { /* optional */ }
+  }
+
   async copySlide(entry, n) {
     if (!entry || !entry.deck) return;
     const slide = entry.deck.slides[(n || entry.slide) - 1];
     if (!slide) return;
     await vscode.env.clipboard.writeText(slideToMarkdown(slide));
+    this.also(entry.uri, 'markdownBatch'); // REACH2: after the free copy
     vscode.window.setStatusBarMessage(`$(markdown) Slide ${slide.index} copied as Markdown`, 3000);
   }
 
   async copyDeck(entry) {
     if (!entry || !entry.deck) return;
     await vscode.env.clipboard.writeText(deckToMarkdown(entry.deck, path.posix.basename(entry.uri.path)));
+    this.also(entry.uri, 'markdownBatch'); // REACH2: after the free copy
     vscode.window.setStatusBarMessage(`$(markdown) ${entry.deck.slides.length} slides copied as Markdown`, 3000);
   }
 
@@ -263,6 +272,7 @@ class PptxEditorProvider {
     const target = await vscode.window.showSaveDialog({ defaultUri, filters: { 'PNG image': ['png'] }, saveLabel: 'Save Slide' });
     if (!target) return;
     await vscode.workspace.fs.writeFile(target, data);
+    this.also(entry.uri, 'images'); // REACH2: after the free Save Slide as PNG
     vscode.window.setStatusBarMessage(`$(file-media) Slide ${n} saved as ${path.posix.basename(target.path)}`, 4000);
   }
 
@@ -279,7 +289,7 @@ class PptxEditorProvider {
 }
 
 function activate(context) {
-  rating = createRatingPrompt({ vscode, context, extensionId: 'zovo.pptx-slide-viewer', section: 'pptxViewer', name: 'PPTX Viewer' });
+  rating = createRatingPrompt({ vscode, context, extensionId: 'zovo.pptx-slide-viewer', section: 'pptxViewer', name: 'PPTX Viewer', policy: 'reach2' }); // REACH2: once, 3 good files on 2 days, never after a Pro panel
   registerSupport({ vscode, context, prefix: 'pptxViewer', selfId: 'zovo.pptx-slide-viewer' });
   const provider = new PptxEditorProvider(context);
   // Zovo Pro (src/pro.js): all slides as PNG, the deck as PDF, notes pages and handouts as PDF (PROVAL2), decks in a folder to Markdown, Compress Deck, Compare Two Decks,

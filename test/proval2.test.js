@@ -442,7 +442,7 @@ test('PROVAL2 wiring: feature, palette command, Explorer entry, Pro tools row, P
   assert.match(FEATURES.handouts.detail, /speaker notes/);
   assert.ok(PRO_TOOLS.includes('Notes pages and handouts'));
   const cmd = (id) => pkg.contributes.commands.find((c) => c.command === id);
-  assert.deepEqual(cmd('pptxViewer.exportHandouts'), { command: 'pptxViewer.exportHandouts', title: 'Export Notes Pages and Handouts (PDF) (Pro)...', category: 'PPTX Viewer Pro' });
+  assert.deepEqual(cmd('pptxViewer.exportHandouts'), { command: 'pptxViewer.exportHandouts', title: 'Notes Pages and Handouts (Pro, 1 free try)', category: 'PPTX Viewer Pro' });
   assert.equal(cmd('pptxViewer.zovoPro.handouts').title, 'Zovo Pro: Notes Pages and Handouts');
   const pal = pkg.contributes.menus.commandPalette;
   assert.equal(pal.find((m) => m.command === 'pptxViewer.exportHandouts').when, 'config.pptxViewer.showProFeatures');

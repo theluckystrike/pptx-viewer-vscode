@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.18 (2026-11-21)
+
+- New: one quiet link in the Pro tools row right after a free action. After "Copy Slide as PNG Picture" or "Save Slide as PNG" it shows "Also: Export Slides as PNG (1 free try)". After "Copy Slide Text as Markdown" or "Copy All Slides as Markdown" it shows "Also: Deck to Markdown with Pictures (1 free try)". After a full-screen show ends it shows "Also: Presenter View (1 free try)". The link is a line in the row, never a popup. Nothing shows when a file opens.
+- Changed: the Command Palette names each Pro tool once, as "<tool> (Pro, 1 free try)". The first click uses the free try. Later clicks open the Zovo Pro window (7-day trial first, then the card, then GitHub Sponsors).
+- Changed: the Zovo Pro window and the README say "Pay once. Key works offline, no account. 14-day refund." The seller is Zovo.
+- Changed: the rating question shows one time only, after 3 files opened on 2 different days. It never shows after the Zovo Pro window.
+- No price change. Free features stay free.
+
 ## 0.5.17 (2026-11-20)
 
 - Changed: after you click "Pay USD 19 by card", the Zovo Pro window no longer shows the GitHub Sponsors button. This stops a second payment for the same key. The order stays: the 7-day trial first (until you start it), then the card, then GitHub Sponsors.

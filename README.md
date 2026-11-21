@@ -10,6 +10,10 @@ Open PowerPoint decks in VS Code (.pptx, .ppsx, .potx and old .ppt) with slide t
 
 Zovo Pro is USD 19 once and turns on the Pro tools in every Zovo extension on your computer. Here it adds Notes Pages and Handouts (PDF), Presenter View, Export all slides as PNG, Export the deck as PDF, Compare Two Decks, Compress Deck, Decks to Markdown (a folder, or one deck with its pictures), Deck Check and Read Aloud, with 1 free try each ([what is free and what is Pro](#export-slides-and-decks-zovo-pro)).
 
+Pay once. Key works offline, no account. 14-day refund. Seller: Zovo.
+
+Each Pro tool is where you work: the Pro tools row of the viewer, the Explorer right-click menu ("Zovo Pro: <tool>") and the Command Palette ("<tool> (Pro, 1 free try)"). After some free actions, the row shows one quiet link to the Pro tool that goes with it. After "Copy Slide as PNG Picture" or "Save Slide as PNG" it shows "Also: Export Slides as PNG (1 free try)". After a Markdown copy it shows "Also: Deck to Markdown with Pictures (1 free try)". After a full-screen show ends it shows "Also: Presenter View (1 free try)". The first click uses the free try. Later clicks open the Zovo Pro window.
+
 New in 0.5.10, Notes Pages and Handouts (Zovo Pro, 1 free try): save the deck as one PDF to print or send, with each slide and its speaker notes as text you can search and copy, or 2, 3 (with lines for writing) or 6 slides per page ([how it works](#notes-pages-and-handouts-zovo-pro)). Also new: Presenter View (Zovo Pro, 1 free try), a second panel with the next slide, large notes and a timer that follows Present ([more](#presenter-view-zovo-pro)).
 
 ![Notes Pages and Handouts in VS Code: the layout pick over an open deck, and the notes PDF it wrote, with the slide on top and its speaker notes under it](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/proval2-handouts.png)
@@ -127,7 +131,7 @@ Video, audio, ink, embedded objects and SmartArt saved without that copy are not
 | `pptxViewer.readAloudVoice` | empty | Read Aloud (Zovo Pro): the voice name, or part of it, such as `Samantha` or `Microsoft Zira`. Empty uses the system's default voice |
 | `pptxViewer.readAloudRate` | `1` | Read Aloud (Zovo Pro): speed from `0.5` to `2` |
 | `pptxViewer.handoutPaper` | `auto` | Notes Pages and Handouts (Zovo Pro): paper size, `a4` or `letter`. `auto` is Letter when VS Code is in English (US), else A4 |
-| `pptxViewer.askForRating` | `true` | Ask for a rating after 2 files opened without an error in 2 sessions at least 4 hours apart. "Rate it" opens the Marketplace review page in VS Code and the Open VSX one in Cursor, Windsurf and VSCodium. "Later" asks one more time after 7 days, "No thanks" never again. It never asks after an error. Turn it off with `false`. |
+| `pptxViewer.askForRating` | `true` | Ask for a rating one time, after 3 files opened without an error on 2 different days. It never asks after an error or after the Zovo Pro window. "Rate it" opens the review page (the Marketplace in VS Code, Open VSX in Cursor, Windsurf and VSCodium). Nothing is sent anywhere. Turn it off with `false`. |
 
 ## Large decks
 
@@ -148,7 +152,7 @@ The pictures are drawn by the same code that shows the slides, on your computer.
 
 ### Notes Pages and Handouts (Zovo Pro)
 
-Run "PPTX Viewer Pro: Export Notes Pages and Handouts (PDF) (Pro)...", pick "Notes pages and handouts as PDF" in the Export menu or the Pro tools row, or right-click a deck in the Explorer and pick "Zovo Pro: Notes Pages and Handouts". Pick a layout:
+Run "PPTX Viewer Pro: Notes Pages and Handouts (Pro, 1 free try)", pick "Notes pages and handouts as PDF" in the Export menu or the Pro tools row, or right-click a deck in the Explorer and pick "Zovo Pro: Notes Pages and Handouts". Pick a layout:
 
 - Notes pages: one slide per page with its speaker notes under it. Long notes go on to the next page, marked "Slide N notes, continued".
 - Handouts: 2 slides per page, 3 slides per page with lines for writing next to each slide, or 6 slides per page.
@@ -161,7 +165,7 @@ The speaker notes are real text in the PDF, so you can search, select and copy t
 
 ![Presenter View in VS Code: the deck on the left, and beside it the presenter panel with slide 2 of 5, the timer, the next slide and the speaker notes in large text](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/proval2-presenter.png)
 
-The free Present mode shows one slide on black. For a talk, run "PPTX Viewer Pro: Present with Presenter View: Next Slide, Notes, Timer (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Presenter View". A second panel opens beside the deck with:
+The free Present mode shows one slide on black. For a talk, run "PPTX Viewer Pro: Presenter View (Pro, 1 free try)", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Presenter View". A second panel opens beside the deck with:
 
 - the current slide and the next one,
 - the speaker notes in large text (A- and A+ change the size),
@@ -174,19 +178,19 @@ When you close it, a message gives the total time and has "Copy as Markdown" and
 
 ### Compare Two Decks (Zovo Pro)
 
-Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Compare Two Decks", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Pick the other deck, or the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. With two decks selected in the Explorer, the older file is the "before" deck and no picker shows.
+Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer and pick "Zovo Pro: Compare Two Decks", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro, 1 free try)". Pick the other deck, or the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. With two decks selected in the Explorer, the older file is the "before" deck and no picker shows.
 
 The slides are lined up by title and text, so inserted, deleted and moved slides are found. For each slide that stays, the report lists changed titles, body text word by word (deleted words struck through), speaker notes, tables, swapped pictures and layout changes. "Open slide N" jumps to that slide in the viewer. Save the report as HTML, or the change list as CSV or Markdown. A free try is used only when the report shows.
 
 ### Compress Deck (Zovo Pro)
 
-Run "PPTX Viewer Pro: Compress Deck: Shrink Pictures (Pro)...", pick it in the Export menu, or right-click a `.pptx` file in the Explorer and pick "Zovo Pro: Compress Deck". Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
+Run "PPTX Viewer Pro: Compress Deck (Pro, 1 free try)", pick it in the Export menu, or right-click a `.pptx` file in the Explorer and pick "Zovo Pro: Compress Deck". Pick a size: Screen (150 ppi, the default), Email (96 ppi) or Print (220 ppi). Photos that are larger than the place they fill on the slide are made smaller and saved as JPEG at quality 82. Pictures with transparency stay PNG. Media files that no slide uses are removed, and a file stored twice is kept once.
 
 It writes a new file, `deck (compressed).pptx`, next to the deck. The original is never changed. The message says how much smaller the copy is, and "Show Details" lists every picture with its size before and after. EMF, WMF, SVG, GIF, video and audio are kept as they are.
 
 ### Deck Check (Zovo Pro)
 
-Before you email a deck to a client or present it on another computer, run "PPTX Viewer Pro: Deck Check: Fonts, Comments, Alt Text, Links (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck in the Explorer and pick "Zovo Pro: Deck Check". A report opens in a tab next to the deck, in three groups: Fix before you send, Check, and Good to know. It checks:
+Before you email a deck to a client or present it on another computer, run "PPTX Viewer Pro: Deck Check (Pro, 1 free try)", pick it in the Export menu or the Pro tools row, or right-click a deck in the Explorer and pick "Zovo Pro: Deck Check". A report opens in a tab next to the deck, in three groups: Fix before you send, Check, and Good to know. It checks:
 
 - Fonts: every font the deck uses (theme fonts and fonts set on text, charts and SmartArt), on which slides, and whether it is embedded, installed on this computer and part of Office. A font that is not installed here is shown in another font by PowerPoint and by this viewer. A font that is not embedded and not part of Office is replaced on a computer that does not have it.
 - Leftovers: reviewer comments, placeholder text such as "Lorem ipsum", "TODO", "TBD" or "[Insert ...]", empty placeholders and hidden slides.
@@ -199,13 +203,13 @@ Each row has buttons that open the slide in the viewer. Save the report as HTML,
 
 ### Deck to Markdown with Pictures (Zovo Pro)
 
-Copy as Markdown (free) gives the text. To keep the pictures too, run "PPTX Viewer Pro: Convert Deck to Markdown with Pictures (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Deck to Markdown with Pictures". Choose where to save the `.md` file. The pictures go in a folder next to it, `<name>_images`, and each slide's pictures are linked under its heading with their alt text. A picture used on several slides is saved once. Pick "Text, pictures and a picture of each slide" to also save each slide as a PNG, linked first under its heading.
+Copy as Markdown (free) gives the text. To keep the pictures too, run "PPTX Viewer Pro: Deck to Markdown with Pictures (Pro, 1 free try)", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Deck to Markdown with Pictures". Choose where to save the `.md` file. The pictures go in a folder next to it, `<name>_images`, and each slide's pictures are linked under its heading with their alt text. A picture used on several slides is saved once. Pick "Text, pictures and a picture of each slide" to also save each slide as a PNG, linked first under its heading.
 
 The text is the same as Copy All as Markdown: titles, bullet levels, tables and speaker notes. If the `_images` folder already has files, a new folder (`<name>_images 2`) is used, so nothing is overwritten. Video, audio and EMF or WMF pictures are named in the Markdown but not copied. It uses the free try of "Decks to Markdown".
 
 ### Read Aloud (Zovo Pro)
 
-Run "PPTX Viewer Pro: Read Slides and Notes Aloud (Pro)...", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Read Aloud". Choose the slides and speaker notes, the slides only (to proofread by ear), or the speaker notes only (to rehearse a talk). Reading starts at the slide you are on, and the viewer moves to each slide as it is read. A small bar at the bottom right has Pause, Resume and Stop; Esc stops too.
+Run "PPTX Viewer Pro: Read Aloud (Pro, 1 free try)", pick it in the Export menu or the Pro tools row, or right-click a deck and pick "Zovo Pro: Read Aloud". Choose the slides and speaker notes, the slides only (to proofread by ear), or the speaker notes only (to rehearse a talk). Reading starts at the slide you are on, and the viewer moves to each slide as it is read. A small bar at the bottom right has Pause, Resume and Stop; Esc stops too.
 
 It uses the voices of your computer, so nothing is uploaded. Pick a voice by name with `pptxViewer.readAloudVoice` and the speed with `pptxViewer.readAloudRate`. A free try is used when a voice starts speaking. If your computer has no voice, it says so and no try is used.
 

@@ -262,7 +262,7 @@ test('PROVAL2 presenter wiring: feature, palette, Explorer, row, Pro info tab, E
   assert.equal(FEATURES.presenter.title, 'Presenter view');
   assert.ok(PRO_TOOLS.includes('Presenter view'));
   const cmd = (id) => pkg.contributes.commands.find((c) => c.command === id);
-  assert.deepEqual(cmd('pptxViewer.presenterView'), { command: 'pptxViewer.presenterView', title: 'Present with Presenter View: Next Slide, Notes, Timer (Pro)...', category: 'PPTX Viewer Pro' });
+  assert.deepEqual(cmd('pptxViewer.presenterView'), { command: 'pptxViewer.presenterView', title: 'Presenter View (Pro, 1 free try)', category: 'PPTX Viewer Pro' });
   assert.equal(cmd('pptxViewer.zovoPro.presenter').title, 'Zovo Pro: Presenter View');
   const pal = pkg.contributes.menus.commandPalette;
   assert.equal(pal.find((m) => m.command === 'pptxViewer.presenterView').when, 'config.pptxViewer.showProFeatures');

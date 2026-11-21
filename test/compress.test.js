@@ -435,7 +435,7 @@ test('Compress Deck: a deck that is not open is opened in the viewer for its pic
 test('Compress Deck: in the Export (Pro) menu, the palette, the Explorer menu and the Pro panel list', async () => {
   const pkg = require('../package.json');
   const cmd = pkg.contributes.commands.find((c) => c.command === 'pptxViewer.compressDeck');
-  assert.deepEqual(cmd, { command: 'pptxViewer.compressDeck', title: 'Compress Deck: Shrink Pictures (Pro)...', category: 'PPTX Viewer Pro' }); // ROLLTOP5 0.5.3: category
+  assert.deepEqual(cmd, { command: 'pptxViewer.compressDeck', title: 'Compress Deck (Pro, 1 free try)', category: 'PPTX Viewer Pro' }); // ROLLTOP5 0.5.3: category
   assert.equal(pkg.contributes.menus.commandPalette.find((m) => m.command === 'pptxViewer.compressDeck').when, 'config.pptxViewer.showProFeatures');
   assert.match(pkg.contributes.menus['explorer/context'].find((m) => m.command === 'pptxViewer.zovoPro.compress').when, /pptx\|pptm\|ppsx\|potx.*config\.pptxViewer\.showProFeatures/);
   const { PRO_TOOLS } = require('../src/pro');

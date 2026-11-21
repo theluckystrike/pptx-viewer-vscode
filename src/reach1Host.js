@@ -29,7 +29,7 @@ const reach1 = require('./license/reach1');
 
 let current = null; // the surface of the tool run in progress: 'ctx', 'toolbar', 'title' or 'status'
 // Surfaces a click inside the editor can carry (CYCLE2A adds the title bar menu and the status bar item).
-const VIEW_SURFACES = ['toolbar', 'title', 'status'];
+const VIEW_SURFACES = ['toolbar', 'title', 'status', 'also']; // REACH2: 'also' = the "Also:" link after a free action
 
 /** The surface of the Pro tool run in progress ('ctx', 'toolbar') or null. */
 function currentSurface() { return current; }
@@ -52,6 +52,8 @@ const CSS = `.zovo-reach1-slot{display:block}
 .zovo-reach1 a:hover,.zovo-reach1 a:focus-visible{background:var(--vscode-toolbar-hoverBackground,rgba(128,128,128,.2));outline:none}
 .zovo-reach1 small{font-size:10px;color:var(--vscode-descriptionForeground)}
 .zovo-reach1 a.zovo-reach1-buy{border-style:dashed}
+.zovo-reach2-also{flex-basis:100%;padding:1px 0}
+.zovo-reach2-also a{border:0;padding:0;text-decoration:underline}
 .zovo-reach1 a.zovo-reach1-close{margin-left:auto;border:0;color:var(--vscode-descriptionForeground);font-size:13px;line-height:1}`;
 
 // Runs inside the webview (inline, with the page nonce): close for the session, live tries labels from the host.
@@ -105,6 +107,25 @@ function createReach1({ vscode, context, prefix, tools, triesLeft, isPro, enable
   try { used.base(); } catch (e) { /* the line is optional */ }
   let runUri = null;
   let lastUri = null;
+  // REACH2: one quiet "Also: <tool> (1 free try)" link in the row, right after a related free action ended
+  // (also(uri, toolId)). Never on open: only a finished free action sets it. A tool run clears it.
+  let alsoNote = null;
+  function also(uri, id) {
+    const t = list.find((x) => x.id === id);
+    if (!t) return false;
+    alsoNote = { id, uri: uri ? String(uri) : '' };
+    refresh();
+    return true;
+  }
+  function alsoHtml(uri) {
+    if (!alsoNote) return '';
+    if (alsoNote.uri && uri && String(uri) !== alsoNote.uri) return '';
+    const t = list.find((x) => x.id === alsoNote.id);
+    if (!t) return '';
+    const args = encodeURIComponent(JSON.stringify([{ surface: 'also', uri: alsoNote.uri || (uri ? String(uri) : undefined) }])).replace(/'/g, '%27');
+    const text = reach1.alsoText(t.title, triesOf(t)).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    return `<div class="zovo-reach2-also"><a href="command:${commandOf(t)}?${args}" title="Runs ${t.title.replace(/"/g, '&quot;')} on this file">${text}</a></div>`;
+  }
   function noteTry(uri) {
     try { used.check(uri || runUri || activeUri() || lastUri); } catch (e) { /* never stop a tool because of the line */ }
   }
@@ -125,7 +146,7 @@ function createReach1({ vscode, context, prefix, tools, triesLeft, isPro, enable
       .replace('<button class="zovo-reach1-close" type="button"', `<a class="zovo-reach1-close" role="button" href="command:${hideCommand}" title="Hide the Pro tools row until VS Code restarts"`)
       .replace(/<\/button><\/nav>$/, '</a></nav>');
     // CONV3: the result line after a free try, as the row's last line
-    const line = used.note ? reach1.renderUsedLine(used.note, prefix) : '';
+    const line = (used.note ? reach1.renderUsedLine(used.note, prefix) : '') + alsoHtml(uri); // REACH2: + the Also link
     return line ? row.replace(/<\/nav>$/, `${line}</nav>`) : row;
   }
 
@@ -165,6 +186,10 @@ function createReach1({ vscode, context, prefix, tools, triesLeft, isPro, enable
       surface = 'ctx';
       uri = arg;
       uris = Array.isArray(all) && all.length ? all : [arg];
+    } else if (arg && typeof arg === 'object' && typeof arg.webview === 'string') {
+      surface = 'ctx'; // REACH2: a right-click in the viewer (webview/context): the active viewer's file
+      uri = activeUri() || lastUri || undefined;
+      uris = uri ? [uri] : undefined;
     } else if (arg && typeof arg === 'object' && VIEW_SURFACES.includes(arg.surface)) {
       surface = arg.surface;
       if (typeof arg.uri === 'string') { try { uri = vscode.Uri.parse(arg.uri, true); } catch (e) { uri = undefined; } }
@@ -173,6 +198,7 @@ function createReach1({ vscode, context, prefix, tools, triesLeft, isPro, enable
     const prev = current;
     current = surface === 'palette' ? null : surface;
     const prevUri = runUri;
+    alsoNote = null; // REACH2: the Also link goes when a tool runs
     runUri = uri || null; // CONV3: the file of this run names the try
     try { used.base(); } catch (e) { /* optional */ }
     try {
@@ -291,7 +317,7 @@ function createReach1({ vscode, context, prefix, tools, triesLeft, isPro, enable
   /** Command ids a viewer's webview needs in enableCommandUris. */
   function commandUris() { return [...rowTools.map((t) => t.command), hideCommand, `${prefix}.getPro`]; }
 
-  return { rowHtml, slot, refresh, register, entries, pickTool, activeUri, commandUris, run, tools: rowTools, hideCommand, titleCommand, statusCommand, entryKey, get statusItem() { return item; }, get closed() { return closed; }, get usedNote() { return used.note; } };
+  return { rowHtml, slot, refresh, register, entries, pickTool, activeUri, commandUris, run, also, get alsoNote() { return alsoNote; }, tools: rowTools, hideCommand, titleCommand, statusCommand, entryKey, get statusItem() { return item; }, get closed() { return closed; }, get usedNote() { return used.note; } };
 }
 
 module.exports = { createReach1, currentSurface, withSurface, script, style, CSS, MODULE: reach1 };

@@ -2,7 +2,7 @@
   "name": "pptx-slide-viewer",
   "displayName": "PPTX Viewer, PowerPoint Viewer",
   "description": "PPTX viewer and PowerPoint viewer, free and offline, no LibreOffice. A PPT viewer and slide viewer for .pptx, .ppsx, .potx and old .ppt decks: present with notes, full screen, thumbnails, search, copy a slide as PNG or Markdown. Reloads when a script or AI agent saves the deck.",
-  "version": "0.5.17",
+  "version": "0.5.18",
   "publisher": "zovo",
   "license": "MIT",
   "icon": "icon.png",
@@ -184,22 +184,22 @@
       },
       {
         "command": "pptxViewer.exportSlidesPng",
-        "title": "Export Slides as PNG (Pro)...",
+        "title": "Export Slides as PNG (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.exportPdf",
-        "title": "Export Deck as PDF (Pro)...",
+        "title": "Export Deck as PDF (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.exportHandouts",
-        "title": "Export Notes Pages and Handouts (PDF) (Pro)...",
+        "title": "Notes Pages and Handouts (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.presenterView",
-        "title": "Present with Presenter View: Next Slide, Notes, Timer (Pro)...",
+        "title": "Presenter View (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
@@ -209,22 +209,22 @@
       },
       {
         "command": "pptxViewer.compressDeck",
-        "title": "Compress Deck: Shrink Pictures (Pro)...",
+        "title": "Compress Deck (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.compareDecks",
-        "title": "Compare Two Decks (Pro)...",
+        "title": "Compare Two Decks (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.deckCheck",
-        "title": "Deck Check: Fonts, Comments, Alt Text, Links (Pro)...",
+        "title": "Deck Check (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
         "command": "pptxViewer.readAloud",
-        "title": "Read Slides and Notes Aloud (Pro)...",
+        "title": "Read Aloud (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
@@ -234,7 +234,7 @@
       },
       {
         "command": "pptxViewer.deckToMarkdownPictures",
-        "title": "Convert Deck to Markdown with Pictures (Pro)...",
+        "title": "Deck to Markdown with Pictures (Pro, 1 free try)",
         "category": "PPTX Viewer Pro"
       },
       {
@@ -654,7 +654,7 @@
         "pptxViewer.askForRating": {
           "type": "boolean",
           "default": true,
-          "description": "Ask for a rating after 2 files opened without an error in 2 sessions at least 4 hours apart. \"Rate it\" opens the Marketplace review page in VS Code and the Open VSX one in Cursor, Windsurf and VSCodium. \"Later\" asks one more time after 7 days, \"No thanks\" never asks again. It never asks after an error or more than 2 times. Nothing is sent anywhere."
+          "description": "Ask for a rating one time, after 3 files opened without an error on 2 different days. It never asks after an error or after the Zovo Pro window. \"Rate it\" opens the review page (the Marketplace in VS Code, Open VSX in Cursor, Windsurf and VSCodium). Nothing is sent anywhere."
         },
         "pptxViewer.showSupportLinks": {
           "type": "boolean",

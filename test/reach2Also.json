@@ -1,0 +1,7 @@
+{
+  "async copySlide(": "markdownBatch",
+  "async copyDeck(": "markdownBatch",
+  "async savePng(": "images",
+  "m.type === 'pngDone'": "images",
+  "m.type === 'present'": "presenter"
+}

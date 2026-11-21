@@ -321,7 +321,7 @@ test('Git: a real temp repo. Tracked and changed -> HEAD offered and compared; u
 test('package.json and webview: the Explorer entry, the palette title, the goto message', () => {
   const pkg = require('../package.json');
   const c = pkg.contributes.commands.find((x) => x.command === 'pptxViewer.compareDecks');
-  assert.deepEqual([c.title, c.category], ['Compare Two Decks (Pro)...', 'PPTX Viewer Pro']);
+  assert.deepEqual([c.title, c.category], ['Compare Two Decks (Pro, 1 free try)', 'PPTX Viewer Pro']);
   const m = pkg.contributes.menus['explorer/context'];
   // PPTXPRO 0.5.7: Deck Check and Read Aloud now follow it, so the entry is found by command, not taken as the last one.
   const ce = m.find((x) => x.command === 'pptxViewer.zovoPro.compare'); // REACH1: "Zovo Pro: Compare Two Decks"

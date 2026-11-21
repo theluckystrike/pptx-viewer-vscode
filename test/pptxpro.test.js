@@ -397,8 +397,8 @@ test('package.json, Pro list and webview: both tools have a palette command, an 
   const pkg = require('../package.json');
   const cmd = (id) => pkg.contributes.commands.find((c) => c.command === id);
   assert.equal(cmd('pptxViewer.deckCheck').category, 'PPTX Viewer Pro');
-  assert.match(cmd('pptxViewer.deckCheck').title, /\(Pro\)\.\.\.$/);
-  assert.match(cmd('pptxViewer.readAloud').title, /\(Pro\)\.\.\.$/);
+  assert.match(cmd('pptxViewer.deckCheck').title, /\(Pro, 1 free try\)$/); // REACH2
+  assert.match(cmd('pptxViewer.readAloud').title, /\(Pro, 1 free try\)$/); // REACH2
   assert.equal(cmd('pptxViewer.zovoPro.check').title, 'Zovo Pro: Deck Check');
   assert.equal(cmd('pptxViewer.zovoPro.readAloud').title, 'Zovo Pro: Read Aloud');
   const pal = pkg.contributes.menus.commandPalette;

@@ -32,7 +32,7 @@ function env() {
 }
 
 test('SPON1 pptx: module 2026-11-20.conv8b, config listing pptx, Worker card link', () => {
-  assert.equal(IDX.MODULE_VERSION, '2026-11-20.conv8b');
+  assert.equal(IDX.MODULE_VERSION, '2026-11-21.reach2');
   assert.equal(CFG.listing, 'pptx');
   assert.equal(CFG.card_buy_url, 'https://license.zovo.one/buy/zovo-pro');
 });
