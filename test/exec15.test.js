@@ -11,7 +11,7 @@ test('EXEC15: the 5 Zovo Pro commands share the "Zovo Pro" category, with the sa
   assert.deepEqual(zovo.map((c) => [c.command, c.title]), [
     ['pptxViewer.getPro', 'Get Zovo Pro (USD 19 once, all Zovo extensions)'],
     ['pptxViewer.payWithPayPal', 'Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)'],
-    ['pptxViewer.unlockWithSponsors', 'I already paid: unlock with GitHub Sponsors'],
+    ['pptxViewer.unlockWithSponsors', 'I already paid: activate with GitHub Sponsors'], // R2FIX1 22 Nov: canonical title since HSOFTQA (humanize: no 'unlock')
     ['pptxViewer.enterLicenseKey', 'Enter Zovo Pro license key'],
     ['pptxViewer.removeLicense', 'Remove Zovo Pro from this editor'],
     ['pptxViewer.payByCard', 'Pay for Zovo Pro by card (USD 19)'],
