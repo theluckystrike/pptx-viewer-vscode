@@ -73,7 +73,8 @@
 - Its "Pay by card (USD 19)" button now opens the Zovo Pro page on license.zovo.one at once. "Get Zovo Pro" elsewhere still opens the Zovo Pro tab first; its "Pay by card" button now sits right under the price.
 - New button in that window only: "Not now (tell us why)". It opens a page where you can pick a reason in one click. Cancel still just closes the window.
 - The Zovo Pro page opens in your VS Code display language when it has that language.
-- Prices and free features are unchanged. Nothing new shows on open.
+
+Prices and free features are unchanged. Nothing new shows on open.
 
 ## 0.5.7 (2026-11-13)
 
@@ -95,23 +96,36 @@
 
 ## 0.5.4 (2026-11-12)
 
-- The README and the GitHub Sponsors reply name only the Zovo Pro prices (USD 19, team USD 59).
-- A small "Pro tools" row under the toolbar: Export Slides as PNG, Export Deck as PDF, Compare Two Decks and Compress Deck, each with its free tries left ("3 free tries", "2 tries left"), then "Get Zovo Pro". It sits above the slides, never over them, and hides while you present. Click × to hide it until VS Code restarts. It does not show when Zovo Pro is on or when "Show Pro Features" is off.
-- Explorer right-click on a deck: the Pro entries are now named "Zovo Pro: Export Slides as PNG", "Zovo Pro: Export Deck as PDF", "Zovo Pro: Compress Deck" and "Zovo Pro: Compare Two Decks".
+### Compare Two Decks
+
 - New Pro tool: Compare Two Decks. Right-click a deck in the Explorer and pick "Zovo Pro: Compare Two Decks", pick "Compare two decks" in the Export menu, or run "PPTX Viewer Pro: Compare Two Decks (Pro)...". Compare with another deck, or with the last committed version when the deck is in a Git repository, has changes and the workspace is trusted. Two decks selected in the Explorer are compared right away, the older file first.
 - The slides are lined up by title and text, so inserted, deleted and moved slides are found. For each slide that stays, the report shows changed titles, body text word by word with deleted words struck through, speaker notes, tables, swapped pictures and layout changes.
 - The report opens in a tab next to the deck. "Open slide N" jumps to that slide in the viewer. Save the report as HTML, or the change list as CSV or Markdown.
 - It has 3 free tries like the other Pro tools. A try counts only when the report shows: Escape, Cancel, identical decks and a broken or password-protected file use none.
 
+### Pro tools row, menus and prices
+
+- A small "Pro tools" row under the toolbar: Export Slides as PNG, Export Deck as PDF, Compare Two Decks and Compress Deck, each with its free tries left ("3 free tries", "2 tries left"), then "Get Zovo Pro". It sits above the slides, never over them, and hides while you present. Click × to hide it until VS Code restarts. It does not show when Zovo Pro is on or when "Show Pro Features" is off.
+- Explorer right-click on a deck: the Pro entries are now named "Zovo Pro: Export Slides as PNG", "Zovo Pro: Export Deck as PDF", "Zovo Pro: Compress Deck" and "Zovo Pro: Compare Two Decks".
+- The README and the GitHub Sponsors reply name only the Zovo Pro prices (USD 19, team USD 59).
+
 ## 0.5.3 (2026-11-11)
+
+### Explorer and Command Palette
 
 - Right-click a `.pptx`, `.pptm`, `.ppsx` or `.potx` file in the Explorer for "Export Slides as PNG (Pro)..." and "Export Deck as PDF (Pro)...". The deck opens in the viewer and the export runs there. With several decks selected, each one is exported in turn.
 - The folder entry is now called "Convert Decks to Markdown (Pro)...". "Compress Deck" stays in the Explorer menu, and "Open with PPTX Slide Viewer" stays first.
+- The Pro tools are in the "PPTX Viewer Pro" group of the Command Palette, and the exports work there without a deck open: they ask for one.
+
+### Free tries and buy links
+
 - A free try is used only after the file is written. Escape or Cancel uses none.
 - The Export, Markdown and Compress Deck picks end with "Get Zovo Pro now, USD 19 once (card, no account)". It is not shown once you have Zovo Pro.
-- The Pro tools are in the "PPTX Viewer Pro" group of the Command Palette, and the exports work there without a deck open: they ask for one.
-- README: the first screen is now one line on what the viewer does, the screenshot, then what Zovo Pro adds.
 - The Zovo Pro link now offers card payment first.
+
+### README and rating
+
+- README: the first screen is now one line on what the viewer does, the screenshot, then what Zovo Pro adds.
 - The rating ask now waits until your second file, 30 minutes or more after the first, and never shows when a window opens.
 
 ## 0.5.2 (2026-11-10)
@@ -124,13 +138,19 @@
 
 ## 0.5.1 (2026-11-10)
 
+### Links to other Zovo extensions
+
 - "More free viewers" now starts with the Zovo extensions most related to this one. Picking one opens its Marketplace page, where you choose to install it.
 - The walkthrough ends with a step that links free Zovo extensions for the files that often come with this one. A link opens the extension page; nothing installs on its own.
+
+### Zovo Pro
+
 - The footer link "Zovo Pro, USD 19" and the Marketplace Sponsor button open the Zovo Pro tier (USD 19 once, for every Zovo extension) instead of the general GitHub Sponsors page.
-- The Zovo Pro commands share one "Zovo Pro" group in the Command Palette, with the same names in every Zovo extension: "Get Zovo Pro (USD 19 once, all 22 Zovo extensions)", "Pay for Zovo Pro with PayPal", "I already paid: unlock with GitHub Sponsors", "Enter Zovo Pro license key" and "Remove Zovo Pro from this editor".
-- The Zovo Pro window is shorter and has 4 buttons: "Get Zovo Pro, USD 19", "Pay with PayPal", "I already paid" (unlock with GitHub Sponsors or a license key) and Cancel. It names the other PPTX Pro exports and says that Pro covers all 22 Zovo extensions.
-- One unlock for all Zovo extensions on this computer: after you unlock Zovo Pro here, the other Zovo extensions that have this license update find it without a second sign-in or key. The file `~/.zovo/pro.json` holds the key or the GitHub Sponsors result, never a sign-in token.
-- Nothing else changed: viewing, Present, notes, search, one slide as PNG, Copy as Markdown and the 3 free tries of each Pro export work as before. No popup on open.
+- The Zovo Pro commands share one "Zovo Pro" group in the Command Palette, with the same names in every Zovo extension: "Get Zovo Pro (USD 19 once, all 22 Zovo extensions)", "Pay for Zovo Pro with PayPal", "I already paid: activate with GitHub Sponsors", "Enter Zovo Pro license key" and "Remove Zovo Pro from this editor".
+- The Zovo Pro window is shorter and has 4 buttons: "Get Zovo Pro, USD 19", "Pay with PayPal", "I already paid" (activate with GitHub Sponsors or a license key) and Cancel. It names the other PPTX Pro exports and says that Pro covers all 22 Zovo extensions.
+- One activation for all Zovo extensions on this computer: after you activate Zovo Pro here, the other Zovo extensions that have this license update find it without a second sign-in or key. The file `~/.zovo/pro.json` holds the key or the GitHub Sponsors result, never a sign-in token.
+
+Nothing else changed: viewing, Present, notes, search, one slide as PNG, Copy as Markdown and the 3 free tries of each Pro export work as before. No popup on open.
 
 ## 0.5.0 (2026-11-09)
 
@@ -140,13 +160,19 @@
 
 ## 0.4.4 (2026-11-09)
 
+### Rating question
+
 - The rating question comes after 2 files that opened without an error in 2 sessions at least 4 hours apart (was 3 files on 2 calendar days). It still never shows after an error, at most twice in all, and the setting turns it off.
-- The viewer footer now starts with Rate, then More free viewers, Sponsor, PayPal and Hide.
 - "Rate it" in the rating question and the Rate link in the viewer footer now open the review page of the store your editor installs from: the Visual Studio Marketplace in VS Code, Open VSX in Cursor, Windsurf, VSCodium and other editors that use Open VSX. Before, they always opened the Marketplace.
 - A window that stays open for days now counts a file opened 4 hours or more after its first one as a new session for the rating question.
+
+### Footer and README
+
+- The viewer footer now starts with Rate, then More free viewers, Sponsor, PayPal and Hide.
 - PayPal is now in the footer links and in the README "Support Zovo" section, next to GitHub Sponsors. Both are optional; the viewer works the same without them.
 - README: a short "Free and Zovo Pro" note. This viewer stays free and complete; nothing in it becomes paid.
-- Nothing else changed: files open and look the same.
+
+Nothing else changed: files open and look the same.
 
 ## 0.4.1 (2026-11-08)
 
@@ -156,18 +182,29 @@
 
 ## 0.4.0 (2026-11-08)
 
+### Drawing
+
 - Slides look closer to PowerPoint. Body text now takes its size, bullets and spacing from the slide master. Before, bullets in decks made with python-pptx and similar tools were drawn at 18 pt instead of 32 pt, without bullet marks and too low on the slide.
 - Text uses the deck's own fonts, including theme fonts such as Calibri and Aptos. A font that is not installed is replaced by a close match instead of the editor's UI font, and Latin text is no longer squeezed together.
 - A content placeholder that shares a number with the master's date box (the right column of a two-column slide, for example) is no longer drawn grey, small and centred.
 - SmartArt saved by PowerPoint is drawn, and the "cannot draw SmartArt" message shows only for SmartArt saved without a drawn copy.
+- Shapes with broken outlines no longer fill the developer console with errors.
+
+### Copy and live reload
+
 - Copy a slide as a PNG picture, or Shift+click to save it as a `.png` file ("PPTX: Copy Slide as PNG Picture", "PPTX: Save Slide as PNG…").
 - Live reload also catches decks saved by other programs, such as a script or an AI agent, within about a second.
+
+### Large and broken files
+
 - Slides are drawn when they are first shown, so the first slide of a long deck appears sooner, and one slide that cannot be drawn shows its text with a note instead of stopping the whole deck.
 - An empty file says "This file is empty (0 bytes)". When a file cannot be opened, the slide number box reads "– / –" and the slide buttons, Present, search and copy are greyed out.
 - A deck whose slide XML is larger than 16 MB when unpacked (in all, 96 MB) is shown as text only, with a note. Before, a 1 MB file built this way made the slide renderer use more than 10 GB of memory. Real decks have far less XML than this (under 3 MB in all in our tests).
 - Decks up to 300 MB open without asking (was 150 MB). A public 197 MB deck shows its first slide in about 5 seconds.
+
+### Toolbar, listing name and rating
+
 - "Fit" leaves room for the message above a slide, so the slide no longer gets scroll bars. The copy buttons sit in one "Copy: Markdown, PNG, All" group, and the toolbar stays on one row in a normal window.
-- Shapes with broken outlines no longer fill the developer console with errors.
 - The Marketplace name is now "PPTX Viewer & PPT Viewer, PowerPoint Viewer & Slideshow". The extension ID, settings and commands stay the same.
 - The rating question now comes after 3 files that opened without an error on 2 different days, and never after an error. "Later" asks one more time after 7 days, "No thanks" ends it, and it never asks more than 2 times. `pptxViewer.askForRating: false` turns it off.
 
