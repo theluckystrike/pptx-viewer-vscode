@@ -276,4 +276,4 @@ Open a [format request](https://github.com/theluckystrike/pptx-viewer-vscode/iss
 - [XLSX Viewer, Excel Viewer, CSV Viewer & Parquet Viewer (XLS, CSV Preview)](https://marketplace.visualstudio.com/items?itemName=zovo.table-viewer-vscode) opens CSV, TSV, Excel and Parquet files as a sortable, filterable table.
 - [EML Viewer, Email Headers & MBOX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.eml-viewer) reads EML, EMLX and MBOX email files with remote images blocked.
 
-See [all Zovo extensions on the Marketplace](https://marketplace.visualstudio.com/publishers/zovo).
+See the [extension page on zovo.one](https://vscode.zovo.one/extensions/pptx-slide-viewer/) or [all Zovo extensions on the Marketplace](https://marketplace.visualstudio.com/publishers/zovo).

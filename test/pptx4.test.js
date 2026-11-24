@@ -163,7 +163,7 @@ test('package.json: PNG commands, phrase-first name with every word of the searc
   for (const phrase of ['pptx viewer', 'powerpoint viewer']) assert.ok(pkg.displayName.toLowerCase().includes(phrase), phrase);
   for (const phrase of ['ppt viewer', 'powerpoint preview', 'presentation viewer', 'ppt presentation', 'slide viewer']) assert.ok(pkg.keywords.includes(phrase), phrase);
   assert.ok(pkg.keywords.length <= 30 && new Set(pkg.keywords).size === pkg.keywords.length);
-  assert.equal(pkg.version, '0.5.18'); // REACH2 0.5.18, CONV6 0.5.14, BIZ1 0.5.13, CONV3 0.5.12, CONV2 0.5.11, PROVAL2 0.5.10, TRIES1 0.5.9, OFFERAPPLY 0.5.8, PPTXPRO 0.5.7, CYCLE3 0.5.6, CYCLE2A 0.5.5 (DEPTH2 0.5.4)
+  assert.equal(pkg.version, '0.5.19'); // REACH2 0.5.18, CONV6 0.5.14, BIZ1 0.5.13, CONV3 0.5.12, CONV2 0.5.11, PROVAL2 0.5.10, TRIES1 0.5.9, OFFERAPPLY 0.5.8, PPTXPRO 0.5.7, CYCLE3 0.5.6, CYCLE2A 0.5.5 (DEPTH2 0.5.4)
   const { WEBVIEW_COMMANDS } = (() => { const M = require('module'); const o = M._load; M._load = function (r, ...a) { return r === 'vscode' ? {} : o.call(this, r, ...a); }; try { return require('../src/extension'); } finally { M._load = o; } })();
   assert.ok(WEBVIEW_COMMANDS.includes('copySlidePng') && WEBVIEW_COMMANDS.includes('saveSlidePng'));
 });

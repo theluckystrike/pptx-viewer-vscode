@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.19 (2026-11-24)
+
+- Changed: the Zovo Pro checkout tag now names the editor host (for example VS Code, Cursor, Windsurf or VSCodium) and shows the current editor name in prompts.
+- Changed: choosing "Not now (tell us why)" in the Zovo Pro window now closes the window in the editor without opening a browser tab.
+- Added: a link to the extension page on zovo.one in the README.
+- No price change. Free features stay free. Nothing shows when a file opens.
+
 ## 0.5.18 (2026-11-21)
 
 - New: one quiet link in the Pro tools row right after a free action. After "Copy Slide as PNG Picture" or "Save Slide as PNG" it shows "Also: Export Slides as PNG (1 free try)". After "Copy Slide Text as Markdown" or "Copy All Slides as Markdown" it shows "Also: Deck to Markdown with Pictures (1 free try)". After a full-screen show ends it shows "Also: Presenter View (1 free try)". The link is a line in the row, never a popup. Nothing shows when a file opens.

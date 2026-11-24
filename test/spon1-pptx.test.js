@@ -51,6 +51,6 @@ test('SPON1 pptx: nothing on open; the Pro window after a click: Sponsors, card,
     assert.deepEqual(e.modal[0].b.slice(0, 3), ['Pay USD 19 by card', SPON, 'See details'] /* CONV8: card first */);
     assert.ok(!e.modal[0].b.includes('Get Zovo Pro with GitHub Sponsors'));
     assert.equal(e.opened.length, 1);
-    assert.match(e.opened[0], /^https:\/\/license\.zovo\.one\/gh\/zovo-pro\?client_reference_id=[0-9a-f-]{36}_panel_pptx(&lang=en)?$/);
+    assert.match(e.opened[0], /^https:\/\/license\.zovo\.one\/gh\/zovo-pro\?client_reference_id=[0-9a-f-]{36}_panel_pptx_vscode(&lang=en)?$/);
   } finally { env.answer = undefined; }
 });

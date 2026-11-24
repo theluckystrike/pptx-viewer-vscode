@@ -59,7 +59,7 @@ test('CONV6: "Pay USD 19 by card" opens the Worker /pay/zovo-pro link with the p
     await pro.commit('pdf');
     assert.equal(await pro.check('pdf'), false);
     assert.equal(e.opened.length, 1);
-    assert.match(e.opened[0], /^https:\/\/license\.zovo\.one\/pay\/zovo-pro\?client_reference_id=[0-9a-f-]{36}_panel_pptx$/);
+    assert.match(e.opened[0], /^https:\/\/license\.zovo\.one\/pay\/zovo-pro\?client_reference_id=[0-9a-f-]{36}_panel_pptx_vscode$/);
   } finally { env.answer = undefined; }
 });
 
