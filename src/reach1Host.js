@@ -261,7 +261,14 @@ function createReach1({ vscode, context, prefix, tools, triesLeft, isPro, enable
     const uri = isUri(arg) && arg.scheme !== 'webview-panel' ? arg : activeUri();
     const pro = (() => { try { return !!isPro(); } catch (e) { return false; } })();
     // CONV6: PRO mark on each Pro tool, $(lock) once its free try is used (license/reach1.js pickItem)
-    const items = list.map((t) => (pro ? { label: t.title, description: '', tool: t } : reach1.pickItem({ label: t.title, description: reach1.triesLabel(triesOf(t)), tool: t }, triesOf(t))));
+    let summaries = {};
+    try { summaries = require('./reach1Tools').TOOL_SUMMARIES || {}; } catch { /* optional */ }
+    const items = list.map((t) => {
+      const base = { label: t.title, description: pro ? '' : reach1.triesLabel(triesOf(t)), tool: t };
+      const sum = t.summary || summaries[t.id];
+      if (sum) base.detail = sum;
+      return pro ? base : reach1.pickItem(base, triesOf(t));
+    });
     if (!pro) {
       const sep = vscode.QuickPickItemKind && vscode.QuickPickItemKind.Separator;
       if (sep !== undefined) items.push({ label: '', kind: sep });

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.20 (2026-11-27)
+
+- Changed: each Pro tool in the in-editor Zovo Pro Tools picker now shows a short summary of what it exports, audits or compares before you run it.
+- Added: Open VSX links for related Zovo viewers and the Open VSX catalog in the README.
+- No price change. Free features stay free. Nothing shows when a file opens.
+
 ## 0.5.19 (2026-11-24)
 
 - Changed: the Zovo Pro checkout tag now names the editor host (for example VS Code, Cursor, Windsurf or VSCodium) and shows the current editor name in prompts.

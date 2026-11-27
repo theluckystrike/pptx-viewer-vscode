@@ -18,4 +18,15 @@ const TOOLS = [
   // INTEL2 tool 2: one deck to Markdown with its pictures; it counts the tries of "Decks in a folder to Markdown".
   { id: 'markdownBatch', title: 'Deck to Markdown with Pictures', ctx: 'pptxViewer.deckToMarkdownPictures', view: 'pptxViewer.deckToMarkdownPictures' },
 ];
-module.exports = { PREFIX, TOOLS };
+const TOOL_SUMMARIES = {
+  images: 'Saves each slide as a PNG image in one folder.',
+  pdf: 'Saves the whole deck as a paginated PDF offline.',
+  handouts: 'Builds printable speaker-notes pages or multi-slide handout PDFs.',
+  presenter: 'Opens current slide, next slide, speaker notes and a timer.',
+  compare: 'Diffs slide text, notes and layout changes between two decks.',
+  compress: 'Shrinks large embedded images into a new .pptx copy.',
+  check: 'Audits missing fonts, oversized media, broken links and speaker notes.',
+  readAloud: 'Reads slide text and speaker notes aloud with system voices, offline.',
+  markdownBatch: 'Writes Markdown with extracted slide images next to the file.',
+};
+module.exports = { PREFIX, TOOLS, TOOL_SUMMARIES };

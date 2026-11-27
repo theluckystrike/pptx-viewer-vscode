@@ -25,7 +25,7 @@ New in 0.5.10, Notes Pages and Handouts (Zovo Pro, 1 free try): save the deck as
 - The key is checked on your computer, so it works offline. No account and no subscription.
 - Invoice with your company name and tax ID on request: support@zovo.one.
 
-## More about it
+## Overview
 
 ![A 197 MB, 42-slide USGS deck open in VS Code. Slide thumbnails on the left; slide 2, "USGS EROS Center", with a panorama and eight photos in the middle; the toolbar with Present, search and Copy: Markdown, PNG, All](https://raw.githubusercontent.com/theluckystrike/pptx-viewer-vscode/main/images/vscode-pptx-usgs.png)
 
@@ -277,3 +277,11 @@ Open a [format request](https://github.com/theluckystrike/pptx-viewer-vscode/iss
 - [EML Viewer, Email Headers & MBOX Viewer](https://marketplace.visualstudio.com/items?itemName=zovo.eml-viewer) reads EML, EMLX and MBOX email files with remote images blocked.
 
 See the [extension page on zovo.one](https://vscode.zovo.one/extensions/pptx-slide-viewer/) or [all Zovo extensions on the Marketplace](https://marketplace.visualstudio.com/publishers/zovo).
+
+### More Zovo viewers on Open VSX
+
+- [DOCX Viewer & Word Viewer](https://open-vsx.org/extension/zovo/docx-viewer-vscode): open .docx, .odt and .doc files in dark mode with search, outline and redline compare.
+- [PDF Viewer (Dark Mode)](https://open-vsx.org/extension/zovo/pdf-viewer-dark): read PDF files in dark mode with search, outline and thumbnails.
+- [Table Viewer (XLSX, CSV & Parquet)](https://open-vsx.org/extension/zovo/table-viewer-vscode): open Excel, CSV, TSV and Parquet files as sortable tables.
+
+Browse all Zovo extensions for Cursor, Windsurf and VSCodium at [vscode.zovo.one/open-vsx](https://vscode.zovo.one/open-vsx/).
